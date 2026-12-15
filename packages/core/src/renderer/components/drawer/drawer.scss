@@ -52,7 +52,9 @@
   }
 
   .drawer-title {
-    background: var(--blue);
+    background: var(--contentColor);
+    border-bottom: 1px solid var(--borderColor);
+    border-top: 2px solid var(--primary);
     color: var(--drawerTitleText);
     padding: $padding $padding * 2.5;
     word-break: break-all;
@@ -60,7 +62,7 @@
     min-height: 54px;
 
     .drawer-title-text {
-      font-weight: bold;
+      font-weight: var(--weight-semibold);
       flex-grow: 2;
       padding-right: $padding;
     }

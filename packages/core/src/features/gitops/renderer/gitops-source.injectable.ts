@@ -8,6 +8,7 @@ import { computed } from "mobx";
 import apiManagerInjectable from "../../../common/k8s-api/api-manager/manager.injectable";
 import customResourceDefinitionStoreInjectable from "../../../renderer/components/custom-resource-definitions/store.injectable";
 import { gitOpsKinds, toGitOpsApp, toGitOpsAppSet, toGitOpsProject } from "./gitops-model";
+import { toArgoRollout } from "./rollouts-model";
 
 import type { KubeObject } from "@freelensapp/kube-object";
 
@@ -23,6 +24,7 @@ import type {
   GitOpsTool,
   ManagedResource,
 } from "./gitops-model";
+import type { ArgoRollout } from "./rollouts-model";
 
 type AnyStore = KubeObjectStore<KubeObject, any, any>;
 
@@ -40,6 +42,8 @@ export interface GitOpsSource {
   readonly appSets: IComputedValue<GitOpsAppSet[]>;
   /** Argo CD AppProjects, with their apps. */
   readonly projects: IComputedValue<GitOpsProject[]>;
+  /** Argo Rollouts. */
+  readonly rollouts: IComputedValue<ArgoRollout[]>;
   readonly loading: IComputedValue<boolean>;
   /** The store an app's resource is kept in, to patch it. */
   storeOf(app: GitOpsApp): AnyStore | undefined;
@@ -78,9 +82,16 @@ const gitOpsSourceInjectable = getInjectable({
     return {
       tools: computed(() => {
         const groups = new Set(definitions.get().map((crd) => crd.getGroup()));
+        const argoKinds = new Set(
+          definitions
+            .get()
+            .filter((crd) => crd.getGroup() === "argoproj.io")
+            .map((crd) => crd.getResourceKind()),
+        );
         const tools: GitOpsTool[] = [];
 
-        if (groups.has("argoproj.io")) tools.push("Argo CD");
+        if (argoKinds.has("Application")) tools.push("Argo CD");
+        if (argoKinds.has("Rollout")) tools.push("Argo Rollouts");
         if ([...groups].some((group) => group.endsWith("toolkit.fluxcd.io"))) tools.push("Flux");
 
         return tools;
@@ -123,6 +134,13 @@ const gitOpsSourceInjectable = getInjectable({
               url: ((object.spec ?? {}) as { url?: string }).url,
             };
           }),
+      ),
+      rollouts: computed(() =>
+        objects
+          .get()
+          .map(toArgoRollout)
+          .filter((rollout): rollout is ArgoRollout => Boolean(rollout))
+          .sort((a, b) => a.namespace.localeCompare(b.namespace) || a.name.localeCompare(b.name)),
       ),
       loading: computed(() => stores.get().some((store) => !store.isLoaded && !store.failedLoading)),
       storeOf: (app) => (app.selfLink ? (apiManager.getStore(app.selfLink) as AnyStore | undefined) : undefined),

@@ -11,6 +11,7 @@ import { registerInjectables as registerFeaturesFeaturesAiToolsMainInjectables }
 import { registerInjectables as registerFeaturesFeaturesAiToolsInjectables } from "./features/ai-tools/register-injectables";
 import { registerInjectables as registerFeaturesFeaturesApplicationMenuMainInjectables } from "./features/application-menu/main/register-injectables";
 import { registerInjectables as registerFeaturesFeaturesArchitectureExplorerCommonInjectables } from "./features/architecture-explorer/common/register-injectables";
+import { registerInjectables as registerFeaturesFeaturesCloudClustersMainInjectables } from "./features/cloud-clusters/main/register-injectables";
 import { registerInjectables as registerFeaturesFeaturesClusterActivationMainInjectables } from "./features/cluster/activation/main/register-injectables";
 import { registerInjectables as registerFeaturesFeaturesClusterConnectionsMainInjectables } from "./features/cluster/connections/main/register-injectables";
 import { registerInjectables as registerFeaturesFeaturesClusterDeleteDialogMainInjectables } from "./features/cluster/delete-dialog/main/register-injectables";
@@ -19,6 +20,7 @@ import { registerInjectables as registerFeaturesFeaturesClusterExecuteMainInject
 import { registerInjectables as registerFeaturesFeaturesClusterInjectables } from "./features/cluster/register-injectables";
 import { registerInjectables as registerFeaturesFeaturesClusterStateSyncMainInjectables } from "./features/cluster/state-sync/main/register-injectables";
 import { registerInjectables as registerFeaturesFeaturesClusterStorageMainInjectables } from "./features/cluster/storage/main/register-injectables";
+import { registerInjectables as registerFeaturesFeaturesCostAllocationCommonInjectables } from "./features/cost-allocation/common/register-injectables";
 import { registerInjectables as registerFeaturesFeaturesExtensionCredentialsMainInjectables } from "./features/extension-credentials/main/register-injectables";
 import { registerInjectables as registerFeaturesFeaturesExtensionCredentialsInjectables } from "./features/extension-credentials/register-injectables";
 import { registerInjectables as registerFeaturesFeaturesExtensionsEnabledMainInjectables } from "./features/extensions/enabled/main/register-injectables";
@@ -44,6 +46,7 @@ import { registerInjectables as registerFeaturesFeaturesPreferencesChildFeatures
 import { registerInjectables as registerFeaturesFeaturesPreferencesChildFeaturesTrayMainInjectables } from "./features/preferences/child-features/tray/main/register-injectables";
 import { registerInjectables as registerFeaturesFeaturesPreferencesCommonInjectables } from "./features/preferences/common/register-injectables";
 import { registerInjectables as registerFeaturesFeaturesSecretCertificatesMainInjectables } from "./features/secret-certificates/main/register-injectables";
+import { registerInjectables as registerFeaturesFeaturesSecurityReportsCommonInjectables } from "./features/security-reports/common/register-injectables";
 import { registerInjectables as registerFeaturesFeaturesShellSyncMainInjectables } from "./features/shell-sync/main/register-injectables";
 import { registerInjectables as registerFeaturesFeaturesThemeSystemTypeMainInjectables } from "./features/theme/system-type/main/register-injectables";
 import { registerInjectables as registerFeaturesFeaturesUserPreferencesMainInjectables } from "./features/user-preferences/main/register-injectables";
@@ -63,6 +66,7 @@ export function registerInjectables(di: DiContainerForInjection): void {
   registerFeaturesFeaturesAiToolsInjectables(di);
   registerFeaturesFeaturesApplicationMenuMainInjectables(di);
   registerFeaturesFeaturesArchitectureExplorerCommonInjectables(di);
+  registerFeaturesFeaturesCloudClustersMainInjectables(di);
   registerFeaturesFeaturesClusterInjectables(di);
   registerFeaturesFeaturesClusterActivationMainInjectables(di);
   registerFeaturesFeaturesClusterConnectionsMainInjectables(di);
@@ -71,6 +75,7 @@ export function registerInjectables(di: DiContainerForInjection): void {
   registerFeaturesFeaturesClusterExecuteMainInjectables(di);
   registerFeaturesFeaturesClusterStateSyncMainInjectables(di);
   registerFeaturesFeaturesClusterStorageMainInjectables(di);
+  registerFeaturesFeaturesCostAllocationCommonInjectables(di);
   registerFeaturesFeaturesExtensionCredentialsMainInjectables(di);
   registerFeaturesFeaturesExtensionCredentialsInjectables(di);
   registerFeaturesFeaturesExtensionsInjectables(di);
@@ -96,6 +101,7 @@ export function registerInjectables(di: DiContainerForInjection): void {
   registerFeaturesFeaturesPreferencesChildFeaturesTrayMainInjectables(di);
   registerFeaturesFeaturesPreferencesCommonInjectables(di);
   registerFeaturesFeaturesSecretCertificatesMainInjectables(di);
+  registerFeaturesFeaturesSecurityReportsCommonInjectables(di);
   registerFeaturesFeaturesShellSyncMainInjectables(di);
   registerFeaturesFeaturesThemeSystemTypeMainInjectables(di);
   registerFeaturesFeaturesUserPreferencesMainInjectables(di);

@@ -159,16 +159,17 @@
 
 .segmented {
   display: inline-flex;
-  border: 1px solid var(--borderColor);
-  border-radius: 8px;
+  border: 1px solid var(--inputControlBorder);
+  border-radius: var(--corner-md);
   overflow: hidden;
 
   button {
     padding: 5px 14px;
+    font-size: var(--font-size-control);
     border: 0;
     background: transparent;
     color: var(--textColorPrimary);
-    font: inherit;
+    font-family: inherit;
     cursor: pointer;
 
     & + button {
@@ -176,8 +177,8 @@
     }
 
     &[aria-pressed="true"] {
-      background: var(--primary);
-      color: #fff;
+      background: var(--navSelectedBackground);
+      color: var(--textColorAccent);
     }
   }
 }

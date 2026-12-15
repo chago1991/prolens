@@ -196,7 +196,7 @@ describe("cluster - custom resources in sidebar", () => {
             await waitFor(
               () =>
                 expect(
-                  result.getByTestId("link-for-sidebar-item-custom-resource-group-some.group.com").firstChild,
+                  result.getByTestId("label-for-sidebar-item-custom-resource-group-some.group.com"),
                 ).toHaveTextContent("some\u200b.group\u200b.com", {
                   normalizeWhitespace: false,
                 }),

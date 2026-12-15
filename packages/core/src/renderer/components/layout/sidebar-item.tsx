@@ -105,6 +105,7 @@ const NonInjectedSidebarItem = observer((props: SidebarItemProps & Dependencies)
         to={""}
         isActive={() => isActive}
         className={styles.navItem}
+        aria-expanded={isExpandable ? expanded : undefined}
         onClick={(event) => {
           event.preventDefault();
           event.stopPropagation();
@@ -117,22 +118,26 @@ const NonInjectedSidebarItem = observer((props: SidebarItemProps & Dependencies)
         }}
         data-testid={`link-for-${id}`}
       >
-        {item.getIcon?.()}
-        <span>{item.title}</span>
-        {isExpandable && (
-          <Icon
-            className={styles.expandIcon}
-            material={expanded ? "keyboard_arrow_up" : "keyboard_arrow_down"}
-            data-testid={`expand-icon-for-${id}`}
-          />
-        )}
+        <span className={styles.chevron} aria-hidden>
+          {isExpandable && (
+            <Icon
+              material={expanded ? "expand_more" : "chevron_right"}
+              size={16}
+              data-testid={`expand-icon-for-${id}`}
+            />
+          )}
+        </span>
+        {item.getIcon && <span className={styles.icon}>{item.getIcon()}</span>}
+        <span className={styles.label} data-testid={`label-for-${id}`}>
+          {item.title}
+        </span>
         {item.parentId && !isExpandable && id !== favoritesOverviewSidebarItemInjectable.id && (
           <Icon
             className={styles.pinIcon}
             svg={isFavorite ? "push_off" : "push_pin"}
             data-testid={`pin-icon-for-${id}`}
             onClick={(event) => toggleFavorite(event)}
-            size={16}
+            size={14}
           />
         )}
       </NavLink>

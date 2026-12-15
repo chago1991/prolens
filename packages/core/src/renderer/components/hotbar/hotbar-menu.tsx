@@ -248,7 +248,7 @@ const NonInjectedHotbarMenu = observer((props: Dependencies & HotbarMenuProps) =
         className={cssNames({ isDragging })}
         remove={removeItem}
         add={addItem}
-        size={40}
+        size={46}
       />
     ) : (
       <HotbarIcon
@@ -263,7 +263,7 @@ const NonInjectedHotbarMenu = observer((props: Dependencies & HotbarMenuProps) =
           },
         ]}
         disabled
-        size={40}
+        size={46}
       />
     );
 

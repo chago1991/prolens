@@ -25,6 +25,7 @@ describe("Ask AI presets", () => {
   it("offers the pod questions for a pod", () => {
     expect(presetsFor(pod).map((preset) => preset.id)).toEqual([
       "pod-crash",
+      "investigate",
       "explain-config",
       "scheduling",
       "analyze-events",

@@ -9,7 +9,9 @@
 .SidebarCluster {
   display: flex;
   align-items: center;
-  padding: calc(var(--padding) * 1.2);
+  min-height: 52px;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--borderColor);
   cursor: pointer;
 
   &:hover {
@@ -29,7 +31,8 @@
 }
 
 .clusterName {
-  font-weight: bold;
+  font-weight: var(--weight-semibold);
+  font-size: var(--font-size);
   overflow: hidden;
   word-break: break-word;
   color: var(--textColorAccent);
@@ -45,8 +48,10 @@
 }
 
 .avatar {
-  font-weight: 500;
-  margin-right: calc(var(--margin) * 1.5);
+  font-weight: var(--weight-semibold);
+  font-size: var(--font-size-caption);
+  margin-right: var(--space-3);
+  border-radius: var(--corner-lg);
 }
 
 .loadingAvatar {

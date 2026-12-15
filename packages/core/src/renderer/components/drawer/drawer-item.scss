@@ -72,6 +72,15 @@
         &.disabled {
           opacity: 0.5;
         }
+
+        /* A condition that is False or Unknown: an outline in the error
+           colour instead of a dimmed fill, so it stays readable. */
+        &.error {
+          opacity: 1;
+          background: transparent;
+          color: var(--colorError);
+          box-shadow: inset 0 0 0 1px var(--colorError);
+        }
       }
     }
   }

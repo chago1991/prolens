@@ -9,6 +9,7 @@ import { logTabDataValidator } from "./log-tab-data.validator";
 
 import type { TabId } from "../dock/store";
 import type { DockTabStoreDependencies } from "../dock-tab-store/dock-tab.store";
+import type { LogLevelFilter } from "./log-levels";
 
 export interface LogTabOwnerRef {
   /**
@@ -75,6 +76,11 @@ export interface LogTabData {
    * Whether to wrap long log lines
    */
   showWordWrap: boolean;
+
+  /**
+   * Which lines to show by their stated level; all lines when unset.
+   */
+  levelFilter?: LogLevelFilter;
 }
 
 export class LogTabStore extends DockTabStore<LogTabData> {

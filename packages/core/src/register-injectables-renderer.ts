@@ -18,6 +18,8 @@ import { registerInjectables as registerFeaturesFeaturesClusterInjectables } fro
 import { registerInjectables as registerFeaturesFeaturesClusterStateSyncRendererInjectables } from "./features/cluster/state-sync/renderer/register-injectables";
 import { registerInjectables as registerFeaturesFeaturesClusterStorageRendererInjectables } from "./features/cluster/storage/renderer/register-injectables";
 import { registerInjectables as registerFeaturesFeaturesClusterTabsRendererInjectables } from "./features/cluster-tabs/renderer/register-injectables";
+import { registerInjectables as registerFeaturesFeaturesCostAllocationInjectables } from "./features/cost-allocation/register-injectables";
+import { registerInjectables as registerFeaturesFeaturesCostAllocationRendererInjectables } from "./features/cost-allocation/renderer/register-injectables";
 import { registerInjectables as registerFeaturesFeaturesExtensionCredentialsInjectables } from "./features/extension-credentials/register-injectables";
 import { registerInjectables as registerFeaturesFeaturesExtensionCredentialsRendererInjectables } from "./features/extension-credentials/renderer/register-injectables";
 import { registerInjectables as registerFeaturesFeaturesExtensionsEnabledRendererInjectables } from "./features/extensions/enabled/renderer/register-injectables";
@@ -47,6 +49,8 @@ import { registerInjectables as registerFeaturesFeaturesPopulationOfLogsToAFileR
 import { registerInjectables as registerFeaturesFeaturesPreferencesInjectables } from "./features/preferences/register-injectables";
 import { registerInjectables as registerFeaturesFeaturesPreferencesRendererInjectables } from "./features/preferences/renderer/register-injectables";
 import { registerInjectables as registerFeaturesFeaturesSecretCertificatesRendererInjectables } from "./features/secret-certificates/renderer/register-injectables";
+import { registerInjectables as registerFeaturesFeaturesSecurityReportsInjectables } from "./features/security-reports/register-injectables";
+import { registerInjectables as registerFeaturesFeaturesSecurityReportsRendererInjectables } from "./features/security-reports/renderer/register-injectables";
 import { registerInjectables as registerFeaturesFeaturesShellSyncRendererInjectables } from "./features/shell-sync/renderer/register-injectables";
 import { registerInjectables as registerFeaturesFeaturesStandaloneTerminalRendererInjectables } from "./features/standalone-terminal/renderer/register-injectables";
 import { registerInjectables as registerFeaturesFeaturesTerminalRendererInjectables } from "./features/terminal/renderer/register-injectables";
@@ -76,6 +80,8 @@ export function registerInjectables(di: DiContainerForInjection): void {
   registerFeaturesFeaturesClusterStateSyncRendererInjectables(di);
   registerFeaturesFeaturesClusterStorageRendererInjectables(di);
   registerFeaturesFeaturesClusterTabsRendererInjectables(di);
+  registerFeaturesFeaturesCostAllocationRendererInjectables(di);
+  registerFeaturesFeaturesCostAllocationInjectables(di);
   registerFeaturesFeaturesExtensionCredentialsRendererInjectables(di);
   registerFeaturesFeaturesExtensionCredentialsInjectables(di);
   registerFeaturesFeaturesExtensionsInjectables(di);
@@ -105,6 +111,8 @@ export function registerInjectables(di: DiContainerForInjection): void {
   registerFeaturesFeaturesPreferencesRendererInjectables(di);
   registerFeaturesFeaturesPreferencesInjectables(di);
   registerFeaturesFeaturesSecretCertificatesRendererInjectables(di);
+  registerFeaturesFeaturesSecurityReportsRendererInjectables(di);
+  registerFeaturesFeaturesSecurityReportsInjectables(di);
   registerFeaturesFeaturesShellSyncRendererInjectables(di);
   registerFeaturesFeaturesStandaloneTerminalRendererInjectables(di);
   registerFeaturesFeaturesTerminalRendererInjectables(di);

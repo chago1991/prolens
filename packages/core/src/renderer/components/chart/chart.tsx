@@ -20,6 +20,9 @@ import type { CSSProperties } from "react";
 // Register all controllers, elements, scales and plugins once. Individual
 // tree-shaken registrations can be a later optimization.
 ChartJS.register(...registerables);
+// Charts draw text on a canvas, which does not inherit the page font.
+ChartJS.defaults.font.family = '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+ChartJS.defaults.font.size = 12;
 
 // Custom tooltip positioner that places the tooltip at the cursor position.
 // Used by both the bar and pie charts via `position: "cursor"`.

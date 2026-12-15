@@ -250,6 +250,29 @@ export class EditResourceModel {
     return this._resource;
   }
 
+  /** The object as loaded from the cluster, before any edit in this tab. */
+  @computed get originalYaml() {
+    return this.editingResource.firstDraft || "";
+  }
+
+  /**
+   * The configuration `kubectl apply` last wrote, from its annotation, as
+   * YAML; undefined when the object was never applied.
+   */
+  @computed get lastAppliedYaml(): string | undefined {
+    const raw = this._resource?.metadata?.annotations?.["kubectl.kubernetes.io/last-applied-configuration"];
+
+    if (!raw) {
+      return undefined;
+    }
+
+    try {
+      return yaml.dump(JSON.parse(raw), { ...defaultYamlDumpOptions, sortKeys: this.sortKeys.value.get() });
+    } catch {
+      return undefined;
+    }
+  }
+
   @computed get editingResource() {
     const resource = this.dependencies.store.getData(this.dependencies.tabId);
 

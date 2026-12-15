@@ -10,7 +10,9 @@
   @include mixins.hidden-scrollbar;
 
   background: var(--dockInfoBackground);
+  border-bottom: 1px solid var(--borderColor);
   padding: var(--padding) calc(var(--padding) * 2);
+  font-size: var(--font-size-control);
   flex-shrink: 0;
 
   .Spinner {

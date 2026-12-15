@@ -17,12 +17,12 @@ import eventStoreInjectable from "../events/store.injectable";
 import kubeSelectedUrlParamInjectable from "../kube-detail-params/kube-selected-url.injectable";
 import toggleKubeDetailsPaneInjectable from "../kube-detail-params/toggle-details.injectable";
 import { KubeObjectAge } from "../kube-object/age";
-import { SubHeader } from "../layout/sub-header";
 import namespaceStoreInjectable from "../namespaces/store.injectable";
 import nodeStoreInjectable from "../nodes/store.injectable";
 import { Table, TableCell, TableHead, TableRow } from "../table";
 import { WithTooltip } from "../with-tooltip";
 import styles from "./cluster-issues.module.scss";
+import { clusterWarningsPanelId } from "./cluster-summary";
 
 import type { IComputedValue } from "mobx";
 
@@ -159,22 +159,25 @@ class NonInjectedClusterIssues extends React.Component<ClusterIssuesProps & Depe
 
     if (!warnings.length) {
       return (
-        <div
-          className={cssNames(styles.noIssues, "flex flex-col grow shrink-0 basis-0 gap-2 items-center justify-center")}
-        >
-          <Icon className={styles.Icon} material="check" big sticker />
-          <p className={styles.title}>No issues found</p>
-          <p>Everything is fine in the Cluster</p>
-        </div>
+        <>
+          <h2 className={styles.heading}>Warnings</h2>
+          <div
+            className={cssNames(
+              styles.noIssues,
+              "flex flex-col grow shrink-0 basis-0 gap-1 items-center justify-center",
+            )}
+          >
+            <Icon className={styles.Icon} material="check_circle" />
+            <p className={styles.title}>No issues found</p>
+            <p>Everything is fine in the cluster</p>
+          </div>
+        </>
       );
     }
 
     return (
       <>
-        <SubHeader className={styles.SubHeader}>
-          <Icon material="error_outline" />
-          {` Warnings: ${warnings.length}`}
-        </SubHeader>
+        <h2 className={styles.heading}>{`Warnings (${warnings.length})`}</h2>
         <Table
           tableId="cluster_issues"
           items={warnings}
@@ -209,9 +212,13 @@ class NonInjectedClusterIssues extends React.Component<ClusterIssuesProps & Depe
 
   render() {
     return (
-      <div className={cssNames(styles.ClusterIssues, "flex flex-col", this.props.className)}>
+      <section
+        id={clusterWarningsPanelId}
+        className={cssNames(styles.ClusterIssues, "flex flex-col", this.props.className)}
+        aria-label="Warnings"
+      >
         {this.renderContent()}
-      </div>
+      </section>
     );
   }
 }

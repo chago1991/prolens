@@ -30,6 +30,16 @@
         font-size: smaller;
         white-space: nowrap;
 
+        // The level marker is a shadow, not a border, so row heights stay fixed.
+        &.level-error {
+          box-shadow: inset 3px 0 0 var(--colorError);
+          background: color-mix(in srgb, var(--colorError) 8%, transparent);
+        }
+
+        &.level-warning {
+          box-shadow: inset 3px 0 0 var(--colorWarning);
+        }
+
         &.wordWrap {
           white-space: pre-wrap;
           word-break: break-all;

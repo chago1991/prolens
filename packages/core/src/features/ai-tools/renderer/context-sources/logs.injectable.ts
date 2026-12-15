@@ -61,20 +61,21 @@ const logsAiContextSourceInjectable = getInjectable({
   instantiate: (di) => ({
     id: "logs",
     label: "Pod logs",
-    description: `The last ${tailLines} lines per container (up to ${maxContainers} containers), including the previous run's when it crashed.`,
+    description: `Up to ${tailLines} lines per container in the selected time range (up to ${maxContainers} containers), including the previous run's when it crashed.`,
     orderNumber: 30,
     isAvailableFor: (target) => target.type === "logs" || podForLogs(target) !== undefined,
     // Asked from a warning, recent logs usually hold the cause; the user can still untick them.
     isEnabledByDefaultFor: (target) => target.type === "logs" || hasWarnings(target),
-    collect: async (target, signal) => {
+    collect: async (target, signal, { timeRange }) => {
       const callForLogs = di.inject(callForLogsInjectable);
+      const sinceTime = new Date(Date.now() - timeRange.seconds * 1000).toISOString();
 
       if (target.type === "logs") {
         const logs =
           target.logs ??
           (await callForLogs(
             { name: target.pod.name, namespace: target.pod.namespace ?? "default" },
-            { container: target.container, tailLines },
+            { container: target.container, tailLines, sinceTime },
             signal,
           ));
 
@@ -100,7 +101,7 @@ const logsAiContextSourceInjectable = getInjectable({
         try {
           parts.push(
             heading,
-            (await callForLogs({ name, namespace }, { container, tailLines }, signal)) || "(no output)",
+            (await callForLogs({ name, namespace }, { container, tailLines, sinceTime }, signal)) || "(no output)",
           );
         } catch (error) {
           parts.push(heading, `(could not read logs: ${String(error)})`);

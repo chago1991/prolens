@@ -112,7 +112,7 @@ exports[`add-cluster - navigation using application menu > renders 1`] = `
       >
         <div
           data-testid="welcome-banner-container"
-          style="width: 320px;"
+          style="width: 440px;"
         >
           <svg
             aria-label="ProLens"
@@ -216,7 +216,7 @@ exports[`add-cluster - navigation using application menu > renders 1`] = `
           >
             <div
               data-testid="welcome-text-container"
-              style="width: 320px;"
+              style="width: 440px;"
             >
               <h2>
                 Welcome to some-product-name!
@@ -239,13 +239,14 @@ exports[`add-cluster - navigation using application menu > renders 1`] = `
               <ul
                 class="block"
                 data-testid="welcome-menu-container"
-                style="width: 320px;"
+                style="width: 440px;"
               >
                 <li
-                  class="flex grid-12"
+                  role="button"
+                  tabindex="0"
                 >
                   <i
-                    class="Icon col-1 material focusable"
+                    class="Icon itemIcon material focusable"
                   >
                     <span
                       class="icon"
@@ -254,27 +255,26 @@ exports[`add-cluster - navigation using application menu > renders 1`] = `
                       view_list
                     </span>
                   </i>
-                  <a
-                    class="col-10"
-                  >
+                  <a>
                     Browse Clusters in Catalog
                   </a>
                   <i
-                    class="Icon col-1 material focusable"
+                    class="Icon itemChevron material focusable"
                   >
                     <span
                       class="icon"
-                      data-icon-name="navigate_next"
+                      data-icon-name="chevron_right"
                     >
-                      navigate_next
+                      chevron_right
                     </span>
                   </i>
                 </li>
                 <li
-                  class="flex grid-12"
+                  role="button"
+                  tabindex="0"
                 >
                   <i
-                    class="Icon col-1 material focusable"
+                    class="Icon itemIcon material focusable"
                   >
                     <span
                       class="icon"
@@ -283,19 +283,17 @@ exports[`add-cluster - navigation using application menu > renders 1`] = `
                       terminal
                     </span>
                   </i>
-                  <a
-                    class="col-10"
-                  >
+                  <a>
                     Open a Terminal
                   </a>
                   <i
-                    class="Icon col-1 material focusable"
+                    class="Icon itemChevron material focusable"
                   >
                     <span
                       class="icon"
-                      data-icon-name="navigate_next"
+                      data-icon-name="chevron_right"
                     >
-                      navigate_next
+                      chevron_right
                     </span>
                   </i>
                 </li>
@@ -329,7 +327,7 @@ exports[`add-cluster - navigation using application menu > renders 1`] = `
               <div
                 class="Avatar rounded disabled avatar"
                 id="hotbarIcon-hotbar-icon-welcome-page-entity"
-                style="width: 40px; height: 40px; background: rgb(110, 77, 28);"
+                style="width: 46px; height: 46px; background: rgb(110, 77, 28);"
               >
                 WP
               </div>
@@ -354,7 +352,7 @@ exports[`add-cluster - navigation using application menu > renders 1`] = `
               <div
                 class="Avatar rounded disabled avatar"
                 id="hotbarIcon-hotbar-icon-catalog-entity"
-                style="width: 40px; height: 40px; background: rgb(36, 110, 28);"
+                style="width: 46px; height: 46px; background: rgb(36, 110, 28);"
               >
                 Ca
               </div>
@@ -633,6 +631,93 @@ exports[`add-cluster - navigation using application menu > when navigating to ad
               </button>
               <div />
             </div>
+            <section
+              class="cloud"
+              data-testid="cloud-cluster-import"
+            >
+              <h2>
+                Add Clusters from Cloud Accounts
+              </h2>
+              <p
+                class="muted"
+              >
+                ProLens lists the EKS, AKS and GKE clusters your signed-in 
+                <code>
+                  aws
+                </code>
+                , 
+                <code>
+                  az
+                </code>
+                 and
+                 
+                <code>
+                  gcloud
+                </code>
+                 CLIs can see. It only reads cloud accounts. Each cluster gets its own kubeconfig that signs in through the provider's exec plugin, so no token is stored; 
+                <code>
+                  ~/.kube/config
+                </code>
+                 is not changed.
+              </p>
+              <div
+                aria-label="Cloud providers"
+                class="row"
+                role="group"
+              >
+                <label>
+                  <input
+                    checked=""
+                    data-testid="cloud-provider-eks"
+                    type="checkbox"
+                  />
+                   
+                  Amazon EKS
+                </label>
+                <label>
+                  <input
+                    checked=""
+                    data-testid="cloud-provider-aks"
+                    type="checkbox"
+                  />
+                   
+                  Azure AKS
+                </label>
+                <label>
+                  <input
+                    checked=""
+                    data-testid="cloud-provider-gke"
+                    type="checkbox"
+                  />
+                   
+                  Google GKE
+                </label>
+              </div>
+              <div
+                class="row"
+              >
+                <input
+                  aria-label="AWS regions"
+                  class="field"
+                  placeholder="AWS regions, e.g. eu-central-1 us-east-1 (default: each profile's region)"
+                  value=""
+                />
+                <input
+                  aria-label="GCP projects"
+                  class="field"
+                  placeholder="GCP projects (default: the active gcloud project)"
+                  value=""
+                />
+                <button
+                  class="Button primary"
+                  data-testid="cloud-discover"
+                  data-waiting="false"
+                  type="button"
+                >
+                  Discover clusters
+                </button>
+              </div>
+            </section>
           </div>
           <div
             class="toolsRegion"
@@ -693,7 +778,7 @@ exports[`add-cluster - navigation using application menu > when navigating to ad
               <div
                 class="Avatar rounded disabled avatar"
                 id="hotbarIcon-hotbar-icon-welcome-page-entity"
-                style="width: 40px; height: 40px; background: rgb(110, 77, 28);"
+                style="width: 46px; height: 46px; background: rgb(110, 77, 28);"
               >
                 WP
               </div>
@@ -718,7 +803,7 @@ exports[`add-cluster - navigation using application menu > when navigating to ad
               <div
                 class="Avatar rounded disabled avatar"
                 id="hotbarIcon-hotbar-icon-catalog-entity"
-                style="width: 40px; height: 40px; background: rgb(36, 110, 28);"
+                style="width: 46px; height: 46px; background: rgb(36, 110, 28);"
               >
                 Ca
               </div>

@@ -5,7 +5,7 @@
 
 import { getInjectionToken } from "@ogre-tools/injectable";
 
-import type { AiPromptSection, AskAiTarget } from "../common/ask-ai-request";
+import type { AiCollectOptions, AiPromptSection, AskAiTarget } from "../common/ask-ai-request";
 
 /**
  * Supplies one kind of context to an Ask AI prompt: the manifest, events,
@@ -22,7 +22,11 @@ export interface AiContextSource {
   isAvailableFor: (target: AskAiTarget) => boolean;
   /** Ticked by default. Sources that send logs or events stay opt-in. */
   isEnabledByDefaultFor: (target: AskAiTarget) => boolean;
-  collect: (target: AskAiTarget, signal: AbortSignal) => Promise<AiPromptSection | undefined>;
+  collect: (
+    target: AskAiTarget,
+    signal: AbortSignal,
+    options: AiCollectOptions,
+  ) => Promise<AiPromptSection | undefined>;
 }
 
 export const aiContextSourceInjectionToken = getInjectionToken<AiContextSource>({

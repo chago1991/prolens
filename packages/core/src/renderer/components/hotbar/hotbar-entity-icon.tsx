@@ -102,7 +102,7 @@ class NonInjectedHotbarEntityIcon extends React.Component<HotbarEntityIconProps 
   }
 
   render() {
-    const { entity, className, onClick } = this.props;
+    const { entity, className, onClick, size } = this.props;
 
     return (
       <HotbarIcon
@@ -113,6 +113,7 @@ class NonInjectedHotbarEntityIcon extends React.Component<HotbarEntityIconProps 
         material={entity.spec.icon?.material}
         background={entity.spec.icon?.background}
         className={className}
+        size={size}
         active={this.isActive(entity)}
         onMenuOpen={() => this.onMenuOpen()}
         disabled={!entity}

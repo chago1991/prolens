@@ -7,8 +7,12 @@
  */
 
 import eventsAiContextSourceInjectable from "./events.injectable";
+import findingsAiContextSourceInjectable from "./findings.injectable";
 import logsAiContextSourceInjectable from "./logs.injectable";
 import manifestAiContextSourceInjectable from "./manifest.injectable";
+import metricsAiContextSourceInjectable from "./metrics.injectable";
+import rolloutHistoryAiContextSourceInjectable from "./rollout-history.injectable";
+import securityAiContextSourceInjectable from "./security.injectable";
 import warningsAiContextSourceInjectable from "./warnings.injectable";
 
 import type { DiContainerForInjection } from "@ogre-tools/injectable";
@@ -20,12 +24,32 @@ export function registerInjectables(di: DiContainerForInjection): void {
     /* Ignore duplicate registration */
   }
   try {
+    di.register(findingsAiContextSourceInjectable);
+  } catch (e) {
+    /* Ignore duplicate registration */
+  }
+  try {
     di.register(logsAiContextSourceInjectable);
   } catch (e) {
     /* Ignore duplicate registration */
   }
   try {
     di.register(manifestAiContextSourceInjectable);
+  } catch (e) {
+    /* Ignore duplicate registration */
+  }
+  try {
+    di.register(metricsAiContextSourceInjectable);
+  } catch (e) {
+    /* Ignore duplicate registration */
+  }
+  try {
+    di.register(rolloutHistoryAiContextSourceInjectable);
+  } catch (e) {
+    /* Ignore duplicate registration */
+  }
+  try {
+    di.register(securityAiContextSourceInjectable);
   } catch (e) {
     /* Ignore duplicate registration */
   }

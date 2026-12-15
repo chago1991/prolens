@@ -10,7 +10,14 @@ import { frontEndRouteInjectionToken } from "../../../common/front-end-routing/f
 import type { Route } from "../../../common/front-end-routing/front-end-route-injection-token";
 
 /** The pages of the GitOps view; no section is the dashboard. */
-export const gitOpsSections = ["applications", "applicationsets", "projects", "repositories", "clusters"] as const;
+export const gitOpsSections = [
+  "applications",
+  "applicationsets",
+  "projects",
+  "repositories",
+  "clusters",
+  "rollouts",
+] as const;
 
 export type GitOpsSection = (typeof gitOpsSections)[number];
 

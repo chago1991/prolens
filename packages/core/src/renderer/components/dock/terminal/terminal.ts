@@ -100,8 +100,19 @@ export class Terminal {
     this.xterm = new XTerm({
       cursorBlink: true,
       cursorStyle: "bar",
+      cursorWidth: 2,
       fontSize: this.fontSize,
       fontFamily: this.fontFamily,
+      // A little leading keeps 13px text readable; box-drawing and block
+      // characters are drawn by xterm itself (customGlyphs), so the frames of
+      // TUIs such as k9s, vim or Claude Code still join across lines.
+      lineHeight: 1.15,
+      letterSpacing: 0,
+      customGlyphs: true,
+      // Wide glyphs from a fallback font are scaled into their cell instead of
+      // overlapping the next one.
+      rescaleOverlappingGlyphs: true,
+      scrollback: 10_000,
     });
     // enable terminal addons
     this.xterm.loadAddon(this.fitAddon);

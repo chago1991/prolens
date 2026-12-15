@@ -41,7 +41,9 @@
         // which builds the path with join() where knip cannot see it
         "vitest.electron-stub.ts",
         // probes compiled by `type:check:environments` only, with no importer
-        "scripts/type-check-environments/expected-failures/**/*.ts"
+        "scripts/type-check-environments/expected-failures/**/*.ts",
+        // run by hand against a packaged build, see docs/VISUAL-REGRESSION.md
+        "scripts/visual-regression.mjs"
       ],
       // Trunk runs SVGO, so no dependency turns on the plugin that finds
       // svgo.config.js.

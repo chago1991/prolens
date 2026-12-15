@@ -9,6 +9,7 @@
 import loadArgoSecretsInjectable from "./argo-secrets.injectable";
 import runGitOpsActionInjectable from "./gitops-actions.injectable";
 import gitOpsSourceInjectable from "./gitops-source.injectable";
+import runRolloutActionInjectable from "./rollout-actions.injectable";
 import gitOpsRouteComponentInjectable from "./route-component.injectable";
 import { registerInjectables as registerSidebarInjectables } from "./sidebar/register-injectables";
 import gitOpsSidebarItemInjectable from "./sidebar-item.injectable";
@@ -38,6 +39,11 @@ export function registerInjectables(di: DiContainerForInjection): void {
   }
   try {
     di.register(runGitOpsActionInjectable);
+  } catch (e) {
+    /* Ignore duplicate registration */
+  }
+  try {
+    di.register(runRolloutActionInjectable);
   } catch (e) {
     /* Ignore duplicate registration */
   }

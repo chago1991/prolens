@@ -110,7 +110,7 @@ exports[`Deleting a cluster > when an internal kubeconfig cluster is used > when
         />
         <div
           class="mainLayout"
-          style="--sidebar-width: 200px;"
+          style="--sidebar-width: 280px;"
         >
           <div
             class="sidebar"
@@ -619,7 +619,7 @@ exports[`Deleting a cluster > when an internal kubeconfig cluster is used > when
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-welcome-page-entity"
-                  style="width: 40px; height: 40px; background: rgb(110, 77, 28);"
+                  style="width: 46px; height: 46px; background: rgb(110, 77, 28);"
                 >
                   WP
                 </div>
@@ -644,7 +644,7 @@ exports[`Deleting a cluster > when an internal kubeconfig cluster is used > when
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-catalog-entity"
-                  style="width: 40px; height: 40px; background: rgb(36, 110, 28);"
+                  style="width: 46px; height: 46px; background: rgb(36, 110, 28);"
                 >
                   Ca
                 </div>
@@ -931,7 +931,7 @@ exports[`Deleting a cluster > when the kubeconfig has multiple clusters > when t
         />
         <div
           class="mainLayout"
-          style="--sidebar-width: 200px;"
+          style="--sidebar-width: 280px;"
         >
           <div
             class="sidebar"
@@ -1440,7 +1440,7 @@ exports[`Deleting a cluster > when the kubeconfig has multiple clusters > when t
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-welcome-page-entity"
-                  style="width: 40px; height: 40px; background: rgb(110, 77, 28);"
+                  style="width: 46px; height: 46px; background: rgb(110, 77, 28);"
                 >
                   WP
                 </div>
@@ -1465,7 +1465,7 @@ exports[`Deleting a cluster > when the kubeconfig has multiple clusters > when t
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-catalog-entity"
-                  style="width: 40px; height: 40px; background: rgb(36, 110, 28);"
+                  style="width: 46px; height: 46px; background: rgb(36, 110, 28);"
                 >
                   Ca
                 </div>
@@ -1785,7 +1785,7 @@ exports[`Deleting a cluster > when the kubeconfig has multiple clusters > when t
         />
         <div
           class="mainLayout"
-          style="--sidebar-width: 200px;"
+          style="--sidebar-width: 280px;"
         >
           <div
             class="sidebar"
@@ -2294,7 +2294,7 @@ exports[`Deleting a cluster > when the kubeconfig has multiple clusters > when t
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-welcome-page-entity"
-                  style="width: 40px; height: 40px; background: rgb(110, 77, 28);"
+                  style="width: 46px; height: 46px; background: rgb(110, 77, 28);"
                 >
                   WP
                 </div>
@@ -2319,7 +2319,7 @@ exports[`Deleting a cluster > when the kubeconfig has multiple clusters > when t
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-catalog-entity"
-                  style="width: 40px; height: 40px; background: rgb(36, 110, 28);"
+                  style="width: 46px; height: 46px; background: rgb(36, 110, 28);"
                 >
                   Ca
                 </div>
@@ -2720,7 +2720,7 @@ exports[`Deleting a cluster > when the kubeconfig has multiple clusters > when t
         />
         <div
           class="mainLayout"
-          style="--sidebar-width: 200px;"
+          style="--sidebar-width: 280px;"
         >
           <div
             class="sidebar"
@@ -3229,7 +3229,7 @@ exports[`Deleting a cluster > when the kubeconfig has multiple clusters > when t
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-welcome-page-entity"
-                  style="width: 40px; height: 40px; background: rgb(110, 77, 28);"
+                  style="width: 46px; height: 46px; background: rgb(110, 77, 28);"
                 >
                   WP
                 </div>
@@ -3254,7 +3254,7 @@ exports[`Deleting a cluster > when the kubeconfig has multiple clusters > when t
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-catalog-entity"
-                  style="width: 40px; height: 40px; background: rgb(36, 110, 28);"
+                  style="width: 46px; height: 46px; background: rgb(36, 110, 28);"
                 >
                   Ca
                 </div>
@@ -3655,7 +3655,7 @@ exports[`Deleting a cluster > when the kubeconfig has only one cluster > when th
         />
         <div
           class="mainLayout"
-          style="--sidebar-width: 200px;"
+          style="--sidebar-width: 280px;"
         >
           <div
             class="sidebar"
@@ -4164,7 +4164,7 @@ exports[`Deleting a cluster > when the kubeconfig has only one cluster > when th
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-welcome-page-entity"
-                  style="width: 40px; height: 40px; background: rgb(110, 77, 28);"
+                  style="width: 46px; height: 46px; background: rgb(110, 77, 28);"
                 >
                   WP
                 </div>
@@ -4189,7 +4189,7 @@ exports[`Deleting a cluster > when the kubeconfig has only one cluster > when th
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-catalog-entity"
-                  style="width: 40px; height: 40px; background: rgb(36, 110, 28);"
+                  style="width: 46px; height: 46px; background: rgb(36, 110, 28);"
                 >
                   Ca
                 </div>

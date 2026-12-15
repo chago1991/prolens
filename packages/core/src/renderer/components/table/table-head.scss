@@ -8,6 +8,8 @@
   background-color: var(--tableHeaderBackground);
   border-bottom: 1px solid var(--borderFaintColor);
   color: var(--tableHeaderColor);
+  font-weight: var(--weight-medium);
+  min-height: 40px;
   display: flex;
   flex-shrink: 0;
   user-select: none;

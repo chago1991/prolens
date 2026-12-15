@@ -15,6 +15,11 @@
   .switchers {
     margin-bottom: $margin * 2;
     text-align: center;
+    font-size: var(--font-size-control);
+
+    .Radio {
+      padding: 5px 10px;
+    }
   }
 
   .graph {

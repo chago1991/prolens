@@ -9,14 +9,14 @@
   }
 
   &.selected:hover {
-    background-color: var(--blue);
+    background-color: var(--navSelectedBackground);
   }
 }
 
 .selected {
-  background-color: var(--blue);
-  color: white;
-  border-radius: 2px;
+  background-color: var(--navSelectedBackground);
+  color: var(--textColorAccent);
+  border-radius: 0;
   width: 100%;
 }
 
@@ -41,8 +41,8 @@
 }
 
 .selected {
-  color: white;
-  background-color: var(--blue);
+  color: var(--textColorAccent);
+  background-color: var(--navSelectedBackground);
 }
 
 .group {

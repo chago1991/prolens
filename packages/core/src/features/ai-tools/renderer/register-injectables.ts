@@ -11,6 +11,7 @@ import aiApprovalRequestListenerInjectable from "./ai-approval-request-listener.
 import aiApprovalResolvedListenerInjectable from "./ai-approval-resolved-listener.injectable";
 import aiApprovalsStateInjectable from "./ai-approvals-state.injectable";
 import aiAssistantTopBarItemInjectable from "./ai-assistant-top-bar-item.injectable";
+import aiKubeReaderInjectable from "./ai-kube-reader.injectable";
 import aiToolDetectionsInjectable from "./ai-tool-detections.injectable";
 import aiToolProvidersInjectable from "./ai-tool-providers.injectable";
 import answerAiApprovalInjectable from "./answer-ai-approval.injectable";
@@ -19,6 +20,7 @@ import askAiDialogStateInjectable from "./ask-ai-dialog-state.injectable";
 import askAiInClusterFrameListenerInjectable from "./ask-ai-in-cluster-frame-listener.injectable";
 import buildAskAiPromptInjectable from "./build-ask-ai-prompt.injectable";
 import { registerInjectables as registerContextSourcesInjectables } from "./context-sources/register-injectables";
+import investigateInjectable from "./investigate.injectable";
 import launchAiToolInjectable from "./launch-ai-tool.injectable";
 import navigateToAiToolsPreferencesInjectable from "./navigate-to-ai-tools-preferences.injectable";
 import openAskAiInjectable from "./open-ask-ai.injectable";
@@ -49,6 +51,11 @@ export function registerInjectables(di: DiContainerForInjection): void {
   }
   try {
     di.register(aiAssistantTopBarItemInjectable);
+  } catch (e) {
+    /* Ignore duplicate registration */
+  }
+  try {
+    di.register(aiKubeReaderInjectable);
   } catch (e) {
     /* Ignore duplicate registration */
   }
@@ -84,6 +91,11 @@ export function registerInjectables(di: DiContainerForInjection): void {
   }
   try {
     di.register(buildAskAiPromptInjectable);
+  } catch (e) {
+    /* Ignore duplicate registration */
+  }
+  try {
+    di.register(investigateInjectable);
   } catch (e) {
     /* Ignore duplicate registration */
   }

@@ -6,8 +6,8 @@
 
 .HotbarIcon {
   --corner: 0px 0px 0px 1px var(--clusterMenuBackground);
-  --iconActiveShadow: var(--corner), var(--corner), 0 0 0px 3px var(--clusterMenuBackground), 0 0 0px 6px var(--textColorAccent);
-  --iconHoverShadow: 0 0 0px 3px var(--clusterMenuBackground), 0 0 0px 6px var(--clusterMenuCellOutline);
+  --iconActiveShadow: 0 0 0 2px var(--clusterMenuBackground), 0 0 0 5px var(--primary);
+  --iconHoverShadow: 0 0 0 2px var(--clusterMenuBackground), 0 0 0 5px var(--textColorTertiary);
 
   display: flex;
   cursor: pointer;
@@ -27,8 +27,16 @@
 .avatar {
   border-radius: 6px;
 
+  font-weight: var(--weight-semibold);
+  font-size: var(--font-size-control);
+
   &.hasImage {
     background-color: var(--clusterMenuCellBackground);
+  }
+
+  /* Glyph of a material-icon tile (Home, Catalog): about half the tile. */
+  > :global(.Icon) {
+    --size: 24px;
   }
 }
 

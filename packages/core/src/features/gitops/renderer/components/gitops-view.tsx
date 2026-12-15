@@ -17,8 +17,10 @@ import loadArgoSecretsInjectable from "../argo-secrets.injectable";
 import runGitOpsActionInjectable from "../gitops-actions.injectable";
 import { clustersOf, namespacesOfApp, repositoriesOf } from "../gitops-model";
 import gitOpsSourceInjectable from "../gitops-source.injectable";
+import runRolloutActionInjectable from "../rollout-actions.injectable";
 import { AppCard, AppDetails } from "./gitops-applications";
 import { GitOpsAppSets, GitOpsClusters, GitOpsDashboard, GitOpsProjects, GitOpsRepositories } from "./gitops-pages";
+import { GitOpsRollouts } from "./gitops-rollouts";
 import { matchesSearch, needsAttention } from "./gitops-ui";
 import styles from "./gitops-view.module.scss";
 
@@ -32,11 +34,13 @@ import type { LoadArgoSecrets } from "../argo-secrets.injectable";
 import type { RunGitOpsAction } from "../gitops-actions.injectable";
 import type { ArgoSecretFields, GitOpsApp } from "../gitops-model";
 import type { GitOpsSource } from "../gitops-source.injectable";
+import type { RunRolloutAction } from "../rollout-actions.injectable";
 
 interface Dependencies {
   readonly source: GitOpsSource;
   readonly subscribeStores: SubscribeStores;
   readonly runAction: RunGitOpsAction;
+  readonly runRolloutAction: RunRolloutAction;
   readonly showDetails: ShowDetails;
   readonly openLink: (url: string) => Promise<void>;
   readonly pathParameters: IComputedValue<Record<string, string>>;
@@ -53,6 +57,7 @@ const titles: Record<GitOpsSection | "dashboard", string> = {
   projects: "Projects",
   repositories: "Repositories",
   clusters: "Clusters",
+  rollouts: "Rollouts",
 };
 
 const toSection = (value: string | undefined): GitOpsSection | undefined =>
@@ -215,6 +220,22 @@ const NonInjectedGitOpsView = observer((props: Dependencies) => {
             />
           </div>
         );
+      case "rollouts":
+        return (
+          <div className={styles.page}>
+            <GitOpsRollouts
+              showDetails={listProps.showDetails}
+              onAction={props.runRolloutAction}
+              items={source.rollouts
+                .get()
+                .filter(
+                  (rollout) =>
+                    inNamespace(namespace, rollout.namespace) &&
+                    matchesSearch(search, rollout.name, rollout.namespace, rollout.phase, ...rollout.images),
+                )}
+            />
+          </div>
+        );
       case "clusters":
         return (
           <div className={styles.page}>
@@ -289,8 +310,8 @@ const NonInjectedGitOpsView = observer((props: Dependencies) => {
           <div className={styles.empty}>
             <h3>No GitOps controller found</h3>
             <p>
-              ProLens shows Argo CD Applications and Flux Kustomizations and HelmReleases when their CRDs are installed
-              and you may list them.
+              ProLens shows Argo CD Applications, Argo Rollouts and Flux Kustomizations and HelmReleases when their CRDs
+              are installed and you may list them.
             </p>
           </div>
         </div>
@@ -307,6 +328,7 @@ export const GitOpsView = withInjectables<Dependencies>(NonInjectedGitOpsView, {
     source: di.inject(gitOpsSourceInjectable),
     subscribeStores: di.inject(subscribeStoresInjectable),
     runAction: di.inject(runGitOpsActionInjectable),
+    runRolloutAction: di.inject(runRolloutActionInjectable),
     showDetails: di.inject(showDetailsInjectable),
     openLink: di.inject(openLinkInBrowserInjectable),
     pathParameters: di.inject(routePathParametersInjectable, di.inject(gitOpsRouteInjectable)),

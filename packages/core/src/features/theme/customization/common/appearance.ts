@@ -24,7 +24,7 @@ export const maxUiFontSize = 18;
 export const defaultAppearancePreferences: AppearancePreferences = {
   accentColor: undefined,
   density: "comfortable",
-  fontSize: 13,
+  fontSize: 16,
 };
 
 const hexColorPattern = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;

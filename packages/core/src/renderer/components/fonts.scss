@@ -4,7 +4,26 @@
  * Licensed under MIT License. See LICENSE in root directory for more information.
  */
 
-// App's main font
+// App's main font: Inter (SIL Open Font License 1.1, see ../fonts/Inter-LICENSE.txt),
+// one variable file for every weight from 100 to 900.
+// Downloaded from: https://github.com/rsms/inter/releases
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/InterVariable.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/InterVariable-Italic.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 100 900;
+  font-style: italic;
+}
+
+// Former main font, kept for extensions and custom themes that name it.
 // Downloaded from: https://fonts.google.com/specimen/Roboto
 @font-face {
   font-family: "Roboto";

@@ -32,11 +32,11 @@ const NonInjectedClusterMetricSwitchers = observer(
     hasCPUMetrics,
     hasMemoryMetrics,
   }: Dependencies & ClusterMetricSwitchersProps) => (
-    <div className={`flex gap-2 ${styles.container}`}>
-      <div className={`grow shrink-0 basis-0 ${styles.nodeRoleBox}`}>
+    <div className={`flex ${styles.container}`}>
+      <div className={styles.nodeRoleBox}>
         <RadioGroup
           asButtons
-          className="RadioGroup flex gap-2"
+          className={`RadioGroup flex ${styles.segmented}`}
           value={selectedNodeRoleForMetrics.value.get()}
           onChange={selectedNodeRoleForMetrics.set}
         >
@@ -47,10 +47,10 @@ const NonInjectedClusterMetricSwitchers = observer(
       <div className={styles.timeRangeBox}>
         <MetricsTimeRangeSelector />
       </div>
-      <div className={`grow shrink-0 basis-0 ${styles.metricTypeBox}`}>
+      <div className={styles.metricTypeBox}>
         <RadioGroup
           asButtons
-          className="RadioGroup flex gap-2"
+          className={`RadioGroup flex ${styles.segmented}`}
           value={selectedMetricsType.value.get()}
           onChange={selectedMetricsType.set}
         >

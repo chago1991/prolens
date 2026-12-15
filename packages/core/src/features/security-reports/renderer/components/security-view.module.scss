@@ -1,0 +1,170 @@
+/**
+ * Copyright (c) Freelens Authors. All rights reserved.
+ * Licensed under MIT License. See LICENSE in root directory for more information.
+ */
+
+.view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--borderFaintColor);
+
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 8px 0 0;
+    font-size: 16px;
+  }
+
+  select,
+  input {
+    padding: 4px 8px;
+    border: 1px solid var(--borderFaintColor);
+    border-radius: var(--border-radius);
+    background: var(--inputControlBackground);
+    color: var(--textColorPrimary);
+  }
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+
+  button {
+    padding: 4px 10px;
+    border: 1px solid var(--borderFaintColor);
+    border-radius: var(--border-radius);
+    background: transparent;
+    color: var(--textColorSecondary);
+    cursor: pointer;
+
+    &[aria-pressed="true"] {
+      color: var(--textColorAccent);
+      border-color: var(--primary);
+    }
+  }
+}
+
+.body {
+  flex: 1;
+  overflow: auto;
+  padding: 16px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.stat {
+  padding: 12px;
+  border: 1px solid var(--borderFaintColor);
+  border-radius: var(--border-radius);
+  background: var(--contentColor);
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+
+  strong {
+    display: block;
+    margin-bottom: 6px;
+  }
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+
+  th,
+  td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--borderFaintColor);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    color: var(--textColorSecondary);
+    font-weight: normal;
+  }
+
+  tbody tr.clickable {
+    cursor: pointer;
+
+    &:hover {
+      background: var(--hoverBackground, rgba(127, 127, 127, 0.08));
+    }
+  }
+}
+
+.counts {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.sev {
+  display: inline-block;
+  min-width: 22px;
+  padding: 0 6px;
+  border-radius: 9px;
+  font-size: 11px;
+  text-align: center;
+  background: var(--borderFaintColor);
+}
+
+.CRITICAL {
+  background: var(--colorError);
+  color: var(--textColorAccent);
+}
+
+.HIGH {
+  background: var(--colorWarning);
+  color: var(--textColorAccent);
+}
+
+.MEDIUM {
+  background: var(--colorInfo);
+  color: var(--textColorAccent);
+}
+
+.zero {
+  opacity: 0.35;
+}
+
+.findings {
+  margin: 4px 0 8px;
+  padding-left: 0;
+  list-style: none;
+
+  li {
+    padding: 3px 0;
+  }
+}
+
+.muted {
+  color: var(--textColorSecondary);
+}
+
+.empty {
+  max-width: 640px;
+  margin: 48px auto;
+  text-align: center;
+}
+
+h3.section {
+  margin: 20px 0 8px;
+  font-size: 14px;
+}

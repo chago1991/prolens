@@ -128,7 +128,7 @@ describe("Ask AI", () => {
         type: "Warning",
         reason: "BackOff",
         count: 7,
-        lastTimestamp: "2026-01-01T10:00:00Z",
+        lastTimestamp: new Date().toISOString(),
         message: "Back-off restarting failed container web",
         involvedObject: { kind: "Pod", name: "web-1", namespace: "shop" },
       },
@@ -183,7 +183,7 @@ describe("Ask AI", () => {
       expect(prompt).toContain("Warning BackOff (x7) Pod shop/web-1: Back-off restarting failed container web");
       expect(callForLogs).toHaveBeenCalledWith(
         { name: "web-1", namespace: "shop" },
-        { container: "web", tailLines: 200 },
+        expect.objectContaining({ container: "web", tailLines: 200 }),
         expect.anything(),
       );
       expect(prompt).toContain("starting server");
@@ -221,7 +221,7 @@ describe("Ask AI", () => {
       expect(prompt).not.toContain("abcd1234secret");
       expect(callForLogs.mock.calls[0]).toEqual([
         { name: "web-7d9-x1", namespace: "shop" },
-        { container: "app", tailLines: 200 },
+        expect.objectContaining({ container: "app", tailLines: 200 }),
         expect.anything(),
       ]);
       expect(prompt).toContain("### Logs of pod web-7d9-x1");

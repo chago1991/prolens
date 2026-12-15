@@ -24,4 +24,5 @@ export const logTabDataValidator = Joi.object<LogTabData>({
   showTimestamps: Joi.boolean().required(),
   showPrevious: Joi.boolean().required(),
   showWordWrap: Joi.boolean().required(),
+  levelFilter: Joi.string().valid("all", "warning", "error").optional(),
 });

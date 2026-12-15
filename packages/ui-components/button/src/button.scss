@@ -9,17 +9,19 @@
 .Button {
   position: relative;
   overflow: hidden; // required for transition effect on hover
-  color: white;
+  color: var(--textColorAccent, white);
   font-family: var(--font-main);
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-  border-radius: var(--border-radius);
+  border-radius: var(--corner-md, var(--border-radius));
   background: var(--buttonDefaultBackground);
   padding: math.round(8px * 0.9) 8px * 1.5;
+  min-height: var(--control-height, auto);
   flex-shrink: 0;
   line-height: 1;
-  font-size: var(--font-size);
+  font-size: var(--font-size-control, var(--font-size));
+  font-weight: var(--weight-medium, 500);
   user-select: none;
 
   &[href] {
@@ -27,10 +29,12 @@
   }
 
   &.primary {
+    color: white;
     background: var(--buttonPrimaryBackground);
   }
 
   &.accent {
+    color: white;
     background: var(--buttonAccentBackground);
   }
 

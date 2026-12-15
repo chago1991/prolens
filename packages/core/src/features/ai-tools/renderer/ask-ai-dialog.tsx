@@ -9,7 +9,13 @@ import { observer } from "mobx-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Dialog } from "../../../renderer/components/dialog";
 import userPreferencesStateInjectable from "../../user-preferences/common/state.injectable";
-import { defaultPresetFor, describeTarget, presetsFor } from "../common/ask-ai-request";
+import {
+  aiTimeRanges,
+  defaultAiTimeRange,
+  defaultPresetFor,
+  describeTarget,
+  presetsFor,
+} from "../common/ask-ai-request";
 import { AiToolBadge } from "./ai-tool-badge";
 import aiToolDetectionsInjectable from "./ai-tool-detections.injectable";
 import aiToolProvidersInjectable from "./ai-tool-providers.injectable";
@@ -56,6 +62,7 @@ const AskAiDialogContent = observer(
       available.filter((source) => source.isEnabledByDefaultFor(target)).map((source) => source.id),
     );
     const [providerId, setProviderId] = useState(state.aiTool);
+    const [timeRange, setTimeRange] = useState(defaultAiTimeRange);
     const [preview, setPreview] = useState<string>();
     const [error, setError] = useState<string>();
     const [busy, setBusy] = useState(false);
@@ -75,7 +82,7 @@ const AskAiDialogContent = observer(
       abort.current?.abort();
       abort.current = new AbortController();
 
-      return buildPrompt({ target, question, sourceIds, signal: abort.current.signal });
+      return buildPrompt({ target, question, sourceIds, signal: abort.current.signal, timeRange });
     };
 
     const run = async (action: "preview" | "launch") => {
@@ -190,6 +197,29 @@ const AskAiDialogContent = observer(
               data-testid="ask-ai-question"
             />
           </div>
+
+          {target.type !== "yaml" && (
+            <div>
+              <span className={styles.label}>Time range</span>
+              <div className={styles.chips} role="group" aria-label="Time range">
+                {aiTimeRanges.map((range) => (
+                  <button
+                    key={range.id}
+                    type="button"
+                    className={styles.chip}
+                    aria-pressed={timeRange.id === range.id}
+                    onClick={() => {
+                      setTimeRange(range);
+                      setPreview(undefined);
+                    }}
+                    data-testid={`ask-ai-time-range-${range.id}`}
+                  >
+                    {range.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
 
           {available.length > 0 && (
             <div>

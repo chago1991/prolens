@@ -72,7 +72,7 @@
     }
 
     &:hover::after {
-      background: var(--blue);
+      background: var(--primary);
       transition: background 0.2s 0.5s;
     }
   }

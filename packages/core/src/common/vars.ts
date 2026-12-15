@@ -8,9 +8,9 @@ import { branding } from "./branding";
 
 // App's common configuration for any process (main, renderer, build pipeline, etc.)
 export const defaultColorThemePreference = "system";
-export const defaultFontSize = 12;
-export const defaultTerminalFontFamily = "RobotoMono";
-export const defaultEditorFontFamily = "RobotoMono";
+export const defaultFontSize = 13;
+export const defaultTerminalFontFamily = "JetBrainsMono";
+export const defaultEditorFontFamily = "JetBrainsMono";
 
 // Apis
 export const apiPrefix = "/api"; // local router apis

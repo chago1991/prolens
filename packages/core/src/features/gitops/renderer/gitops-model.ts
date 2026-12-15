@@ -10,13 +10,13 @@ export const fluxSourceGroup = "source.toolkit.fluxcd.io";
 
 /** The custom resources the GitOps view reads, by group. */
 export const gitOpsKinds: Record<string, readonly string[]> = {
-  [argoGroup]: ["Application", "ApplicationSet", "AppProject"],
+  [argoGroup]: ["Application", "ApplicationSet", "AppProject", "Rollout"],
   [fluxKustomizeGroup]: ["Kustomization"],
   [fluxHelmGroup]: ["HelmRelease"],
   [fluxSourceGroup]: ["GitRepository", "OCIRepository", "HelmRepository", "Bucket"],
 };
 
-export type GitOpsTool = "Argo CD" | "Flux";
+export type GitOpsTool = "Argo CD" | "Argo Rollouts" | "Flux";
 export type SyncState = "Synced" | "OutOfSync" | "Progressing" | "Failed" | "Suspended" | "Unknown";
 export type HealthState = "Healthy" | "Progressing" | "Degraded" | "Suspended" | "Missing" | "Unknown";
 

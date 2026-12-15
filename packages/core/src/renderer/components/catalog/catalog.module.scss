@@ -133,8 +133,8 @@
 
 .activeTab,
 .activeTab:hover {
-  background-color: var(--blue);
-  --color-active: white;
+  background-color: var(--navSelectedBackground);
+  --color-active: var(--textColorAccent);
 }
 
 .catalogAvatar {
