@@ -41,14 +41,49 @@
   --padding: var(--unit);
   --margin: var(--unit);
   --border-radius: 3px;
-  --font-main: "Roboto", "Helvetica", "Arial", sans-serif;
-  --font-monospace: Lucida Console, Monaco, Consolas, monospace; // some defaults
-  --font-terminal: var(--font-monospace); // overridden in terminal.ts, managed by common/user-store.ts
-  --font-size-small: calc(1.5 * var(--unit));
-  --font-size: calc(1.75 * var(--unit));
-  --font-size-big: calc(2 * var(--unit));
-  --main-layout-header: 40px;
-  --status-bar-height: 21px;
+
+  /*
+   * Design tokens. The values were measured on Lens Desktop at a 1x scale
+   * factor, where a screen pixel is a CSS pixel; docs/DESIGN-SYSTEM.md lists
+   * them. Colours are theme tokens (themes/prolens/palettes.ts); these are the
+   * dimensions, which do not change with the theme.
+   */
+  --font-main: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", "Noto Sans Georgian", "DejaVu Sans", sans-serif;
+  --font-monospace: "JetBrainsMono", "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  --font-terminal: var(--font-monospace); /* overridden in terminal.ts, managed by common/user-store.ts */
+  --font-size-small: 14px;
+  --font-size: 16px;
+  --font-size-big: 18px;
+  /* Derived from --font-size, so the font size preference scales all of them. */
+  --font-size-badge: 11px;
+  --font-size-caption: calc(var(--font-size) - 4px);
+  --font-size-control: calc(var(--font-size) - 2px);
+  --font-size-title: calc(var(--font-size) + 6px);
+  --font-size-section: calc(var(--font-size) + 4px);
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --line-height-ui: 1.3;
+
+  --corner-sm: 3px;
+  --corner-md: 4px;
+  --corner-lg: 6px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 28px;
+
+  --main-layout-header: 48px;
+  --tab-bar-height: 42px;
+  --toolbar-height: 52px;
+  --nav-row-height: 29px;
+  --nav-indent: 9px;
+  --control-height: 31px;
+  --chip-height: 28px;
+  --icon-size-nav: 16px;
+  --status-bar-height: 24px;
+  --scrollbar-size: 10px;
 }
 
 /*
@@ -75,17 +110,21 @@
 }
 
 ::-webkit-scrollbar {
-  width: 16px;
-  height: 15px; // Align sizes visually
+  width: var(--scrollbar-size);
+  height: var(--scrollbar-size);
   background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
   background: var(--scrollBarColor);
   background-clip: padding-box;
-  border: 4px solid transparent;
-  border-right-width: 5px;
-  border-radius: 16px;
+  border: 2px solid transparent;
+  border-radius: var(--scrollbar-size);
+  min-height: 32px;
+
+  &:hover {
+    background-color: var(--textColorTertiary);
+  }
 }
 
 ::-webkit-scrollbar-corner {
@@ -106,6 +145,9 @@ body {
   color: var(--textColorPrimary);
   font-size: var(--font-size);
   font-family: var(--font-main);
+  line-height: var(--line-height-ui);
+  text-rendering: optimizeLegibility;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 #terminal-init {
@@ -148,10 +190,10 @@ ul {
 }
 
 h1 {
-  color: var(--textColorPrimary);
+  color: var(--textColorAccent);
   font-size: 28px;
-  font-weight: normal;
-  letter-spacing: -0.01em;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.015em;
   margin: 0;
 }
 
@@ -192,11 +234,11 @@ code {
   border-radius: $radius;
   font-family: $font-monospace;
   font-size: calc(var(--font-size) * 0.9);
-  color: #b4b5b4;
+  color: var(--textColorSecondary);
 
   &.block {
     @include mixins.hidden-scrollbar;
-    background: #1a1919;
+    background: var(--canvasBackground);
     display: block;
     white-space: pre;
     padding: $padding * 2;

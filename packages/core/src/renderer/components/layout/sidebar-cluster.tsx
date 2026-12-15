@@ -52,7 +52,7 @@ const NonInjectedSidebarCluster = observer(
       // render a Loading version of the SidebarCluster
       return (
         <div className={styles.SidebarCluster}>
-          <Avatar title="??" background="var(--halfGray)" size={40} className={styles.loadingAvatar} />
+          <Avatar title="??" background="var(--halfGray)" size={32} className={styles.loadingAvatar} />
           <div className={styles.loadingClusterName} />
         </div>
       );
@@ -102,7 +102,7 @@ const NonInjectedSidebarCluster = observer(
         <Avatar
           title={clusterEntity.getName()}
           colorHash={`${clusterEntity.getName()}-${clusterEntity.metadata.source}`}
-          size={40}
+          size={32}
           src={clusterEntity.spec.icon?.src}
           background={clusterEntity.spec.icon?.background}
           className={styles.avatar}

@@ -285,7 +285,7 @@ describe("cluster - sidebar and tab navigation for core", () => {
               sidebar: {
                 // The default page, Workloads > Overview, expanded Workloads.
                 expanded: { "sidebar-item-some-parent": true, "sidebar-item-workloads": true },
-                width: 200,
+                width: 280,
               },
             });
           });

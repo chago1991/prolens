@@ -44,3 +44,15 @@ scripts/knip-install-missing-packages.sh
 ```
 
 Review the resulting `package.json` changes before committing them.
+
+## visual-regression.mjs
+
+Launches the packaged application with Playwright, connects the cluster of the
+given kubeconfig and saves screenshots of the main views at each window size.
+
+```bash
+node scripts/visual-regression.mjs --kubeconfig <file> --out <dir> \
+  --label after --scale 2 --sizes 1440x900,1920x1080
+```
+
+See `docs/VISUAL-REGRESSION.md` for the procedure and what to compare.

@@ -25,6 +25,11 @@ export interface BarChartProps extends ChartProps {
   name?: string;
   minTime?: number; // Minimum timestamp (unix seconds) for x-axis
   maxTime?: number; // Maximum timestamp (unix seconds) for x-axis
+  /**
+   * "bar" (default) draws bars for short ranges and a stepped line for long
+   * ones; "area" always draws a filled line, as the Lens usage-over-time chart.
+   */
+  variant?: "bar" | "area";
 }
 
 const getBarColor = ({ dataset }: ScriptableContext<"bar" | "line">): string =>
@@ -140,9 +145,12 @@ const NonInjectedBarChart = observer(
     maxTime,
     plugins,
     options: customOptions,
+    variant = "bar",
     ...settings
   }: Dependencies & BarChartProps) => {
-    const { textColorPrimary, borderFaintColor, chartStripesColor } = activeTheme.get().colors;
+    const { textColorPrimary, textColorTertiary, borderFaintColor, chartStripesColor } = activeTheme.get().colors;
+    const isArea = variant === "area";
+    const tickColor = isArea ? textColorTertiary : textColorPrimary;
     const { datasets: rawDatasets = [], ...rest } = data;
     const timeRangeSeconds = maxTime && minTime ? maxTime - minTime : 3600;
     const timeUnit = getBarChartTimeUnit(timeRangeSeconds);
@@ -150,29 +158,46 @@ const NonInjectedBarChart = observer(
       ? Math.max(Math.floor(timeRangeSeconds / rawDatasets[0].data.length), 1)
       : 60;
     const useSteppedStyle = inferredStepSeconds >= ONE_HOUR_SECONDS || timeRangeSeconds >= ONE_DAY_SECONDS;
+    const areaDataset = (item: (typeof rawDatasets)[number]) => ({
+      type: ChartKind.LINE,
+      borderWidth: 2,
+      stepped: false,
+      tension: 0.25,
+      pointRadius: 0,
+      pointHoverRadius: 3,
+      fill: "origin",
+      backgroundColor: getBarColor({ dataset: item } as never),
+      ...item,
+    });
 
     const datasets = rawDatasets
       .filter((set) => set.data?.length)
-      .map((item) => ({
-        type: useSteppedStyle ? ChartKind.LINE : ChartKind.BAR,
-        borderWidth: useSteppedStyle ? 2 : { top: 3 },
-        barPercentage: useSteppedStyle ? undefined : 1,
-        categoryPercentage: useSteppedStyle ? undefined : 1,
-        stepped: useSteppedStyle,
-        tension: useSteppedStyle ? 0 : undefined,
-        pointRadius: useSteppedStyle ? 0 : undefined,
-        pointHoverRadius: useSteppedStyle ? 2 : undefined,
-        fill: useSteppedStyle,
-        backgroundColor: useSteppedStyle ? getBarColor({ dataset: item } as never) : undefined,
-        ...item,
-      }));
+      .map((item) =>
+        isArea
+          ? areaDataset(item)
+          : {
+              type: useSteppedStyle ? ChartKind.LINE : ChartKind.BAR,
+              borderWidth: useSteppedStyle ? 2 : { top: 3 },
+              barPercentage: useSteppedStyle ? undefined : 1,
+              categoryPercentage: useSteppedStyle ? undefined : 1,
+              stepped: useSteppedStyle,
+              tension: useSteppedStyle ? 0 : undefined,
+              pointRadius: useSteppedStyle ? 0 : undefined,
+              pointHoverRadius: useSteppedStyle ? 2 : undefined,
+              fill: useSteppedStyle,
+              backgroundColor: useSteppedStyle ? getBarColor({ dataset: item } as never) : undefined,
+              ...item,
+            },
+      );
 
-    plugins ??= [
-      new ZebraStripesPlugin({
-        stripeColor: chartStripesColor,
-        interval: datasets[0]?.data?.length,
-      }),
-    ];
+    plugins ??= isArea
+      ? []
+      : [
+          new ZebraStripesPlugin({
+            stripeColor: chartStripesColor,
+            interval: datasets[0]?.data?.length,
+          }),
+        ];
 
     if (datasets.length === 0) {
       return <NoMetrics />;
@@ -236,9 +261,9 @@ const NonInjectedBarChart = observer(
             autoSkipPadding: 12,
             maxTicksLimit: maxTimeTicks,
             source: "auto",
-            color: textColorPrimary,
+            color: tickColor,
             font: {
-              size: 11,
+              size: 12,
             },
             maxRotation: 0,
             minRotation: 0,
@@ -267,9 +292,9 @@ const NonInjectedBarChart = observer(
           },
           ticks: {
             maxTicksLimit: 6,
-            color: textColorPrimary,
+            color: tickColor,
             font: {
-              size: 11,
+              size: 12,
             },
             padding: 8,
           },
@@ -321,7 +346,7 @@ const NonInjectedBarChart = observer(
     return (
       <Chart
         className={cssNames("BarChart flex flex-col grow shrink-0 basis-0", className)}
-        type={useSteppedStyle ? ChartKind.LINE : ChartKind.BAR}
+        type={isArea || useSteppedStyle ? ChartKind.LINE : ChartKind.BAR}
         data={{ datasets, ...rest }}
         options={merge(barOptions, customOptions)}
         plugins={plugins}

@@ -12,6 +12,7 @@ import gitOpsClustersSidebarItemInjectable from "./clusters-sidebar-item.injecta
 import gitOpsDashboardSidebarItemInjectable from "./dashboard-sidebar-item.injectable";
 import gitOpsProjectsSidebarItemInjectable from "./projects-sidebar-item.injectable";
 import gitOpsRepositoriesSidebarItemInjectable from "./repositories-sidebar-item.injectable";
+import gitOpsRolloutsSidebarItemInjectable from "./rollouts-sidebar-item.injectable";
 import gitOpsSettingsSidebarItemInjectable from "./settings-sidebar-item.injectable";
 
 import type { DiContainerForInjection } from "@ogre-tools/injectable";
@@ -44,6 +45,11 @@ export function registerInjectables(di: DiContainerForInjection): void {
   }
   try {
     di.register(gitOpsRepositoriesSidebarItemInjectable);
+  } catch (e) {
+    /* Ignore duplicate registration */
+  }
+  try {
+    di.register(gitOpsRolloutsSidebarItemInjectable);
   } catch (e) {
     /* Ignore duplicate registration */
   }

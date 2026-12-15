@@ -31,6 +31,8 @@ export interface ThemePalette {
   surfaceActive: string;
   border: string;
   borderFaint: string;
+  /** Border of inputs and selects. Defaults to `border`. */
+  borderStrong?: string;
   text: string;
   textSecondary: string;
   textMuted: string;
@@ -44,6 +46,8 @@ export interface ThemePalette {
   golden: string;
   shadow: string;
   scrollbar: string;
+  /** Data series of the cluster charts. */
+  chart?: Partial<{ usage: string; requests: string; limits: string; allocatable: string; capacity: string }>;
   monacoTheme: MonacoTheme;
   terminal: Partial<Record<TerminalColorName, string>>;
 }
@@ -175,7 +179,7 @@ export const paletteToColors = (p: ThemePalette): Record<LensColorName, string> 
     buttonAccentBackground: p.error,
     buttonDisabledBackground: withAlpha(p.textMuted, 0.4),
     tableBgcStripe: isDark ? withAlpha("#ffffff", 0.02) : withAlpha("#000000", 0.02),
-    tableBgcSelected: withAlpha(p.accent, isDark ? 0.18 : 0.12),
+    tableBgcSelected: p.surfaceActive,
     tableHeaderBackground: p.surfaceRaised,
     tableHeaderColor: p.textStrong,
     tableSelectedRowColor: p.textStrong,
@@ -234,11 +238,14 @@ export const paletteToColors = (p: ThemePalette): Record<LensColorName, string> 
     filterAreaBackground: p.surface,
     chartLiveBarBackground: withAlpha("#000000", isDark ? 0.2 : 0.08),
     chartStripesColor: withAlpha(p.text, 0.04),
-    chartCapacityColor: p.border,
-    pieChartDefaultColor: p.surfaceActive,
+    chartCapacityColor: p.chart?.allocatable ?? p.border,
+    pieChartDefaultColor: p.chart?.capacity ?? p.surfaceActive,
+    chartUsageColor: p.chart?.usage ?? p.magenta,
+    chartRequestsColor: p.chart?.requests ?? p.success,
+    chartLimitsColor: p.chart?.limits ?? p.info,
     inputOptionHoverColor: p.textStrong,
     inputControlBackground: p.canvas,
-    inputControlBorder: p.border,
+    inputControlBorder: p.borderStrong ?? p.border,
     inputControlHoverBorder: withAlpha(p.accent, 0.7),
     lineProgressBackground: p.surfaceActive,
     menuSelectedOptionBgc: p.surfaceActive,
@@ -303,7 +310,6 @@ export const withAccentColor = <T extends Pick<LensTheme, "colors" | "terminalCo
     colors: {
       ...theme.colors,
       ...accentColors(accent),
-      tableBgcSelected: withAlpha(accent, 0.18),
       inputControlHoverBorder: withAlpha(accent, 0.7),
       clusterMenuCellOutline: withAlpha(accent, 0.6),
     },

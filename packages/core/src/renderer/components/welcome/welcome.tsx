@@ -20,7 +20,7 @@ import type { IComputedValue } from "mobx";
 
 import type { WelcomeMenuRegistration } from "./welcome-menu-items/welcome-menu-registration";
 
-export const defaultWidth = 320;
+export const defaultWidth = 440;
 
 interface Dependencies {
   welcomeMenuItems: IComputedValue<WelcomeMenuRegistration[]>;
@@ -56,10 +56,21 @@ const NonInjectedWelcome = observer(({ welcomeMenuItems, productName, newVersion
 
             <ul className="block" style={{ width: `${defaultWidth}px` }} data-testid="welcome-menu-container">
               {welcomeMenuItems.get().map((item, index) => (
-                <li key={index} className="flex grid-12" onClick={() => item.click()}>
-                  <Icon material={item.icon} className="col-1" />
-                  <a className="col-10">{typeof item.title === "string" ? item.title : item.title()}</a>
-                  <Icon material="navigate_next" className="col-1" />
+                <li
+                  key={index}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => item.click()}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault();
+                      item.click();
+                    }
+                  }}
+                >
+                  <Icon material={item.icon} className="itemIcon" />
+                  <a>{typeof item.title === "string" ? item.title : item.title()}</a>
+                  <Icon material="chevron_right" className="itemChevron" />
                 </li>
               ))}
             </ul>

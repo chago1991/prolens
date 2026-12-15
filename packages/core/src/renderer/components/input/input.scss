@@ -34,7 +34,7 @@
   label {
     position: relative;
     padding: $padding * 0.75 0;
-    border-bottom: 1px solid var(--halfGray);
+    border-bottom: 1px solid var(--inputControlBorder);
     line-height: 1;
 
     &:after {
@@ -107,8 +107,10 @@
         }
       }
       label {
-        border-radius: $radius;
-        border: 1px solid var(--halfGray);
+        border-radius: var(--corner-md);
+        border: 1px solid var(--inputControlBorder);
+        min-height: var(--control-height);
+        font-size: var(--font-size-control);
         color: inherit;
         padding: $padding * 0.25 * 3 $padding * 0.25 * 3;
 
@@ -124,8 +126,8 @@
         label {
           background: var(--inputControlBackground);
           border-color: var(--inputControlBorder);
-          color: var(--textColorTertiary);
-          padding: $padding;
+          color: var(--textColorPrimary);
+          padding: 6px 10px;
           transition: border-color 0.1s;
 
           &:hover {

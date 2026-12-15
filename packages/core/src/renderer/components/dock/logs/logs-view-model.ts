@@ -12,6 +12,7 @@ import {
   defaultLogViewerPreferences,
 } from "../../../../features/user-preferences/common/preferences-helpers";
 import { getTimestampedLogFilename } from "./get-timestamped-log-filename";
+import { matchesLogLevel } from "./log-levels";
 import { stripAnsiColors } from "./merge-pod-logs";
 
 import type { ResourceDescriptor } from "@freelensapp/kube-api";
@@ -69,9 +70,26 @@ export class LogTabViewModel {
   }
 
   readonly isLoading = computed(() => this.dependencies.areLogsPresent(this.tabId));
-  readonly logs = computed(() => this.dependencies.getLogs(this.tabId));
-  readonly logsWithoutTimestamps = computed(() => this.dependencies.getLogsWithoutTimestamps(this.tabId));
-  readonly timestampSplitLogs = computed(() => this.dependencies.getTimestampSplitLogs(this.tabId));
+  /** The level filter of the tab; the three views of the logs below apply it alike, so their lines stay aligned. */
+  readonly levelFilter = computed(() => this.logTabData.get()?.levelFilter ?? "all");
+  readonly logs = computed(() => {
+    const filter = this.levelFilter.get();
+    const logs = this.dependencies.getLogs(this.tabId);
+
+    return filter === "all" ? logs : logs.filter((line) => matchesLogLevel(line, filter));
+  });
+  readonly logsWithoutTimestamps = computed(() => {
+    const filter = this.levelFilter.get();
+    const logs = this.dependencies.getLogsWithoutTimestamps(this.tabId);
+
+    return filter === "all" ? logs : logs.filter((line) => matchesLogLevel(line, filter));
+  });
+  readonly timestampSplitLogs = computed(() => {
+    const filter = this.levelFilter.get();
+    const logs = this.dependencies.getTimestampSplitLogs(this.tabId);
+
+    return filter === "all" ? logs : logs.filter(([, line]) => matchesLogLevel(line, filter));
+  });
   readonly logTabData = computed(() => this.dependencies.getLogTabData(this.tabId));
   readonly pods = computed(() => {
     const data = this.logTabData.get();

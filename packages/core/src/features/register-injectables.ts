@@ -9,6 +9,7 @@
 import { registerInjectables as registerAiToolsInjectables } from "./ai-tools/register-injectables";
 import { registerInjectables as registerArchitectureExplorerInjectables } from "./architecture-explorer/register-injectables";
 import { registerInjectables as registerClusterInjectables } from "./cluster/register-injectables";
+import { registerInjectables as registerCostAllocationInjectables } from "./cost-allocation/register-injectables";
 import { registerInjectables as registerExtensionCredentialsInjectables } from "./extension-credentials/register-injectables";
 import { registerInjectables as registerExtensionsInjectables } from "./extensions/register-injectables";
 import { registerInjectables as registerFavoritesInjectables } from "./favorites/register-injectables";
@@ -18,6 +19,7 @@ import { registerInjectables as registerHotbarInjectables } from "./hotbar/regis
 import { registerInjectables as registerLicensesInjectables } from "./licenses/register-injectables";
 import { registerInjectables as registerPersistentStorageInjectables } from "./persistent-storage/register-injectables";
 import { registerInjectables as registerPreferencesInjectables } from "./preferences/register-injectables";
+import { registerInjectables as registerSecurityReportsInjectables } from "./security-reports/register-injectables";
 import { registerInjectables as registerUserPreferencesInjectables } from "./user-preferences/register-injectables";
 import { registerInjectables as registerVarsInjectables } from "./vars/register-injectables";
 import { registerInjectables as registerWeblinksInjectables } from "./weblinks/register-injectables";
@@ -37,6 +39,11 @@ export function registerInjectables(di: DiContainerForInjection): void {
   }
   try {
     registerClusterInjectables(di);
+  } catch (e) {
+    /* Ignore duplicate registration */
+  }
+  try {
+    registerCostAllocationInjectables(di);
   } catch (e) {
     /* Ignore duplicate registration */
   }
@@ -82,6 +89,11 @@ export function registerInjectables(di: DiContainerForInjection): void {
   }
   try {
     registerPreferencesInjectables(di);
+  } catch (e) {
+    /* Ignore duplicate registration */
+  }
+  try {
+    registerSecurityReportsInjectables(di);
   } catch (e) {
     /* Ignore duplicate registration */
   }

@@ -4,23 +4,18 @@
  * Licensed under MIT License. See LICENSE in root directory for more information.
  */
 
+/* Warnings card of the cluster overview. */
 .ClusterIssues {
-  min-height: 350px;
+  min-height: 300px;
   position: relative;
-  grid-area: issues;
-  padding: calc(var(--margin) * 2) 0;
+  padding: var(--space-5) 0 var(--space-2);
   background: var(--contentColor);
+  border: 1px solid var(--borderColor);
+  border-radius: var(--corner-md);
+  scroll-margin-top: calc(var(--toolbar-height) + var(--space-4));
 
   &:global(.OnlyClusterIssues) {
-    grid-row: row1-start / row2-end;
-  }
-
-  @media (max-width: 1150px) {
-    grid-area: unset;
-
-    &:global(.OnlyClusterIssues) {
-      grid-row: auto;
-    }
+    min-height: 420px;
   }
 
   /* The virtualized table fills this panel with height: 100%, so the flex
@@ -32,26 +27,40 @@
     min-height: 0;
   }
 
-  .SubHeader {
-    padding-top: 0;
-    padding-bottom: 0;
-
-    :global(.Icon) {
-      font-size: 130%;
-      color: var(--colorError);
-    }
+  .heading {
+    margin: 0 var(--space-5) var(--space-3);
+    padding: 0;
+    color: var(--textColorAccent);
+    font-size: var(--font-size-title);
+    font-weight: var(--weight-medium);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
   }
 
   .noIssues {
+    padding: var(--space-6) 0;
+    color: var(--textColorPrimary);
+
     .Icon {
-      color: white;
+      --size: 32px;
+      color: var(--colorSuccess);
     }
 
     .title {
-      font-size: large;
+      font-size: var(--font-size);
       color: var(--textColorAccent);
-      font-weight: bold;
+      font-weight: var(--weight-semibold);
     }
+  }
+
+  :global(.TableHead) {
+    padding-left: var(--space-3);
+    padding-right: var(--space-3);
+  }
+
+  :global(.TableRow) {
+    padding-left: var(--space-3);
+    padding-right: var(--space-3);
   }
 
   .TableCell {

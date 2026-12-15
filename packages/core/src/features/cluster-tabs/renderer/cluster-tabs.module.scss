@@ -24,14 +24,15 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  flex: 0 1 220px;
-  min-width: 110px;
-  height: calc(100% - 6px);
-  padding: 0 6px 0 12px;
+  flex: 0 1 300px;
+  min-width: 120px;
+  height: var(--tab-bar-height);
+  padding: 0 8px 0 14px;
   border: 1px solid transparent;
   border-bottom: none;
-  border-radius: 6px 6px 0 0;
-  color: var(--textColorSecondary);
+  border-radius: 0;
+  color: var(--textColorPrimary);
+  font-size: var(--font-size-control);
   cursor: pointer;
   user-select: none;
   position: relative;
@@ -41,17 +42,19 @@
     color: var(--textColorPrimary);
   }
 
+  /* Lens: the open tab is the raised surface, edged left and right, with a
+     2px accent line on top and no bottom edge, so it joins the page. */
   &.active {
-    background-color: var(--mainBackground);
-    border-color: var(--borderFaintColor);
+    background-color: var(--contentColor);
+    border-color: var(--borderColor);
     color: var(--textColorAccent);
 
     &::after {
       content: "";
       position: absolute;
-      left: 8px;
-      right: 8px;
-      bottom: 0;
+      left: -1px;
+      right: -1px;
+      top: 0;
       height: 2px;
       background-color: var(--primary);
     }
@@ -70,7 +73,7 @@
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  font-size: 13px;
+  font-size: var(--font-size-control);
 }
 
 .active .label {

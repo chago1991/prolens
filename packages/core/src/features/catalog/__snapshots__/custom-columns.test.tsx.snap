@@ -110,7 +110,7 @@ exports[`custom category columns for catalog > renders 1`] = `
         />
         <div
           class="mainLayout"
-          style="--sidebar-width: 200px;"
+          style="--sidebar-width: 280px;"
         >
           <div
             class="sidebar"
@@ -619,7 +619,7 @@ exports[`custom category columns for catalog > renders 1`] = `
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-welcome-page-entity"
-                  style="width: 40px; height: 40px; background: rgb(110, 77, 28);"
+                  style="width: 46px; height: 46px; background: rgb(110, 77, 28);"
                 >
                   WP
                 </div>
@@ -644,7 +644,7 @@ exports[`custom category columns for catalog > renders 1`] = `
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-catalog-entity"
-                  style="width: 40px; height: 40px; background: rgb(36, 110, 28);"
+                  style="width: 46px; height: 46px; background: rgb(36, 110, 28);"
                 >
                   Ca
                 </div>
@@ -875,7 +875,7 @@ exports[`custom category columns for catalog > when category is added using defa
         />
         <div
           class="mainLayout"
-          style="--sidebar-width: 200px;"
+          style="--sidebar-width: 280px;"
         >
           <div
             class="sidebar"
@@ -1415,7 +1415,7 @@ exports[`custom category columns for catalog > when category is added using defa
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-welcome-page-entity"
-                  style="width: 40px; height: 40px; background: rgb(110, 77, 28);"
+                  style="width: 46px; height: 46px; background: rgb(110, 77, 28);"
                 >
                   WP
                 </div>
@@ -1440,7 +1440,7 @@ exports[`custom category columns for catalog > when category is added using defa
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-catalog-entity"
-                  style="width: 40px; height: 40px; background: rgb(36, 110, 28);"
+                  style="width: 46px; height: 46px; background: rgb(36, 110, 28);"
                 >
                   Ca
                 </div>
@@ -1671,7 +1671,7 @@ exports[`custom category columns for catalog > when category is added using defa
         />
         <div
           class="mainLayout"
-          style="--sidebar-width: 200px;"
+          style="--sidebar-width: 280px;"
         >
           <div
             class="sidebar"
@@ -2201,7 +2201,7 @@ exports[`custom category columns for catalog > when category is added using defa
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-welcome-page-entity"
-                  style="width: 40px; height: 40px; background: rgb(110, 77, 28);"
+                  style="width: 46px; height: 46px; background: rgb(110, 77, 28);"
                 >
                   WP
                 </div>
@@ -2226,7 +2226,7 @@ exports[`custom category columns for catalog > when category is added using defa
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-catalog-entity"
-                  style="width: 40px; height: 40px; background: rgb(36, 110, 28);"
+                  style="width: 46px; height: 46px; background: rgb(36, 110, 28);"
                 >
                   Ca
                 </div>
@@ -2457,7 +2457,7 @@ exports[`custom category columns for catalog > when category is added using defa
         />
         <div
           class="mainLayout"
-          style="--sidebar-width: 200px;"
+          style="--sidebar-width: 280px;"
         >
           <div
             class="sidebar"
@@ -2971,7 +2971,7 @@ exports[`custom category columns for catalog > when category is added using defa
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-welcome-page-entity"
-                  style="width: 40px; height: 40px; background: rgb(110, 77, 28);"
+                  style="width: 46px; height: 46px; background: rgb(110, 77, 28);"
                 >
                   WP
                 </div>
@@ -2996,7 +2996,7 @@ exports[`custom category columns for catalog > when category is added using defa
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-catalog-entity"
-                  style="width: 40px; height: 40px; background: rgb(36, 110, 28);"
+                  style="width: 46px; height: 46px; background: rgb(36, 110, 28);"
                 >
                   Ca
                 </div>
@@ -3227,7 +3227,7 @@ exports[`custom category columns for catalog > when category is added with custo
         />
         <div
           class="mainLayout"
-          style="--sidebar-width: 200px;"
+          style="--sidebar-width: 280px;"
         >
           <div
             class="sidebar"
@@ -3767,7 +3767,7 @@ exports[`custom category columns for catalog > when category is added with custo
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-welcome-page-entity"
-                  style="width: 40px; height: 40px; background: rgb(110, 77, 28);"
+                  style="width: 46px; height: 46px; background: rgb(110, 77, 28);"
                 >
                   WP
                 </div>
@@ -3792,7 +3792,7 @@ exports[`custom category columns for catalog > when category is added with custo
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-catalog-entity"
-                  style="width: 40px; height: 40px; background: rgb(36, 110, 28);"
+                  style="width: 46px; height: 46px; background: rgb(36, 110, 28);"
                 >
                   Ca
                 </div>
@@ -4023,7 +4023,7 @@ exports[`custom category columns for catalog > when category is added with custo
         />
         <div
           class="mainLayout"
-          style="--sidebar-width: 200px;"
+          style="--sidebar-width: 280px;"
         >
           <div
             class="sidebar"
@@ -4485,7 +4485,7 @@ exports[`custom category columns for catalog > when category is added with custo
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-welcome-page-entity"
-                  style="width: 40px; height: 40px; background: rgb(110, 77, 28);"
+                  style="width: 46px; height: 46px; background: rgb(110, 77, 28);"
                 >
                   WP
                 </div>
@@ -4510,7 +4510,7 @@ exports[`custom category columns for catalog > when category is added with custo
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-catalog-entity"
-                  style="width: 40px; height: 40px; background: rgb(36, 110, 28);"
+                  style="width: 46px; height: 46px; background: rgb(36, 110, 28);"
                 >
                   Ca
                 </div>
@@ -4741,7 +4741,7 @@ exports[`custom category columns for catalog > when category is added without de
         />
         <div
           class="mainLayout"
-          style="--sidebar-width: 200px;"
+          style="--sidebar-width: 280px;"
         >
           <div
             class="sidebar"
@@ -5281,7 +5281,7 @@ exports[`custom category columns for catalog > when category is added without de
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-welcome-page-entity"
-                  style="width: 40px; height: 40px; background: rgb(110, 77, 28);"
+                  style="width: 46px; height: 46px; background: rgb(110, 77, 28);"
                 >
                   WP
                 </div>
@@ -5306,7 +5306,7 @@ exports[`custom category columns for catalog > when category is added without de
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-catalog-entity"
-                  style="width: 40px; height: 40px; background: rgb(36, 110, 28);"
+                  style="width: 46px; height: 46px; background: rgb(36, 110, 28);"
                 >
                   Ca
                 </div>
@@ -5537,7 +5537,7 @@ exports[`custom category columns for catalog > when category is added without de
         />
         <div
           class="mainLayout"
-          style="--sidebar-width: 200px;"
+          style="--sidebar-width: 280px;"
         >
           <div
             class="sidebar"
@@ -5983,7 +5983,7 @@ exports[`custom category columns for catalog > when category is added without de
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-welcome-page-entity"
-                  style="width: 40px; height: 40px; background: rgb(110, 77, 28);"
+                  style="width: 46px; height: 46px; background: rgb(110, 77, 28);"
                 >
                   WP
                 </div>
@@ -6008,7 +6008,7 @@ exports[`custom category columns for catalog > when category is added without de
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-catalog-entity"
-                  style="width: 40px; height: 40px; background: rgb(36, 110, 28);"
+                  style="width: 46px; height: 46px; background: rgb(36, 110, 28);"
                 >
                   Ca
                 </div>

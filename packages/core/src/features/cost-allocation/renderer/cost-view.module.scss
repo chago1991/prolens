@@ -1,0 +1,121 @@
+/**
+ * Copyright (c) Freelens Authors. All rights reserved.
+ * Licensed under MIT License. See LICENSE in root directory for more information.
+ */
+
+.view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--borderFaintColor);
+
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font-size: 16px;
+  }
+
+  select,
+  input {
+    padding: 4px 8px;
+    border: 1px solid var(--borderFaintColor);
+    border-radius: var(--border-radius);
+    background: var(--inputControlBackground);
+    color: var(--textColorPrimary);
+  }
+}
+
+.spacer {
+  flex: 1;
+}
+
+.body {
+  flex: 1;
+  overflow: auto;
+  padding: 16px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid var(--borderFaintColor);
+  border-radius: var(--border-radius);
+  background: var(--contentColor);
+
+  strong {
+    font-size: 20px;
+  }
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+
+  th,
+  td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--borderFaintColor);
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  th {
+    color: var(--textColorSecondary);
+    font-weight: normal;
+  }
+
+  td:nth-child(2) {
+    position: relative;
+    min-width: 120px;
+  }
+}
+
+.bar {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--primary) 18%, transparent);
+  pointer-events: none;
+}
+
+.special td {
+  color: var(--textColorSecondary);
+  font-style: italic;
+}
+
+.muted {
+  color: var(--textColorSecondary);
+}
+
+.error {
+  color: var(--colorError);
+}
+
+.empty {
+  max-width: 640px;
+  margin: 48px auto;
+  text-align: center;
+}

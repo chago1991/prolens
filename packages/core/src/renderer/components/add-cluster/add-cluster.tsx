@@ -19,6 +19,7 @@ import getCustomKubeConfigFilePathInjectable from "../../../common/app-paths/get
 import navigateToCatalogInjectable from "../../../common/front-end-routing/routes/catalog/navigate-to-catalog.injectable";
 import { loadConfigFromString, splitConfig } from "../../../common/kube-helpers";
 import getDirnameOfPathInjectable from "../../../common/path/get-dirname.injectable";
+import { CloudClusterImport } from "../../../features/cloud-clusters/renderer/cloud-cluster-import";
 import { SettingLayout } from "../layout/setting-layout";
 import { MonacoEditor } from "../monaco-editor";
 import styles from "./add-cluster.module.scss";
@@ -162,6 +163,7 @@ class NonInjectedAddCluster extends React.Component<Dependencies> {
             tooltipOverrideDisabled
           />
         </div>
+        <CloudClusterImport />
       </SettingLayout>
     );
   }

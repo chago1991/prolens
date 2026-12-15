@@ -12,7 +12,6 @@ import { withInjectables } from "@ogre-tools/injectable-react";
 import { observer } from "mobx-react";
 import React from "react";
 import { ClusterMetricsResourceType } from "../../../common/cluster-types";
-import { AskAiButton } from "../../../features/ai-tools/renderer/ask-ai-button";
 import enabledMetricsInjectable from "../../api/catalog/entity/metrics-enabled.injectable";
 import subscribeStoresInjectable from "../../kube-watch-api/subscribe-stores.injectable";
 import eventStoreInjectable from "../events/store.injectable";
@@ -21,6 +20,8 @@ import nodeStoreInjectable from "../nodes/store.injectable";
 import podStoreInjectable from "../workloads-pods/store.injectable";
 import { ClusterIssues } from "./cluster-issues";
 import styles from "./cluster-overview.module.scss";
+import { ClusterOverviewToolbar } from "./cluster-overview-toolbar";
+import { ClusterSummary } from "./cluster-summary";
 
 import type { ClusterOverviewUIBlock } from "@freelensapp/metrics";
 
@@ -52,37 +53,33 @@ class NonInjectedClusterOverview extends React.Component<Dependencies> {
     this.disposers.forEach((dispose) => dispose());
   }
 
-  renderWithMetrics() {
+  renderBlocks() {
     return (
-      <>
+      <div className={styles.ClusterOverview}>
         {[...this.props.uiBlocks.get()].sort(byOrderNumber).map((block) => (
           <block.Component key={block.id} />
         ))}
-        <ClusterIssues />
-      </>
+      </div>
     );
   }
 
   render() {
     const { eventStore, nodeStore, clusterMetricsAreVisible } = this.props;
-    const isMetricsHidden = !clusterMetricsAreVisible.get();
+    const metricsEnabled = clusterMetricsAreVisible.get();
+    const isLoading = !nodeStore.isLoaded || !eventStore.isLoaded;
 
     return (
-      <TabLayout scrollable>
-        <div className={styles.askAi}>
-          <AskAiButton
-            label="Ask AI about this cluster"
-            data-testid="ask-ai-about-cluster"
-            getRequest={() => ({ target: { type: "cluster" }, presetId: "cluster-health" })}
-          />
-        </div>
-        <div className={styles.ClusterOverview} data-testid="cluster-overview-page">
-          {!nodeStore.isLoaded || !eventStore.isLoaded ? (
+      <TabLayout scrollable className={styles.layout} contentClass={styles.content}>
+        <ClusterOverviewToolbar showMetricControls={metricsEnabled && !isLoading} />
+        <div className={styles.page} data-testid="cluster-overview-page">
+          {isLoading ? (
             <Spinner center />
-          ) : isMetricsHidden ? (
-            <ClusterIssues className="OnlyClusterIssues" />
           ) : (
-            this.renderWithMetrics()
+            <>
+              <ClusterSummary metricsEnabled={metricsEnabled} />
+              {metricsEnabled && this.renderBlocks()}
+              <ClusterIssues className={metricsEnabled ? undefined : "OnlyClusterIssues"} />
+            </>
           )}
         </div>
       </TabLayout>

@@ -3,17 +3,9 @@
  * Licensed under MIT License. See LICENSE in root directory for more information.
  */
 
-export interface EventLike {
-  type?: string;
-  reason?: string;
-  message?: string;
-  count?: number;
-  lastTimestamp?: string;
-  eventTime?: string;
-  firstTimestamp?: string;
-  involvedObject?: { kind?: string; name?: string; namespace?: string };
-  metadata?: { creationTimestamp?: string };
-}
+export type { EventLike } from "../../common/troubleshooting";
+
+import type { EventLike } from "../../common/troubleshooting";
 
 const timeOf = (event: EventLike) =>
   event.lastTimestamp ?? event.eventTime ?? event.firstTimestamp ?? event.metadata?.creationTimestamp ?? "";

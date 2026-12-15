@@ -12,6 +12,7 @@ import userPreferencesStateInjectable, {
   UserPreferencesState,
 } from "../../../features/user-preferences/common/state.injectable";
 import catalogEntityRegistryInjectable from "../../api/catalog/entity/registry.injectable";
+import { seededColor } from "../avatar/seeded-color";
 import favoritesSidebarItemInjectable from "../favorites/sidebar-item.injectable";
 import favoritesSidebarItemsComputedInjectable, {
   FavoriteSidebarItem,
@@ -23,6 +24,7 @@ import useSidebarHook from "./sidebar-hook";
 import { SidebarItem } from "./sidebar-item";
 
 import type { IComputedValue } from "mobx";
+import type { CSSProperties } from "react";
 
 import type { CatalogEntityRegistry } from "../../api/catalog/entity/registry";
 
@@ -47,9 +49,16 @@ const NonInjectedSidebar = observer(
         }
       : null;
 
+    const activeEntity = entityRegistry.activeEntity;
+    // The guide of the branch holding the open page takes the cluster's colour.
+    const clusterColor = activeEntity
+      ? (activeEntity.spec.icon?.background ?? seededColor(`${activeEntity.getName()}-${activeEntity.metadata.source}`))
+      : undefined;
+    const style = clusterColor ? ({ "--nav-guide-active-color": clusterColor } as CSSProperties) : undefined;
+
     return (
-      <div className={cssNames("flex flex-col")} data-testid="cluster-sidebar">
-        <SidebarCluster clusterEntity={entityRegistry.activeEntity} />
+      <div className={cssNames("flex flex-col")} data-testid="cluster-sidebar" style={style}>
+        <SidebarCluster clusterEntity={activeEntity} />
 
         <OrderableList
           className={`${styles.sidebarNav} sidebar-active-status`}

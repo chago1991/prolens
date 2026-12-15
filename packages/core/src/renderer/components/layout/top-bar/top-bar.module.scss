@@ -8,6 +8,7 @@
 
 .topBar {
   background-color: var(--layoutBackground);
+  border-bottom: 1px solid var(--borderColor);
   z-index: 2;
   grid-area: topbar;
   height: var(--main-layout-header);

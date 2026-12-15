@@ -19,6 +19,7 @@ import React from "react";
 import userPreferencesStateInjectable from "../../../../features/user-preferences/common/state.injectable";
 import { SearchStore } from "../../../search-store/search-store";
 import { VirtualList } from "../../virtual-list";
+import { logLevelOf } from "./log-levels";
 import { ToBottom } from "./to-bottom";
 
 import type { ForwardedRef } from "react";
@@ -459,7 +460,12 @@ class NonForwardedLogList extends React.Component<
     }
 
     return (
-      <div className={cssNames("LogRow", { wordWrap: this.showWordWrap })}>
+      <div
+        className={cssNames("LogRow", {
+          wordWrap: this.showWordWrap,
+          [`level-${logLevelOf(item)}`]: logLevelOf(item) !== undefined,
+        })}
+      >
         <div ref={this.onRowRendered(rowIndex)}>
           {contents.length > 1 ? contents : <span dangerouslySetInnerHTML={{ __html: ansiToHtml(item) }} />}
           {/* For preserving copy-paste experience and keeping line breaks */}

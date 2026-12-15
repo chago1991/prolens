@@ -143,16 +143,16 @@ describe("persistence of the ProLens preferences", () => {
     const { appearance } = descriptors();
 
     expect(appearance.toStore(appearance.fromStore(undefined))).toBeUndefined();
-    expect(appearance.toStore({ accentColor: "#123456", density: "compact", fontSize: 13 })).toEqual({
+    expect(appearance.toStore({ accentColor: "#123456", density: "compact", fontSize: 16 })).toEqual({
       accentColor: "#123456",
       density: "compact",
     });
     expect(
-      appearance.fromStore(appearance.toStore({ accentColor: undefined, density: "comfortable", fontSize: 16 })),
+      appearance.fromStore(appearance.toStore({ accentColor: undefined, density: "comfortable", fontSize: 13 })),
     ).toEqual({
       accentColor: undefined,
       density: "comfortable",
-      fontSize: 16,
+      fontSize: 13,
     });
   });
 

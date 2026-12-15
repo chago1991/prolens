@@ -12,7 +12,8 @@
   position: relative;
   text-align: center;
   background: var(--clusterMenuBackground);
-  padding-top: 1px;
+  border-right: 1px solid var(--borderColor);
+  padding-top: 4px;
   width: var(--hotbar-width);
   overflow: hidden;
 
@@ -34,11 +35,15 @@
   }
 
   .HotbarItems {
-    --cellWidth: 40px;
-    --cellHeight: 40px;
+    --cellWidth: 46px;
+    --cellHeight: 46px;
 
-    box-sizing: content-box;
-    margin: 0 auto;
+    /* Span the whole hotbar rather than shrink to the cell width: the cell's
+       ring and the kind badge reach past the cell, and on the right that is
+       under the scrollbar gutter, which clips. */
+    box-sizing: border-box;
+    width: 100%;
+    align-items: center;
     height: 100%;
     overflow-x: hidden;
     overflow-y: auto;
@@ -67,10 +72,18 @@
       width: var(--cellWidth);
       height: var(--cellHeight);
       min-height: var(--cellHeight);
-      margin: 12px;
+      margin: 10px auto 12px;
       background: var(--clusterMenuCellBackground);
-      border-radius: 6px;
+      border-radius: var(--corner-lg);
       position: relative;
+
+      /* An occupied cell is framed like a Lens hotbar tile: a 2px gap, then a
+         3px ring. Empty cells stay plain squares. */
+      &:not(:empty) {
+        box-shadow:
+          0 0 0 2px var(--clusterMenuBackground),
+          0 0 0 5px var(--borderColor);
+      }
 
       &.isDraggingOver {
         background-color: #3e4148;

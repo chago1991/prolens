@@ -113,7 +113,7 @@ exports[`show-about-using-tray > renders 1`] = `
         >
           <div
             data-testid="welcome-banner-container"
-            style="width: 320px;"
+            style="width: 440px;"
           >
             <svg
               aria-label="ProLens"
@@ -217,7 +217,7 @@ exports[`show-about-using-tray > renders 1`] = `
             >
               <div
                 data-testid="welcome-text-container"
-                style="width: 320px;"
+                style="width: 440px;"
               >
                 <h2>
                   Welcome to some-product-name!
@@ -240,13 +240,14 @@ exports[`show-about-using-tray > renders 1`] = `
                 <ul
                   class="block"
                   data-testid="welcome-menu-container"
-                  style="width: 320px;"
+                  style="width: 440px;"
                 >
                   <li
-                    class="flex grid-12"
+                    role="button"
+                    tabindex="0"
                   >
                     <i
-                      class="Icon col-1 material focusable"
+                      class="Icon itemIcon material focusable"
                     >
                       <span
                         class="icon"
@@ -255,27 +256,26 @@ exports[`show-about-using-tray > renders 1`] = `
                         view_list
                       </span>
                     </i>
-                    <a
-                      class="col-10"
-                    >
+                    <a>
                       Browse Clusters in Catalog
                     </a>
                     <i
-                      class="Icon col-1 material focusable"
+                      class="Icon itemChevron material focusable"
                     >
                       <span
                         class="icon"
-                        data-icon-name="navigate_next"
+                        data-icon-name="chevron_right"
                       >
-                        navigate_next
+                        chevron_right
                       </span>
                     </i>
                   </li>
                   <li
-                    class="flex grid-12"
+                    role="button"
+                    tabindex="0"
                   >
                     <i
-                      class="Icon col-1 material focusable"
+                      class="Icon itemIcon material focusable"
                     >
                       <span
                         class="icon"
@@ -284,19 +284,17 @@ exports[`show-about-using-tray > renders 1`] = `
                         terminal
                       </span>
                     </i>
-                    <a
-                      class="col-10"
-                    >
+                    <a>
                       Open a Terminal
                     </a>
                     <i
-                      class="Icon col-1 material focusable"
+                      class="Icon itemChevron material focusable"
                     >
                       <span
                         class="icon"
-                        data-icon-name="navigate_next"
+                        data-icon-name="chevron_right"
                       >
-                        navigate_next
+                        chevron_right
                       </span>
                     </i>
                   </li>
@@ -330,7 +328,7 @@ exports[`show-about-using-tray > renders 1`] = `
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-welcome-page-entity"
-                  style="width: 40px; height: 40px; background: rgb(110, 77, 28);"
+                  style="width: 46px; height: 46px; background: rgb(110, 77, 28);"
                 >
                   WP
                 </div>
@@ -355,7 +353,7 @@ exports[`show-about-using-tray > renders 1`] = `
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-catalog-entity"
-                  style="width: 40px; height: 40px; background: rgb(36, 110, 28);"
+                  style="width: 46px; height: 46px; background: rgb(36, 110, 28);"
                 >
                   Ca
                 </div>
@@ -727,24 +725,24 @@ exports[`show-about-using-tray > when navigating using tray > renders 1`] = `
                           <div>
                             <div
                               class="nav"
-                              style="background: rgb(238, 240, 244);"
+                              style="background: rgb(244, 244, 245);"
                             >
                               <div
                                 class="navItem"
-                                style="background: rgb(37, 99, 235); width: 80%;"
+                                style="background: rgb(42, 122, 184); width: 80%;"
                               />
                               <div
                                 class="navItem"
-                                style="background: rgb(107, 115, 128); width: 60%; opacity: 0.6;"
+                                style="background: rgb(110, 113, 119); width: 60%; opacity: 0.6;"
                               />
                               <div
                                 class="navItem"
-                                style="background: rgb(107, 115, 128); width: 70%; opacity: 0.6;"
+                                style="background: rgb(110, 113, 119); width: 70%; opacity: 0.6;"
                               />
                             </div>
                             <div
                               class="main"
-                              style="background: rgb(247, 248, 250);"
+                              style="background: rgb(244, 244, 245);"
                             >
                               <div
                                 class="bar"
@@ -752,7 +750,7 @@ exports[`show-about-using-tray > when navigating using tray > renders 1`] = `
                               >
                                 <div
                                   class="pill"
-                                  style="background: rgb(37, 99, 235);"
+                                  style="background: rgb(42, 122, 184);"
                                 />
                               </div>
                               <div
@@ -760,19 +758,19 @@ exports[`show-about-using-tray > when navigating using tray > renders 1`] = `
                               >
                                 <div
                                   class="line"
-                                  style="background: rgb(15, 20, 25); width: 70%;"
+                                  style="background: rgb(17, 18, 20); width: 70%;"
                                 />
                                 <div
                                   class="line"
-                                  style="background: rgb(47, 53, 64); width: 90%; opacity: 0.7;"
+                                  style="background: rgb(58, 60, 64); width: 90%; opacity: 0.7;"
                                 />
                                 <div
                                   class="line"
-                                  style="background: rgb(26, 127, 55); width: 40%;"
+                                  style="background: rgb(61, 139, 64); width: 40%;"
                                 />
                                 <div
                                   class="line"
-                                  style="background: rgb(207, 34, 46); width: 55%;"
+                                  style="background: rgb(198, 47, 42); width: 55%;"
                                 />
                               </div>
                             </div>
@@ -780,32 +778,32 @@ exports[`show-about-using-tray > when navigating using tray > renders 1`] = `
                           <div>
                             <div
                               class="nav"
-                              style="background: rgb(23, 26, 31);"
+                              style="background: rgb(25, 26, 28);"
                             >
                               <div
                                 class="navItem"
-                                style="background: rgb(76, 141, 255); width: 80%;"
+                                style="background: rgb(61, 144, 206); width: 80%;"
                               />
                               <div
                                 class="navItem"
-                                style="background: rgb(125, 134, 148); width: 60%; opacity: 0.6;"
+                                style="background: rgb(138, 140, 144); width: 60%; opacity: 0.6;"
                               />
                               <div
                                 class="navItem"
-                                style="background: rgb(125, 134, 148); width: 70%; opacity: 0.6;"
+                                style="background: rgb(138, 140, 144); width: 70%; opacity: 0.6;"
                               />
                             </div>
                             <div
                               class="main"
-                              style="background: rgb(26, 29, 35);"
+                              style="background: rgb(25, 26, 28);"
                             >
                               <div
                                 class="bar"
-                                style="background: rgb(33, 37, 44);"
+                                style="background: rgb(31, 33, 35);"
                               >
                                 <div
                                   class="pill"
-                                  style="background: rgb(76, 141, 255);"
+                                  style="background: rgb(61, 144, 206);"
                                 />
                               </div>
                               <div
@@ -813,19 +811,19 @@ exports[`show-about-using-tray > when navigating using tray > renders 1`] = `
                               >
                                 <div
                                   class="line"
-                                  style="background: rgb(242, 244, 248); width: 70%;"
+                                  style="background: rgb(241, 243, 245); width: 70%;"
                                 />
                                 <div
                                   class="line"
-                                  style="background: rgb(197, 203, 213); width: 90%; opacity: 0.7;"
+                                  style="background: rgb(171, 172, 174); width: 90%; opacity: 0.7;"
                                 />
                                 <div
                                   class="line"
-                                  style="background: rgb(63, 185, 80); width: 40%;"
+                                  style="background: rgb(76, 175, 80); width: 40%;"
                                 />
                                 <div
                                   class="line"
-                                  style="background: rgb(248, 81, 73); width: 55%;"
+                                  style="background: rgb(206, 57, 51); width: 55%;"
                                 />
                               </div>
                             </div>
@@ -855,32 +853,32 @@ exports[`show-about-using-tray > when navigating using tray > renders 1`] = `
                         >
                           <div
                             class="nav"
-                            style="background: rgb(23, 26, 31);"
+                            style="background: rgb(25, 26, 28);"
                           >
                             <div
                               class="navItem"
-                              style="background: rgb(76, 141, 255); width: 80%;"
+                              style="background: rgb(61, 144, 206); width: 80%;"
                             />
                             <div
                               class="navItem"
-                              style="background: rgb(125, 134, 148); width: 60%; opacity: 0.6;"
+                              style="background: rgb(138, 140, 144); width: 60%; opacity: 0.6;"
                             />
                             <div
                               class="navItem"
-                              style="background: rgb(125, 134, 148); width: 70%; opacity: 0.6;"
+                              style="background: rgb(138, 140, 144); width: 70%; opacity: 0.6;"
                             />
                           </div>
                           <div
                             class="main"
-                            style="background: rgb(26, 29, 35);"
+                            style="background: rgb(25, 26, 28);"
                           >
                             <div
                               class="bar"
-                              style="background: rgb(33, 37, 44);"
+                              style="background: rgb(31, 33, 35);"
                             >
                               <div
                                 class="pill"
-                                style="background: rgb(76, 141, 255);"
+                                style="background: rgb(61, 144, 206);"
                               />
                             </div>
                             <div
@@ -888,19 +886,19 @@ exports[`show-about-using-tray > when navigating using tray > renders 1`] = `
                             >
                               <div
                                 class="line"
-                                style="background: rgb(242, 244, 248); width: 70%;"
+                                style="background: rgb(241, 243, 245); width: 70%;"
                               />
                               <div
                                 class="line"
-                                style="background: rgb(197, 203, 213); width: 90%; opacity: 0.7;"
+                                style="background: rgb(171, 172, 174); width: 90%; opacity: 0.7;"
                               />
                               <div
                                 class="line"
-                                style="background: rgb(63, 185, 80); width: 40%;"
+                                style="background: rgb(76, 175, 80); width: 40%;"
                               />
                               <div
                                 class="line"
-                                style="background: rgb(248, 81, 73); width: 55%;"
+                                style="background: rgb(206, 57, 51); width: 55%;"
                               />
                             </div>
                           </div>
@@ -929,24 +927,24 @@ exports[`show-about-using-tray > when navigating using tray > renders 1`] = `
                         >
                           <div
                             class="nav"
-                            style="background: rgb(238, 240, 244);"
+                            style="background: rgb(244, 244, 245);"
                           >
                             <div
                               class="navItem"
-                              style="background: rgb(37, 99, 235); width: 80%;"
+                              style="background: rgb(42, 122, 184); width: 80%;"
                             />
                             <div
                               class="navItem"
-                              style="background: rgb(107, 115, 128); width: 60%; opacity: 0.6;"
+                              style="background: rgb(110, 113, 119); width: 60%; opacity: 0.6;"
                             />
                             <div
                               class="navItem"
-                              style="background: rgb(107, 115, 128); width: 70%; opacity: 0.6;"
+                              style="background: rgb(110, 113, 119); width: 70%; opacity: 0.6;"
                             />
                           </div>
                           <div
                             class="main"
-                            style="background: rgb(247, 248, 250);"
+                            style="background: rgb(244, 244, 245);"
                           >
                             <div
                               class="bar"
@@ -954,7 +952,7 @@ exports[`show-about-using-tray > when navigating using tray > renders 1`] = `
                             >
                               <div
                                 class="pill"
-                                style="background: rgb(37, 99, 235);"
+                                style="background: rgb(42, 122, 184);"
                               />
                             </div>
                             <div
@@ -962,19 +960,19 @@ exports[`show-about-using-tray > when navigating using tray > renders 1`] = `
                             >
                               <div
                                 class="line"
-                                style="background: rgb(15, 20, 25); width: 70%;"
+                                style="background: rgb(17, 18, 20); width: 70%;"
                               />
                               <div
                                 class="line"
-                                style="background: rgb(47, 53, 64); width: 90%; opacity: 0.7;"
+                                style="background: rgb(58, 60, 64); width: 90%; opacity: 0.7;"
                               />
                               <div
                                 class="line"
-                                style="background: rgb(26, 127, 55); width: 40%;"
+                                style="background: rgb(61, 139, 64); width: 40%;"
                               />
                               <div
                                 class="line"
-                                style="background: rgb(207, 34, 46); width: 55%;"
+                                style="background: rgb(198, 47, 42); width: 55%;"
                               />
                             </div>
                           </div>
@@ -1592,7 +1590,7 @@ exports[`show-about-using-tray > when navigating using tray > renders 1`] = `
                             class="colorInput"
                             data-testid="accent-color-input"
                             type="color"
-                            value="#4c8dff"
+                            value="#3d90ce"
                           />
                         </div>
                       </div>
@@ -1641,10 +1639,10 @@ exports[`show-about-using-tray > when navigating using tray > renders 1`] = `
                           min="11"
                           step="1"
                           type="range"
-                          value="13"
+                          value="16"
                         />
                         <span>
-                          13
+                          16
                           px
                         </span>
                       </div>
@@ -2089,7 +2087,7 @@ exports[`show-about-using-tray > when navigating using tray > renders 1`] = `
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-welcome-page-entity"
-                  style="width: 40px; height: 40px; background: rgb(110, 77, 28);"
+                  style="width: 46px; height: 46px; background: rgb(110, 77, 28);"
                 >
                   WP
                 </div>
@@ -2114,7 +2112,7 @@ exports[`show-about-using-tray > when navigating using tray > renders 1`] = `
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-catalog-entity"
-                  style="width: 40px; height: 40px; background: rgb(36, 110, 28);"
+                  style="width: 46px; height: 46px; background: rgb(36, 110, 28);"
                 >
                   Ca
                 </div>

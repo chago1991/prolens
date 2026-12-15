@@ -1,54 +1,48 @@
-# ProLens v1.7.0
+# ProLens v1.7.1
 
-ProLens 1.7 explains warnings where you see them: click the warning icon of a
-resource to read what is wrong, and ask your AI assistant why.
+ProLens 1.7.1 brings a Lens-style visual refresh and new views for rollouts,
+costs, security reports and cloud clusters.
 
 ## Highlights
 
-### Warning popover
+### Visual refresh
 
-- Clicking the warning icon in a resource table opens a popover with the
-  object's warnings: its Warning events and the problems its status shows,
-  such as CrashLoopBackOff, image pull errors, non-zero exits and failing
-  conditions. Each shows its reason, message, how often it was seen and how
-  long ago.
-- The icon is in the Pods table as before, and now also in the Deployments,
-  StatefulSets, DaemonSets, ReplicaSets, Jobs and CronJobs tables.
-- The popover is never cut off by the table, moves above the icon near the
-  bottom of the window, and closes with Escape, its close button or a click
-  outside. It reads the events ProLens already loads, so it adds no requests
-  to the cluster.
+- New design tokens, the Inter UI font and JetBrains Mono for the terminal and
+  editor (default font size 13).
+- Reworked navigator, hotbar, cluster tabs, status bar, tables, inputs,
+  dialogs, drawers and Welcome page; a `prolens-dark` YAML editor theme and a
+  matching light theme.
+- Cluster overview with a toolbar, summary chips, usage chart, capacity rings
+  and a warnings card.
 
-### Ask AI about a warning
+### New views
 
-- **Ask AI** in the popover opens the Ask AI dialog with the assistant you
-  configured and the question "Explain this warning": what it means, the
-  likely root cause, how to fix it, and the kubectl commands to confirm and
-  to fix it.
-- The warnings, the state, readiness and restart count of each container, the
-  manifest, the events and the recent logs of the most affected pod are
-  attached. You can untick any of them and preview the prompt before it is
-  sent; credentials are redacted, and the assistant is told not to change the
-  cluster without your approval.
+- **Argo Rollouts**: list rollouts and promote, abort, retry or restart them.
+- **Cost allocation**: costs per namespace and workload from OpenCost or
+  Kubecost.
+- **Security reports**: Trivy Operator vulnerability reports.
+- **Cloud clusters**: discover and import EKS, GKE and AKS clusters through
+  `aws`, `gcloud` and `az`, pinned to a "Cloud" hotbar.
 
-### Container status
+### Ask AI
 
-- The container squares in the Pods table are larger, and red now marks a
-  crash-looping container, an image pull error or a non-zero exit. The
-  tooltip shows each container's readiness and restart count.
+- Investigation context: related findings, metrics, rollout history and
+  security reports are attached, read-only and bounded, with troubleshooting
+  heuristics.
+- Log level detection in the log viewer.
 
 ## Downloads
 
 | Platform             | Files                                                            |
 | -------------------- | ---------------------------------------------------------------- |
-| macOS, Apple silicon | `ProLens-1.7.0-macos-arm64.dmg`, `ProLens-1.7.0-macos-arm64.zip` |
-| macOS, Intel         | `ProLens-1.7.0-macos-x64.dmg`, `ProLens-1.7.0-macos-x64.zip`     |
-| Windows, x64         | `ProLens-1.7.0-windows-x64.exe` (installer)                      |
-| Windows, ARM64       | `ProLens-1.7.0-windows-arm64.exe` (installer)                    |
-| Linux, x86_64        | `ProLens-1.7.0-linux-x64.AppImage`, `.deb`, `.rpm`               |
-| Linux, ARM64         | `ProLens-1.7.0-linux-arm64.AppImage`, `.deb`, `.rpm`             |
+| macOS, Apple silicon | `ProLens-1.7.1-macos-arm64.dmg`, `ProLens-1.7.1-macos-arm64.zip` |
+| macOS, Intel         | `ProLens-1.7.1-macos-x64.dmg`, `ProLens-1.7.1-macos-x64.zip`     |
+| Windows, x64         | `ProLens-1.7.1-windows-x64.exe` (installer)                      |
+| Windows, ARM64       | `ProLens-1.7.1-windows-arm64.exe` (installer)                    |
+| Linux, x86_64        | `ProLens-1.7.1-linux-x64.AppImage`, `.deb`, `.rpm`               |
+| Linux, ARM64         | `ProLens-1.7.1-linux-arm64.AppImage`, `.deb`, `.rpm`             |
 
-`ProLens-1.7.0-SHA256SUMS.txt` lists the SHA-256 of every file.
+`ProLens-1.7.1-SHA256SUMS.txt` lists the SHA-256 of every file.
 
 ## Installing
 
@@ -63,7 +57,7 @@ warns before the first start:
 - **Windows:** in the SmartScreen dialog, choose **More info**, then
   **Run anyway**.
 - **Linux:** packages are not signed; compare their checksums with
-  `ProLens-1.7.0-SHA256SUMS.txt`.
+  `ProLens-1.7.1-SHA256SUMS.txt`.
 
 ## Requirements
 

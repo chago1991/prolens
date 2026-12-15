@@ -29,9 +29,11 @@
   }
 
   > .header {
-    text-align: center;
-    color: white;
+    color: var(--textColorAccent);
+    font-size: var(--font-size-section);
+    font-weight: var(--weight-semibold);
     background: var(--dialogHeaderBackground);
+    border-bottom: 1px solid var(--borderColor);
     padding: var(--wizard-spacing);
     border-top-left-radius: $radius;
     border-top-right-radius: $radius;

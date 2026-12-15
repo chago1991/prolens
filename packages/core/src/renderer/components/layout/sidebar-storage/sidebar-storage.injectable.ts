@@ -12,7 +12,7 @@ export interface SidebarStorageState {
   expanded: Record<string, boolean>;
 }
 
-export const defaultSidebarWidth = 200;
+export const defaultSidebarWidth = 280;
 
 const sidebarStorageInjectable = getInjectable({
   id: "sidebar-storage",

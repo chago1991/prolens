@@ -384,7 +384,7 @@ describe("cluster - sidebar and tab navigation for extensions", () => {
                   "sidebar-item-some-extension-name-some-parent-id": true,
                   "sidebar-item-workloads": true,
                 },
-                width: 200,
+                width: 280,
               },
             });
           });

@@ -8,6 +8,23 @@ The version of the extension API is separate from the application version: it
 follows Freelens, so that extensions written for Freelens keep working (see
 `docs/prolens/releasing.md`).
 
+## [1.7.1] - 2026-12-15
+
+### Added
+
+- Argo Rollouts view with promote, abort, retry and restart actions.
+- Cost allocation view backed by OpenCost or Kubecost.
+- Security reports view for Trivy Operator vulnerability reports.
+- Discovery and import of EKS, GKE and AKS clusters into a "Cloud" hotbar.
+- Ask AI investigation context: findings, metrics, rollout history and
+  security reports; log level detection in the log viewer.
+
+### Changed
+
+- Lens-style visual redesign: design tokens, Inter and JetBrains Mono fonts,
+  navigator, hotbar, tables, controls, dialogs, cluster overview, YAML editor
+  theme and light theme.
+
 ## [1.7.0] - 2026-11-19
 
 ### Added

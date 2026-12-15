@@ -13,9 +13,9 @@ html {
   $menuBackgroundColor: var(--contentColor);
 
   --select-menu-bgc: #{$menuBackgroundColor};
-  --select-menu-border-color: var(--halfGray);
+  --select-menu-border-color: var(--inputControlBorder);
   --select-option-selected-color: var(--inputOptionHoverColor);
-  --select-option-focused-bgc: var(--colorInfo);
+  --select-option-focused-bgc: var(--sidebarItemHoverBackground);
   --select-option-focused-color: var(--textColorAccent);
 
   .Select {
@@ -34,10 +34,11 @@ html {
 
     &__control {
       border: none;
-      border-radius: $radius;
+      border-radius: var(--corner-md);
       background: var(--select-menu-bgc);
-      min-height: 0;
-      box-shadow: 0 0 0 1px var(--halfGray);
+      min-height: var(--control-height);
+      font-size: var(--font-size-control);
+      box-shadow: 0 0 0 1px var(--inputControlBorder);
       cursor: pointer;
       line-height: 1;
 
@@ -74,7 +75,11 @@ html {
 
     &__menu {
       background: var(--select-menu-bgc);
-      box-shadow: inset 0 0 0 1px var(--select-menu-border-color);
+      box-shadow:
+        inset 0 0 0 1px var(--select-menu-border-color),
+        0 6px 16px rgb(0 0 0 / 30%);
+      border-radius: var(--corner-md);
+      font-size: var(--font-size-control);
       width: max-content;
       min-width: 100%;
 
@@ -96,7 +101,7 @@ html {
       padding: 6px 8px;
 
       &:active {
-        background: var(--primary);
+        background: var(--menuSelectedOptionBgc);
       }
 
       &--is-selected {
@@ -162,16 +167,10 @@ html {
         }
 
         &__option {
-          &:active {
-            color: white;
-          }
-
-          &:hover {
-            color: white;
-          }
-
+          &:active,
+          &:hover,
           &--is-focused {
-            color: white;
+            color: var(--textColorAccent);
           }
 
           &--is-disabled:hover {
@@ -201,18 +200,18 @@ html {
 
       .Select {
         &__value-container {
-          margin-top: 2px;
-          margin-bottom: 2px;
+          padding-top: 0;
+          padding-bottom: 0;
         }
 
         &__control {
           box-shadow: 0 0 0 1px var(--inputControlBorder);
           background: var(--inputControlBackground);
-          border-radius: var(--border-radius);
+          border-radius: var(--corner-md);
         }
 
         &__single-value {
-          color: var(--textColorTertiary);
+          color: var(--textColorPrimary);
         }
 
         &__menu {

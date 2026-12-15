@@ -110,7 +110,7 @@ exports[`entity running technical tests > when navigated to catalog > renders 1`
         />
         <div
           class="mainLayout"
-          style="--sidebar-width: 200px;"
+          style="--sidebar-width: 280px;"
         >
           <div
             class="sidebar"
@@ -757,7 +757,7 @@ exports[`entity running technical tests > when navigated to catalog > renders 1`
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-welcome-page-entity"
-                  style="width: 40px; height: 40px; background: rgb(110, 77, 28);"
+                  style="width: 46px; height: 46px; background: rgb(110, 77, 28);"
                 >
                   WP
                 </div>
@@ -782,7 +782,7 @@ exports[`entity running technical tests > when navigated to catalog > renders 1`
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-catalog-entity"
-                  style="width: 40px; height: 40px; background: rgb(36, 110, 28);"
+                  style="width: 46px; height: 46px; background: rgb(36, 110, 28);"
                 >
                   Ca
                 </div>
@@ -1013,7 +1013,7 @@ exports[`entity running technical tests > when navigated to catalog > when detai
         />
         <div
           class="mainLayout"
-          style="--sidebar-width: 200px;"
+          style="--sidebar-width: 280px;"
         >
           <div
             class="sidebar"
@@ -1660,7 +1660,7 @@ exports[`entity running technical tests > when navigated to catalog > when detai
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-welcome-page-entity"
-                  style="width: 40px; height: 40px; background: rgb(110, 77, 28);"
+                  style="width: 46px; height: 46px; background: rgb(110, 77, 28);"
                 >
                   WP
                 </div>
@@ -1685,7 +1685,7 @@ exports[`entity running technical tests > when navigated to catalog > when detai
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-catalog-entity"
-                  style="width: 40px; height: 40px; background: rgb(36, 110, 28);"
+                  style="width: 46px; height: 46px; background: rgb(36, 110, 28);"
                 >
                   Ca
                 </div>

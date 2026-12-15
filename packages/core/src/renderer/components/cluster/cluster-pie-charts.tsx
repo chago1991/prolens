@@ -9,13 +9,14 @@ import { Spinner } from "@freelensapp/spinner";
 import { bytesToUnits, cssNames } from "@freelensapp/utilities";
 import { withInjectables } from "@ogre-tools/injectable-react";
 import { observer } from "mobx-react";
-import { useRef } from "react";
+import React, { useRef } from "react";
 import { getMetricLastPoints } from "../../../common/k8s-api/endpoints/metrics.api";
 import activeThemeInjectable from "../../themes/active.injectable";
 import { PieChart } from "../chart";
 import clusterOverviewMetricsInjectable from "./cluster-metrics.injectable";
 import { ClusterNoMetrics } from "./cluster-no-metrics";
 import styles from "./cluster-pie-charts.module.scss";
+import { MetricsServerUsage } from "./metrics-server/metrics-server-usage";
 import selectedMetricsTimeRangeInjectable from "./overview/selected-metrics-time-range.injectable";
 import selectedNodeRoleForMetricsInjectable from "./overview/selected-node-role-for-metrics.injectable";
 import { createMetricsTimeRangeKey } from "./overview/time-range-key";
@@ -44,14 +45,34 @@ interface Dependencies {
   selectedMetricsTimeRange: SelectedMetricsTimeRange;
 }
 
-const renderLimitWarning = () => (
-  <div className="node-warning flex gap-4 items-center">
-    <Icon material="info" />
-    <p>Specified limits are higher than node capacity!</p>
+interface CapacityColors {
+  usage: string;
+  requests: string;
+  limits: string;
+  allocatable: string;
+  capacity: string;
+}
+
+const renderOvercommitted = () => (
+  <span className={styles.overcommitted} title="Specified limits are higher than node capacity">
+    <Icon material="error_outline" size={14} />
+    Overcommitted
+  </span>
+);
+
+const renderColumn = (title: string, chart: React.ReactNode, overcommitted = false) => (
+  <div className={styles.column} data-testid={`capacity-${title.toLowerCase()}`}>
+    <div className={styles.columnHeader}>
+      <h3 className={styles.columnTitle}>{title}</h3>
+      {overcommitted && renderOvercommitted()}
+    </div>
+    {chart}
   </div>
 );
 
-const renderCharts = (defaultColor: string, lastPoints: Partial<Record<keyof ClusterMetricData, number>>) => {
+const renderCharts = (colors: CapacityColors, lastPoints: Partial<Record<keyof ClusterMetricData, number>>) => {
+  const defaultColor = colors.capacity;
+  const legendColors = [colors.usage, colors.requests, colors.limits, colors.allocatable, colors.capacity];
   const {
     memoryUsage,
     memoryRequests,
@@ -85,19 +106,19 @@ const renderCharts = (defaultColor: string, lastPoints: Partial<Record<keyof Clu
     datasets: [
       {
         data: [cpuUsage, cpuUsage ? cpuAllocatableCapacity - cpuUsage : 1],
-        backgroundColor: ["#c93dce", defaultColor],
+        backgroundColor: [colors.usage, defaultColor],
         id: "cpuUsage",
         label: "Usage",
       },
       {
         data: [cpuRequests, cpuRequests ? cpuAllocatableCapacity - cpuRequests : 1],
-        backgroundColor: ["#4caf50", defaultColor],
+        backgroundColor: [colors.requests, defaultColor],
         id: "cpuRequests",
         label: "Requests",
       },
       {
         data: [cpuLimits, Math.max(0, cpuAllocatableCapacity - (cpuLimits ?? cpuAllocatableCapacity))],
-        backgroundColor: ["#00a7a0", defaultColor],
+        backgroundColor: [colors.limits, defaultColor],
         id: "cpuLimits",
         label: "Limits",
       },
@@ -114,19 +135,19 @@ const renderCharts = (defaultColor: string, lastPoints: Partial<Record<keyof Clu
     datasets: [
       {
         data: [memoryUsage, memoryUsage ? memoryAllocatableCapacity - memoryUsage : 1],
-        backgroundColor: ["#c93dce", defaultColor],
+        backgroundColor: [colors.usage, defaultColor],
         id: "memoryUsage",
         label: "Usage",
       },
       {
         data: [memoryRequests, memoryRequests ? memoryAllocatableCapacity - memoryRequests : 1],
-        backgroundColor: ["#4caf50", defaultColor],
+        backgroundColor: [colors.requests, defaultColor],
         id: "memoryRequests",
         label: "Requests",
       },
       {
         data: [memoryLimits, Math.max(0, memoryAllocatableCapacity - (memoryLimits ?? memoryAllocatableCapacity))],
-        backgroundColor: ["#00a7a0", defaultColor],
+        backgroundColor: [colors.limits, defaultColor],
         id: "memoryLimits",
         label: "Limits",
       },
@@ -143,7 +164,7 @@ const renderCharts = (defaultColor: string, lastPoints: Partial<Record<keyof Clu
     datasets: [
       {
         data: [podUsage, podUsage ? podAllocatableCapacity - podUsage : 1],
-        backgroundColor: ["#4caf50", defaultColor],
+        backgroundColor: [colors.requests, defaultColor],
         id: "podUsage",
         label: "Usage",
         tooltipLabels: [(percent) => `Usage: ${percent}`, (percent) => `Available: ${percent}`],
@@ -152,32 +173,30 @@ const renderCharts = (defaultColor: string, lastPoints: Partial<Record<keyof Clu
     labels: [`Usage: ${podUsage || 0}`, `Capacity: ${podAllocatableCapacity}`],
   };
 
+  const cpuOvercommitted = (cpuLimits ?? cpuAllocatableCapacity) > cpuAllocatableCapacity;
+  const memoryOvercommitted = (memoryLimits ?? memoryAllocatableCapacity) > memoryAllocatableCapacity;
+
   return (
-    <div className="flex justify-center grow shrink-0 basis-0 gap-2">
-      <div className={cssNames(styles.chart, "flex flex-col items-center grow shrink-0 basis-0")}>
-        <PieChart
-          data={cpuData}
-          title="CPU"
-          legendColors={["#c93dce", "#4caf50", "#00a7a0", "#032b4d", defaultColor]}
-        />
-        {(cpuLimits ?? cpuAllocatableCapacity) > cpuAllocatableCapacity && renderLimitWarning()}
-      </div>
-      <div className={cssNames(styles.chart, "flex flex-col items-center grow shrink-0 basis-0")}>
-        <PieChart
-          data={memoryData}
-          title="Memory"
-          legendColors={["#c93dce", "#4caf50", "#00a7a0", "#032b4d", defaultColor]}
-        />
-        {(memoryLimits ?? memoryAllocatableCapacity) > memoryAllocatableCapacity && renderLimitWarning()}
-      </div>
-      <div className={cssNames(styles.chart, "flex flex-col items-center grow shrink-0 basis-0")}>
-        <PieChart data={podsData} title="Pods" legendColors={["#4caf50", defaultColor]} />
-      </div>
+    <div className={styles.columns}>
+      {renderColumn(
+        "CPU",
+        <PieChart data={cpuData} legendColors={legendColors} className={styles.ring} />,
+        cpuOvercommitted,
+      )}
+      {renderColumn(
+        "Memory",
+        <PieChart data={memoryData} legendColors={legendColors} className={styles.ring} />,
+        memoryOvercommitted,
+      )}
+      {renderColumn(
+        "Pods",
+        <PieChart data={podsData} legendColors={[colors.requests, colors.allocatable]} className={styles.ring} />,
+      )}
     </div>
   );
 };
 
-const renderContent = (defaultColor: string, nodes: Node[], metrics: Partial<ClusterMetricData> | undefined) => {
+const renderContent = (colors: CapacityColors, nodes: Node[], metrics: Partial<ClusterMetricData> | undefined) => {
   if (!nodes.length) {
     return (
       <div className={cssNames(styles.empty, "flex flex-col grow shrink-0 basis-0 items-center justify-center")}>
@@ -202,11 +221,12 @@ const renderContent = (defaultColor: string, nodes: Node[], metrics: Partial<Clu
     return (
       <div className={styles.noMetrics}>
         <ClusterNoMetrics className={styles.empty} />
+        <MetricsServerUsage />
       </div>
     );
   }
 
-  return renderCharts(defaultColor, lastPoints);
+  return renderCharts(colors, lastPoints);
 };
 
 const NonInjectedClusterPieCharts = observer(
@@ -222,14 +242,22 @@ const NonInjectedClusterPieCharts = observer(
     const visibleMetrics =
       isPending && currentRangeKey !== lastResolvedRangeKeyRef.current ? undefined : clusterOverviewMetrics.value.get();
 
+    const { colors } = activeTheme.get();
+
     return (
-      <div className="flex">
+      <section className={styles.ClusterPieCharts} aria-label="Capacity">
         {renderContent(
-          activeTheme.get().colors.pieChartDefaultColor,
+          {
+            usage: colors.chartUsageColor,
+            requests: colors.chartRequestsColor,
+            limits: colors.chartLimitsColor,
+            allocatable: colors.chartCapacityColor,
+            capacity: colors.pieChartDefaultColor,
+          },
           selectedNodeRoleForMetrics.nodes.get(),
           visibleMetrics,
         )}
-      </div>
+      </section>
     );
   },
 );

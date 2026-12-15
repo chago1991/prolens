@@ -10,6 +10,7 @@ import { Checkbox } from "../../checkbox";
 import styles from "./controls.module.scss";
 import { DownloadLogsDropdown } from "./download-logs-dropdown";
 
+import type { LogLevelFilter } from "./log-levels";
 import type { LogTabViewModel } from "./logs-view-model";
 
 export interface LogControlsProps {
@@ -57,6 +58,16 @@ export const LogControls = observer(({ model }: LogControlsProps) => {
           onChange={toggleTimestamps}
           className="show-timestamps"
         />
+        <select
+          value={tabData.levelFilter ?? "all"}
+          onChange={(event) => model.updateLogTabData({ levelFilter: event.target.value as LogLevelFilter })}
+          aria-label="Log level"
+          data-testid="log-level-filter"
+        >
+          <option value="all">All levels</option>
+          <option value="warning">Warnings and errors</option>
+          <option value="error">Errors only</option>
+        </select>
         <Checkbox label="Word wrap" value={showWordWrap} onChange={toggleWordWrap} className="show-word-wrap" />
         <Checkbox
           label="Show previous terminated container"

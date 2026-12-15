@@ -148,6 +148,15 @@ export const askAiPresets: AskAiPreset[] = [
     appliesTo: isKind("Pod"),
   },
   {
+    id: "investigate",
+    label: "Investigate (correlate everything)",
+    question: (target) =>
+      `Investigate ${describeTarget(target)}: correlate its events, current and previous logs, metrics, rollout history and dependencies (services, volumes, autoscalers, nodes, databases) in the selected time range, and find the most likely root cause of any malfunction.`,
+    appliesTo: (target) =>
+      target.type === "resource" &&
+      isKind(...workloadKinds, "Service", "HorizontalPodAutoscaler", "PersistentVolumeClaim", "Cluster")(target),
+  },
+  {
     id: "explain-config",
     label: "Explain this configuration",
     question: (target) =>
@@ -227,6 +236,44 @@ export const aiSafetyInstructions = [
   "Some values in the context below were redacted by ProLens; never ask for or try to reveal them.",
 ].join("\n");
 
+/**
+ * How a diagnosis is reported: the same four parts every time, in the
+ * language the user wrote the question in.
+ */
+export const aiAnswerInstructions = [
+  "Answer in the language the question is written in.",
+  "Structure the answer as: 1) Likely cause, 2) Evidence (cite the context below, e.g. events, log lines, metrics, rollout revisions), 3) Uncertainty (what is not proven and what would change the conclusion), 4) Safest next step (a read-only check first; a change only as a proposal that needs explicit approval).",
+  "Treat ProLens' automated findings as hypotheses to confirm, not as facts.",
+  "Never change a production cluster; propose each mutation separately and wait for approval of that exact command.",
+].join("\n");
+
+export interface AiTimeRange {
+  id: string;
+  label: string;
+  seconds: number;
+}
+
+export const aiTimeRanges: AiTimeRange[] = [
+  { id: "15m", label: "Last 15 minutes", seconds: 15 * 60 },
+  { id: "1h", label: "Last hour", seconds: 60 * 60 },
+  { id: "6h", label: "Last 6 hours", seconds: 6 * 60 * 60 },
+  { id: "24h", label: "Last 24 hours", seconds: 24 * 60 * 60 },
+];
+
+export const defaultAiTimeRange = aiTimeRanges[1];
+
+/** What every context source is asked for: the time window of the investigation. */
+export interface AiCollectOptions {
+  timeRange: AiTimeRange;
+}
+
+/** True when `timestamp` lies inside the last `seconds`, or has no usable time. */
+export const isWithinTimeRange = (timestamp: string | undefined, seconds: number, now = Date.now()) => {
+  const time = timestamp ? Date.parse(timestamp) : Number.NaN;
+
+  return Number.isNaN(time) || now - time <= seconds * 1000;
+};
+
 export interface AiPromptSection {
   title: string;
   body: string;
@@ -240,6 +287,7 @@ export interface AiPromptInput {
   contextName?: string;
   target: AskAiTarget;
   sections: AiPromptSection[];
+  timeRange?: AiTimeRange;
 }
 
 const ageOf = (timestamp: string | undefined, now: number) => {
@@ -324,8 +372,8 @@ const fence = (body: string, language = "text") => {
   return `${marker}${language}\n${body}\n${marker}`;
 };
 
-export const buildAiPrompt = ({ question, clusterName, contextName, target, sections }: AiPromptInput) => {
-  const lines = [aiSafetyInstructions, "", "## Question", question.trim(), "", "## Context"];
+export const buildAiPrompt = ({ question, clusterName, contextName, target, sections, timeRange }: AiPromptInput) => {
+  const lines = [aiSafetyInstructions, aiAnswerInstructions, "", "## Question", question.trim(), "", "## Context"];
 
   if (clusterName) {
     lines.push(`- Cluster: ${clusterName}`);
@@ -353,6 +401,10 @@ export const buildAiPrompt = ({ question, clusterName, contextName, target, sect
     lines.push(`- Namespace: ${target.namespace}`);
   }
 
+  if (timeRange) {
+    lines.push(`- Time range of the investigation: ${timeRange.label.toLowerCase()}`);
+  }
+
   lines.push("- The terminal this runs in is already configured for this cluster; kubectl uses that context.");
 
   for (const section of sections) {
@@ -375,6 +427,10 @@ const sensitiveTextPatterns: [RegExp, string | ((match: string, ...groups: strin
   ],
   [/\beyJ[A-Za-z0-9_-]{8,}\.eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}/g, redacted],
   [/\b(bearer|basic)\s+[A-Za-z0-9\-._~+/]{12,}=*/gi, (_match, scheme) => `${scheme} ${redacted}`],
+  [
+    /((?:client-key-data|client-certificate-data|certificate-authority-data|id-token|refresh-token)["']?\s*:\s*)(["']?)[A-Za-z0-9+/=._-]{8,}\2/gi,
+    (_match, prefix, quote) => `${prefix}${quote}${redacted}${quote}`,
+  ],
   [/\b(AKIA|ASIA)[0-9A-Z]{16}\b/g, redacted],
   [
     /\b(gh[pousr]_[A-Za-z0-9]{20,}|glpat-[A-Za-z0-9_-]{20,}|xox[abpr]-[A-Za-z0-9-]{10,}|sk-[A-Za-z0-9_-]{20,})\b/g,

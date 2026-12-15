@@ -207,7 +207,7 @@ exports[`Command Pallet: keyboard shortcut tests > when on linux > renders 1`] =
         >
           <div
             data-testid="welcome-banner-container"
-            style="width: 320px;"
+            style="width: 440px;"
           >
             <svg
               aria-label="ProLens"
@@ -311,7 +311,7 @@ exports[`Command Pallet: keyboard shortcut tests > when on linux > renders 1`] =
             >
               <div
                 data-testid="welcome-text-container"
-                style="width: 320px;"
+                style="width: 440px;"
               >
                 <h2>
                   Welcome to some-product-name!
@@ -334,13 +334,14 @@ exports[`Command Pallet: keyboard shortcut tests > when on linux > renders 1`] =
                 <ul
                   class="block"
                   data-testid="welcome-menu-container"
-                  style="width: 320px;"
+                  style="width: 440px;"
                 >
                   <li
-                    class="flex grid-12"
+                    role="button"
+                    tabindex="0"
                   >
                     <i
-                      class="Icon col-1 material focusable"
+                      class="Icon itemIcon material focusable"
                     >
                       <span
                         class="icon"
@@ -349,27 +350,26 @@ exports[`Command Pallet: keyboard shortcut tests > when on linux > renders 1`] =
                         view_list
                       </span>
                     </i>
-                    <a
-                      class="col-10"
-                    >
+                    <a>
                       Browse Clusters in Catalog
                     </a>
                     <i
-                      class="Icon col-1 material focusable"
+                      class="Icon itemChevron material focusable"
                     >
                       <span
                         class="icon"
-                        data-icon-name="navigate_next"
+                        data-icon-name="chevron_right"
                       >
-                        navigate_next
+                        chevron_right
                       </span>
                     </i>
                   </li>
                   <li
-                    class="flex grid-12"
+                    role="button"
+                    tabindex="0"
                   >
                     <i
-                      class="Icon col-1 material focusable"
+                      class="Icon itemIcon material focusable"
                     >
                       <span
                         class="icon"
@@ -378,19 +378,17 @@ exports[`Command Pallet: keyboard shortcut tests > when on linux > renders 1`] =
                         terminal
                       </span>
                     </i>
-                    <a
-                      class="col-10"
-                    >
+                    <a>
                       Open a Terminal
                     </a>
                     <i
-                      class="Icon col-1 material focusable"
+                      class="Icon itemChevron material focusable"
                     >
                       <span
                         class="icon"
-                        data-icon-name="navigate_next"
+                        data-icon-name="chevron_right"
                       >
-                        navigate_next
+                        chevron_right
                       </span>
                     </i>
                   </li>
@@ -424,7 +422,7 @@ exports[`Command Pallet: keyboard shortcut tests > when on linux > renders 1`] =
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-welcome-page-entity"
-                  style="width: 40px; height: 40px; background: rgb(110, 77, 28);"
+                  style="width: 46px; height: 46px; background: rgb(110, 77, 28);"
                 >
                   WP
                 </div>
@@ -449,7 +447,7 @@ exports[`Command Pallet: keyboard shortcut tests > when on linux > renders 1`] =
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-catalog-entity"
-                  style="width: 40px; height: 40px; background: rgb(36, 110, 28);"
+                  style="width: 46px; height: 46px; background: rgb(36, 110, 28);"
                 >
                   Ca
                 </div>
@@ -777,7 +775,7 @@ exports[`Command Pallet: keyboard shortcut tests > when on linux > when pressing
         >
           <div
             data-testid="welcome-banner-container"
-            style="width: 320px;"
+            style="width: 440px;"
           >
             <svg
               aria-label="ProLens"
@@ -881,7 +879,7 @@ exports[`Command Pallet: keyboard shortcut tests > when on linux > when pressing
             >
               <div
                 data-testid="welcome-text-container"
-                style="width: 320px;"
+                style="width: 440px;"
               >
                 <h2>
                   Welcome to some-product-name!
@@ -904,13 +902,14 @@ exports[`Command Pallet: keyboard shortcut tests > when on linux > when pressing
                 <ul
                   class="block"
                   data-testid="welcome-menu-container"
-                  style="width: 320px;"
+                  style="width: 440px;"
                 >
                   <li
-                    class="flex grid-12"
+                    role="button"
+                    tabindex="0"
                   >
                     <i
-                      class="Icon col-1 material focusable"
+                      class="Icon itemIcon material focusable"
                     >
                       <span
                         class="icon"
@@ -919,27 +918,26 @@ exports[`Command Pallet: keyboard shortcut tests > when on linux > when pressing
                         view_list
                       </span>
                     </i>
-                    <a
-                      class="col-10"
-                    >
+                    <a>
                       Browse Clusters in Catalog
                     </a>
                     <i
-                      class="Icon col-1 material focusable"
+                      class="Icon itemChevron material focusable"
                     >
                       <span
                         class="icon"
-                        data-icon-name="navigate_next"
+                        data-icon-name="chevron_right"
                       >
-                        navigate_next
+                        chevron_right
                       </span>
                     </i>
                   </li>
                   <li
-                    class="flex grid-12"
+                    role="button"
+                    tabindex="0"
                   >
                     <i
-                      class="Icon col-1 material focusable"
+                      class="Icon itemIcon material focusable"
                     >
                       <span
                         class="icon"
@@ -948,19 +946,17 @@ exports[`Command Pallet: keyboard shortcut tests > when on linux > when pressing
                         terminal
                       </span>
                     </i>
-                    <a
-                      class="col-10"
-                    >
+                    <a>
                       Open a Terminal
                     </a>
                     <i
-                      class="Icon col-1 material focusable"
+                      class="Icon itemChevron material focusable"
                     >
                       <span
                         class="icon"
-                        data-icon-name="navigate_next"
+                        data-icon-name="chevron_right"
                       >
-                        navigate_next
+                        chevron_right
                       </span>
                     </i>
                   </li>
@@ -994,7 +990,7 @@ exports[`Command Pallet: keyboard shortcut tests > when on linux > when pressing
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-welcome-page-entity"
-                  style="width: 40px; height: 40px; background: rgb(110, 77, 28);"
+                  style="width: 46px; height: 46px; background: rgb(110, 77, 28);"
                 >
                   WP
                 </div>
@@ -1019,7 +1015,7 @@ exports[`Command Pallet: keyboard shortcut tests > when on linux > when pressing
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-catalog-entity"
-                  style="width: 40px; height: 40px; background: rgb(36, 110, 28);"
+                  style="width: 46px; height: 46px; background: rgb(36, 110, 28);"
                 >
                   Ca
                 </div>
@@ -1347,7 +1343,7 @@ exports[`Command Pallet: keyboard shortcut tests > when on linux > when pressing
         >
           <div
             data-testid="welcome-banner-container"
-            style="width: 320px;"
+            style="width: 440px;"
           >
             <svg
               aria-label="ProLens"
@@ -1451,7 +1447,7 @@ exports[`Command Pallet: keyboard shortcut tests > when on linux > when pressing
             >
               <div
                 data-testid="welcome-text-container"
-                style="width: 320px;"
+                style="width: 440px;"
               >
                 <h2>
                   Welcome to some-product-name!
@@ -1474,13 +1470,14 @@ exports[`Command Pallet: keyboard shortcut tests > when on linux > when pressing
                 <ul
                   class="block"
                   data-testid="welcome-menu-container"
-                  style="width: 320px;"
+                  style="width: 440px;"
                 >
                   <li
-                    class="flex grid-12"
+                    role="button"
+                    tabindex="0"
                   >
                     <i
-                      class="Icon col-1 material focusable"
+                      class="Icon itemIcon material focusable"
                     >
                       <span
                         class="icon"
@@ -1489,27 +1486,26 @@ exports[`Command Pallet: keyboard shortcut tests > when on linux > when pressing
                         view_list
                       </span>
                     </i>
-                    <a
-                      class="col-10"
-                    >
+                    <a>
                       Browse Clusters in Catalog
                     </a>
                     <i
-                      class="Icon col-1 material focusable"
+                      class="Icon itemChevron material focusable"
                     >
                       <span
                         class="icon"
-                        data-icon-name="navigate_next"
+                        data-icon-name="chevron_right"
                       >
-                        navigate_next
+                        chevron_right
                       </span>
                     </i>
                   </li>
                   <li
-                    class="flex grid-12"
+                    role="button"
+                    tabindex="0"
                   >
                     <i
-                      class="Icon col-1 material focusable"
+                      class="Icon itemIcon material focusable"
                     >
                       <span
                         class="icon"
@@ -1518,19 +1514,17 @@ exports[`Command Pallet: keyboard shortcut tests > when on linux > when pressing
                         terminal
                       </span>
                     </i>
-                    <a
-                      class="col-10"
-                    >
+                    <a>
                       Open a Terminal
                     </a>
                     <i
-                      class="Icon col-1 material focusable"
+                      class="Icon itemChevron material focusable"
                     >
                       <span
                         class="icon"
-                        data-icon-name="navigate_next"
+                        data-icon-name="chevron_right"
                       >
-                        navigate_next
+                        chevron_right
                       </span>
                     </i>
                   </li>
@@ -1564,7 +1558,7 @@ exports[`Command Pallet: keyboard shortcut tests > when on linux > when pressing
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-welcome-page-entity"
-                  style="width: 40px; height: 40px; background: rgb(110, 77, 28);"
+                  style="width: 46px; height: 46px; background: rgb(110, 77, 28);"
                 >
                   WP
                 </div>
@@ -1589,7 +1583,7 @@ exports[`Command Pallet: keyboard shortcut tests > when on linux > when pressing
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-catalog-entity"
-                  style="width: 40px; height: 40px; background: rgb(36, 110, 28);"
+                  style="width: 46px; height: 46px; background: rgb(36, 110, 28);"
                 >
                   Ca
                 </div>
@@ -1929,7 +1923,7 @@ exports[`Command Pallet: keyboard shortcut tests > when on linux > when pressing
         >
           <div
             data-testid="welcome-banner-container"
-            style="width: 320px;"
+            style="width: 440px;"
           >
             <svg
               aria-label="ProLens"
@@ -2033,7 +2027,7 @@ exports[`Command Pallet: keyboard shortcut tests > when on linux > when pressing
             >
               <div
                 data-testid="welcome-text-container"
-                style="width: 320px;"
+                style="width: 440px;"
               >
                 <h2>
                   Welcome to some-product-name!
@@ -2056,13 +2050,14 @@ exports[`Command Pallet: keyboard shortcut tests > when on linux > when pressing
                 <ul
                   class="block"
                   data-testid="welcome-menu-container"
-                  style="width: 320px;"
+                  style="width: 440px;"
                 >
                   <li
-                    class="flex grid-12"
+                    role="button"
+                    tabindex="0"
                   >
                     <i
-                      class="Icon col-1 material focusable"
+                      class="Icon itemIcon material focusable"
                     >
                       <span
                         class="icon"
@@ -2071,27 +2066,26 @@ exports[`Command Pallet: keyboard shortcut tests > when on linux > when pressing
                         view_list
                       </span>
                     </i>
-                    <a
-                      class="col-10"
-                    >
+                    <a>
                       Browse Clusters in Catalog
                     </a>
                     <i
-                      class="Icon col-1 material focusable"
+                      class="Icon itemChevron material focusable"
                     >
                       <span
                         class="icon"
-                        data-icon-name="navigate_next"
+                        data-icon-name="chevron_right"
                       >
-                        navigate_next
+                        chevron_right
                       </span>
                     </i>
                   </li>
                   <li
-                    class="flex grid-12"
+                    role="button"
+                    tabindex="0"
                   >
                     <i
-                      class="Icon col-1 material focusable"
+                      class="Icon itemIcon material focusable"
                     >
                       <span
                         class="icon"
@@ -2100,19 +2094,17 @@ exports[`Command Pallet: keyboard shortcut tests > when on linux > when pressing
                         terminal
                       </span>
                     </i>
-                    <a
-                      class="col-10"
-                    >
+                    <a>
                       Open a Terminal
                     </a>
                     <i
-                      class="Icon col-1 material focusable"
+                      class="Icon itemChevron material focusable"
                     >
                       <span
                         class="icon"
-                        data-icon-name="navigate_next"
+                        data-icon-name="chevron_right"
                       >
-                        navigate_next
+                        chevron_right
                       </span>
                     </i>
                   </li>
@@ -2146,7 +2138,7 @@ exports[`Command Pallet: keyboard shortcut tests > when on linux > when pressing
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-welcome-page-entity"
-                  style="width: 40px; height: 40px; background: rgb(110, 77, 28);"
+                  style="width: 46px; height: 46px; background: rgb(110, 77, 28);"
                 >
                   WP
                 </div>
@@ -2171,7 +2163,7 @@ exports[`Command Pallet: keyboard shortcut tests > when on linux > when pressing
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-catalog-entity"
-                  style="width: 40px; height: 40px; background: rgb(36, 110, 28);"
+                  style="width: 46px; height: 46px; background: rgb(36, 110, 28);"
                 >
                   Ca
                 </div>
@@ -2405,7 +2397,7 @@ exports[`Command Pallet: keyboard shortcut tests > when on macOS > renders 1`] =
         >
           <div
             data-testid="welcome-banner-container"
-            style="width: 320px;"
+            style="width: 440px;"
           >
             <svg
               aria-label="ProLens"
@@ -2509,7 +2501,7 @@ exports[`Command Pallet: keyboard shortcut tests > when on macOS > renders 1`] =
             >
               <div
                 data-testid="welcome-text-container"
-                style="width: 320px;"
+                style="width: 440px;"
               >
                 <h2>
                   Welcome to some-product-name!
@@ -2532,13 +2524,14 @@ exports[`Command Pallet: keyboard shortcut tests > when on macOS > renders 1`] =
                 <ul
                   class="block"
                   data-testid="welcome-menu-container"
-                  style="width: 320px;"
+                  style="width: 440px;"
                 >
                   <li
-                    class="flex grid-12"
+                    role="button"
+                    tabindex="0"
                   >
                     <i
-                      class="Icon col-1 material focusable"
+                      class="Icon itemIcon material focusable"
                     >
                       <span
                         class="icon"
@@ -2547,27 +2540,26 @@ exports[`Command Pallet: keyboard shortcut tests > when on macOS > renders 1`] =
                         view_list
                       </span>
                     </i>
-                    <a
-                      class="col-10"
-                    >
+                    <a>
                       Browse Clusters in Catalog
                     </a>
                     <i
-                      class="Icon col-1 material focusable"
+                      class="Icon itemChevron material focusable"
                     >
                       <span
                         class="icon"
-                        data-icon-name="navigate_next"
+                        data-icon-name="chevron_right"
                       >
-                        navigate_next
+                        chevron_right
                       </span>
                     </i>
                   </li>
                   <li
-                    class="flex grid-12"
+                    role="button"
+                    tabindex="0"
                   >
                     <i
-                      class="Icon col-1 material focusable"
+                      class="Icon itemIcon material focusable"
                     >
                       <span
                         class="icon"
@@ -2576,19 +2568,17 @@ exports[`Command Pallet: keyboard shortcut tests > when on macOS > renders 1`] =
                         terminal
                       </span>
                     </i>
-                    <a
-                      class="col-10"
-                    >
+                    <a>
                       Open a Terminal
                     </a>
                     <i
-                      class="Icon col-1 material focusable"
+                      class="Icon itemChevron material focusable"
                     >
                       <span
                         class="icon"
-                        data-icon-name="navigate_next"
+                        data-icon-name="chevron_right"
                       >
-                        navigate_next
+                        chevron_right
                       </span>
                     </i>
                   </li>
@@ -2622,7 +2612,7 @@ exports[`Command Pallet: keyboard shortcut tests > when on macOS > renders 1`] =
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-welcome-page-entity"
-                  style="width: 40px; height: 40px; background: rgb(110, 77, 28);"
+                  style="width: 46px; height: 46px; background: rgb(110, 77, 28);"
                 >
                   WP
                 </div>
@@ -2647,7 +2637,7 @@ exports[`Command Pallet: keyboard shortcut tests > when on macOS > renders 1`] =
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-catalog-entity"
-                  style="width: 40px; height: 40px; background: rgb(36, 110, 28);"
+                  style="width: 46px; height: 46px; background: rgb(36, 110, 28);"
                 >
                   Ca
                 </div>
@@ -2881,7 +2871,7 @@ exports[`Command Pallet: keyboard shortcut tests > when on macOS > when pressing
         >
           <div
             data-testid="welcome-banner-container"
-            style="width: 320px;"
+            style="width: 440px;"
           >
             <svg
               aria-label="ProLens"
@@ -2985,7 +2975,7 @@ exports[`Command Pallet: keyboard shortcut tests > when on macOS > when pressing
             >
               <div
                 data-testid="welcome-text-container"
-                style="width: 320px;"
+                style="width: 440px;"
               >
                 <h2>
                   Welcome to some-product-name!
@@ -3008,13 +2998,14 @@ exports[`Command Pallet: keyboard shortcut tests > when on macOS > when pressing
                 <ul
                   class="block"
                   data-testid="welcome-menu-container"
-                  style="width: 320px;"
+                  style="width: 440px;"
                 >
                   <li
-                    class="flex grid-12"
+                    role="button"
+                    tabindex="0"
                   >
                     <i
-                      class="Icon col-1 material focusable"
+                      class="Icon itemIcon material focusable"
                     >
                       <span
                         class="icon"
@@ -3023,27 +3014,26 @@ exports[`Command Pallet: keyboard shortcut tests > when on macOS > when pressing
                         view_list
                       </span>
                     </i>
-                    <a
-                      class="col-10"
-                    >
+                    <a>
                       Browse Clusters in Catalog
                     </a>
                     <i
-                      class="Icon col-1 material focusable"
+                      class="Icon itemChevron material focusable"
                     >
                       <span
                         class="icon"
-                        data-icon-name="navigate_next"
+                        data-icon-name="chevron_right"
                       >
-                        navigate_next
+                        chevron_right
                       </span>
                     </i>
                   </li>
                   <li
-                    class="flex grid-12"
+                    role="button"
+                    tabindex="0"
                   >
                     <i
-                      class="Icon col-1 material focusable"
+                      class="Icon itemIcon material focusable"
                     >
                       <span
                         class="icon"
@@ -3052,19 +3042,17 @@ exports[`Command Pallet: keyboard shortcut tests > when on macOS > when pressing
                         terminal
                       </span>
                     </i>
-                    <a
-                      class="col-10"
-                    >
+                    <a>
                       Open a Terminal
                     </a>
                     <i
-                      class="Icon col-1 material focusable"
+                      class="Icon itemChevron material focusable"
                     >
                       <span
                         class="icon"
-                        data-icon-name="navigate_next"
+                        data-icon-name="chevron_right"
                       >
-                        navigate_next
+                        chevron_right
                       </span>
                     </i>
                   </li>
@@ -3098,7 +3086,7 @@ exports[`Command Pallet: keyboard shortcut tests > when on macOS > when pressing
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-welcome-page-entity"
-                  style="width: 40px; height: 40px; background: rgb(110, 77, 28);"
+                  style="width: 46px; height: 46px; background: rgb(110, 77, 28);"
                 >
                   WP
                 </div>
@@ -3123,7 +3111,7 @@ exports[`Command Pallet: keyboard shortcut tests > when on macOS > when pressing
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-catalog-entity"
-                  style="width: 40px; height: 40px; background: rgb(36, 110, 28);"
+                  style="width: 46px; height: 46px; background: rgb(36, 110, 28);"
                 >
                   Ca
                 </div>
@@ -3357,7 +3345,7 @@ exports[`Command Pallet: keyboard shortcut tests > when on macOS > when pressing
         >
           <div
             data-testid="welcome-banner-container"
-            style="width: 320px;"
+            style="width: 440px;"
           >
             <svg
               aria-label="ProLens"
@@ -3461,7 +3449,7 @@ exports[`Command Pallet: keyboard shortcut tests > when on macOS > when pressing
             >
               <div
                 data-testid="welcome-text-container"
-                style="width: 320px;"
+                style="width: 440px;"
               >
                 <h2>
                   Welcome to some-product-name!
@@ -3484,13 +3472,14 @@ exports[`Command Pallet: keyboard shortcut tests > when on macOS > when pressing
                 <ul
                   class="block"
                   data-testid="welcome-menu-container"
-                  style="width: 320px;"
+                  style="width: 440px;"
                 >
                   <li
-                    class="flex grid-12"
+                    role="button"
+                    tabindex="0"
                   >
                     <i
-                      class="Icon col-1 material focusable"
+                      class="Icon itemIcon material focusable"
                     >
                       <span
                         class="icon"
@@ -3499,27 +3488,26 @@ exports[`Command Pallet: keyboard shortcut tests > when on macOS > when pressing
                         view_list
                       </span>
                     </i>
-                    <a
-                      class="col-10"
-                    >
+                    <a>
                       Browse Clusters in Catalog
                     </a>
                     <i
-                      class="Icon col-1 material focusable"
+                      class="Icon itemChevron material focusable"
                     >
                       <span
                         class="icon"
-                        data-icon-name="navigate_next"
+                        data-icon-name="chevron_right"
                       >
-                        navigate_next
+                        chevron_right
                       </span>
                     </i>
                   </li>
                   <li
-                    class="flex grid-12"
+                    role="button"
+                    tabindex="0"
                   >
                     <i
-                      class="Icon col-1 material focusable"
+                      class="Icon itemIcon material focusable"
                     >
                       <span
                         class="icon"
@@ -3528,19 +3516,17 @@ exports[`Command Pallet: keyboard shortcut tests > when on macOS > when pressing
                         terminal
                       </span>
                     </i>
-                    <a
-                      class="col-10"
-                    >
+                    <a>
                       Open a Terminal
                     </a>
                     <i
-                      class="Icon col-1 material focusable"
+                      class="Icon itemChevron material focusable"
                     >
                       <span
                         class="icon"
-                        data-icon-name="navigate_next"
+                        data-icon-name="chevron_right"
                       >
-                        navigate_next
+                        chevron_right
                       </span>
                     </i>
                   </li>
@@ -3574,7 +3560,7 @@ exports[`Command Pallet: keyboard shortcut tests > when on macOS > when pressing
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-welcome-page-entity"
-                  style="width: 40px; height: 40px; background: rgb(110, 77, 28);"
+                  style="width: 46px; height: 46px; background: rgb(110, 77, 28);"
                 >
                   WP
                 </div>
@@ -3599,7 +3585,7 @@ exports[`Command Pallet: keyboard shortcut tests > when on macOS > when pressing
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-catalog-entity"
-                  style="width: 40px; height: 40px; background: rgb(36, 110, 28);"
+                  style="width: 46px; height: 46px; background: rgb(36, 110, 28);"
                 >
                   Ca
                 </div>
@@ -3845,7 +3831,7 @@ exports[`Command Pallet: keyboard shortcut tests > when on macOS > when pressing
         >
           <div
             data-testid="welcome-banner-container"
-            style="width: 320px;"
+            style="width: 440px;"
           >
             <svg
               aria-label="ProLens"
@@ -3949,7 +3935,7 @@ exports[`Command Pallet: keyboard shortcut tests > when on macOS > when pressing
             >
               <div
                 data-testid="welcome-text-container"
-                style="width: 320px;"
+                style="width: 440px;"
               >
                 <h2>
                   Welcome to some-product-name!
@@ -3972,13 +3958,14 @@ exports[`Command Pallet: keyboard shortcut tests > when on macOS > when pressing
                 <ul
                   class="block"
                   data-testid="welcome-menu-container"
-                  style="width: 320px;"
+                  style="width: 440px;"
                 >
                   <li
-                    class="flex grid-12"
+                    role="button"
+                    tabindex="0"
                   >
                     <i
-                      class="Icon col-1 material focusable"
+                      class="Icon itemIcon material focusable"
                     >
                       <span
                         class="icon"
@@ -3987,27 +3974,26 @@ exports[`Command Pallet: keyboard shortcut tests > when on macOS > when pressing
                         view_list
                       </span>
                     </i>
-                    <a
-                      class="col-10"
-                    >
+                    <a>
                       Browse Clusters in Catalog
                     </a>
                     <i
-                      class="Icon col-1 material focusable"
+                      class="Icon itemChevron material focusable"
                     >
                       <span
                         class="icon"
-                        data-icon-name="navigate_next"
+                        data-icon-name="chevron_right"
                       >
-                        navigate_next
+                        chevron_right
                       </span>
                     </i>
                   </li>
                   <li
-                    class="flex grid-12"
+                    role="button"
+                    tabindex="0"
                   >
                     <i
-                      class="Icon col-1 material focusable"
+                      class="Icon itemIcon material focusable"
                     >
                       <span
                         class="icon"
@@ -4016,19 +4002,17 @@ exports[`Command Pallet: keyboard shortcut tests > when on macOS > when pressing
                         terminal
                       </span>
                     </i>
-                    <a
-                      class="col-10"
-                    >
+                    <a>
                       Open a Terminal
                     </a>
                     <i
-                      class="Icon col-1 material focusable"
+                      class="Icon itemChevron material focusable"
                     >
                       <span
                         class="icon"
-                        data-icon-name="navigate_next"
+                        data-icon-name="chevron_right"
                       >
-                        navigate_next
+                        chevron_right
                       </span>
                     </i>
                   </li>
@@ -4062,7 +4046,7 @@ exports[`Command Pallet: keyboard shortcut tests > when on macOS > when pressing
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-welcome-page-entity"
-                  style="width: 40px; height: 40px; background: rgb(110, 77, 28);"
+                  style="width: 46px; height: 46px; background: rgb(110, 77, 28);"
                 >
                   WP
                 </div>
@@ -4087,7 +4071,7 @@ exports[`Command Pallet: keyboard shortcut tests > when on macOS > when pressing
                 <div
                   class="Avatar rounded disabled avatar"
                   id="hotbarIcon-hotbar-icon-catalog-entity"
-                  style="width: 40px; height: 40px; background: rgb(36, 110, 28);"
+                  style="width: 46px; height: 46px; background: rgb(36, 110, 28);"
                 >
                   Ca
                 </div>

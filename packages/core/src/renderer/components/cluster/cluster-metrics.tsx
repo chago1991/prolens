@@ -8,11 +8,10 @@ import { Spinner } from "@freelensapp/spinner";
 import { bytesToUnits, cssNames } from "@freelensapp/utilities";
 import { withInjectables } from "@ogre-tools/injectable-react";
 import { observer } from "mobx-react";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { getMetricLastPoints, normalizeMetrics } from "../../../common/k8s-api/endpoints/metrics.api";
+import activeThemeInjectable from "../../themes/active.injectable";
 import { BarChart } from "../chart";
-import { ZebraStripesPlugin } from "../chart/zebra-stripes.plugin";
-import { ClusterMetricSwitchers } from "./cluster-metric-switchers";
 import clusterOverviewMetricsInjectable from "./cluster-metrics.injectable";
 import styles from "./cluster-metrics.module.scss";
 import { ClusterNoMetrics } from "./cluster-no-metrics";
@@ -22,9 +21,11 @@ import selectedNodeRoleForMetricsInjectable from "./overview/selected-node-role-
 import { createMetricsTimeRangeKey } from "./overview/time-range-key";
 
 import type { ChartOptions, ChartType, TooltipItem } from "chart.js";
+import type { IComputedValue } from "mobx";
 
 import type { ClusterMetricData } from "../../../common/k8s-api/endpoints/metrics.api/request-cluster-metrics-by-node-names.injectable";
 import type { IAsyncComputed } from "../../../common/utils/async-computed";
+import type { LensTheme } from "../../themes/lens-theme";
 import type { SelectedMetricsTimeRange } from "./overview/selected-metrics-time-range.injectable";
 import type { SelectedMetricsType } from "./overview/selected-metrics-type.injectable";
 import type { SelectedNodeRoleForMetrics } from "./overview/selected-node-role-for-metrics.injectable";
@@ -34,10 +35,26 @@ interface Dependencies {
   selectedMetricsType: SelectedMetricsType;
   selectedNodeRoleForMetrics: SelectedNodeRoleForMetrics;
   selectedMetricsTimeRange: SelectedMetricsTimeRange;
+  activeTheme: IComputedValue<LensTheme>;
 }
 
+/**
+ * Whether the cluster metrics hold a CPU and a memory series, which decides
+ * which metric the overview toolbar offers.
+ */
+export const getAvailableClusterMetrics = (metrics: Partial<ClusterMetricData> | undefined) => ({
+  hasCPUMetrics: normalizeMetrics(metrics?.cpuUsage).data.result[0].values.length > 0,
+  hasMemoryMetrics: normalizeMetrics(metrics?.memoryUsage).data.result[0].values.length > 0,
+});
+
 const NonInjectedClusterMetrics = observer((props: Dependencies) => {
-  const { clusterOverviewMetrics, selectedMetricsType, selectedNodeRoleForMetrics, selectedMetricsTimeRange } = props;
+  const {
+    clusterOverviewMetrics,
+    selectedMetricsType,
+    selectedNodeRoleForMetrics,
+    selectedMetricsTimeRange,
+    activeTheme,
+  } = props;
   const currentRangeKey = createMetricsTimeRangeKey(selectedMetricsTimeRange.value.get());
   const lastResolvedRangeKeyRef = useRef<string | undefined>(undefined);
   const isPending = clusterOverviewMetrics.pending.get();
@@ -49,17 +66,14 @@ const NonInjectedClusterMetrics = observer((props: Dependencies) => {
   const visibleMetrics =
     isPending && currentRangeKey !== lastResolvedRangeKeyRef.current ? undefined : clusterOverviewMetrics.value.get();
   const { start: minTime, end: maxTime } = selectedMetricsTimeRange.timestamps.get();
-  const [plugins] = useState([new ZebraStripesPlugin()]);
   const { memoryCapacity, cpuCapacity } = getMetricLastPoints(visibleMetrics ?? {});
   const metricType = selectedMetricsType.value.get();
   const metricNodeRole = selectedNodeRoleForMetrics.value.get();
-  const hasCPUMetrics = normalizeMetrics(visibleMetrics?.cpuUsage).data.result[0].values.length > 0;
-  const hasMemoryMetrics = normalizeMetrics(visibleMetrics?.memoryUsage).data.result[0].values.length > 0;
   const metricValues =
     metricType === "cpu"
       ? normalizeMetrics(visibleMetrics?.cpuUsage).data.result[0].values
       : normalizeMetrics(visibleMetrics?.memoryUsage).data.result[0].values;
-  const colors = { cpu: "#00a7a0", memory: "#C93DCE" };
+  const usageColor = activeTheme.get().colors.chartUsageColor;
   const data = metricValues.map((value) => ({
     x: value[0] * 1000, // Convert Unix seconds to milliseconds for Chart.js
     y: parseFloat(value[1]).toFixed(3),
@@ -69,14 +83,14 @@ const NonInjectedClusterMetrics = observer((props: Dependencies) => {
     {
       id: metricType + metricNodeRole,
       label: `${metricType.toUpperCase()} usage`,
-      borderColor: colors[metricType],
+      borderColor: usageColor,
       data,
     },
   ];
   const cpuOptions: ChartOptions = {
     scales: {
       y: {
-        suggestedMax: cpuCapacity,
+        beginAtZero: true,
         ticks: {
           callback: (value) => value,
         },
@@ -101,7 +115,7 @@ const NonInjectedClusterMetrics = observer((props: Dependencies) => {
   const memoryOptions: ChartOptions = {
     scales: {
       y: {
-        suggestedMax: memoryCapacity,
+        beginAtZero: true,
         ticks: {
           callback: (value) => (!value ? 0 : bytesToUnits(parseInt(`${value}`))),
         },
@@ -142,7 +156,7 @@ const NonInjectedClusterMetrics = observer((props: Dependencies) => {
         options={options}
         data={{ datasets }}
         showLegend={false}
-        plugins={plugins}
+        variant="area"
         className={styles.chart}
         minTime={minTime}
         maxTime={maxTime}
@@ -151,10 +165,12 @@ const NonInjectedClusterMetrics = observer((props: Dependencies) => {
   };
 
   return (
-    <div className={cssNames(styles.ClusterMetrics, "flex flex-col")}>
-      <ClusterMetricSwitchers hasCPUMetrics={hasCPUMetrics} hasMemoryMetrics={hasMemoryMetrics} />
+    <section className={cssNames(styles.ClusterMetrics, "flex flex-col")} aria-labelledby="cluster-usage-title">
+      <h2 className={styles.title} id="cluster-usage-title">
+        Usage over time
+      </h2>
       {renderMetrics()}
-    </div>
+    </section>
   );
 });
 
@@ -164,5 +180,6 @@ export const ClusterMetrics = withInjectables<Dependencies>(NonInjectedClusterMe
     selectedMetricsType: di.inject(selectedMetricsTypeInjectable),
     selectedNodeRoleForMetrics: di.inject(selectedNodeRoleForMetricsInjectable),
     selectedMetricsTimeRange: di.inject(selectedMetricsTimeRangeInjectable),
+    activeTheme: di.inject(activeThemeInjectable),
   }),
 });

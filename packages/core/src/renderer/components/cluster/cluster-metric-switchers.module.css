@@ -3,10 +3,12 @@
  * Licensed under MIT License. See LICENSE in root directory for more information.
  */
 
+/* The metric controls of the overview toolbar: two segmented controls and the time range. */
 .container {
-  margin-bottom: calc(var(--margin) * 2);
+  flex: 1 1 auto;
   align-items: center;
   flex-wrap: nowrap;
+  gap: 12px;
   min-width: 0;
 }
 
@@ -14,17 +16,41 @@
   min-width: 0;
 }
 
-/* The node role options never get narrower than their labels, so they do not slide under the time range selector */
-.container > .nodeRoleBox {
-  min-width: max-content;
+.container > .nodeRoleBox,
+.container > .metricTypeBox {
+  flex: 0 0 auto;
 }
 
 .timeRangeBox {
-  flex: 1 1 0;
-  min-width: 120px;
-  max-width: 260px;
+  flex: 0 1 200px;
+  min-width: 140px;
 }
 
-.metricTypeBox {
-  text-align: right;
+/* Segmented control: one bordered group, the selected segment raised. */
+.segmented {
+  gap: 0 !important;
+  height: var(--control-height);
+  padding: 2px;
+  border: 1px solid var(--inputControlBorder);
+  border-radius: var(--corner-md);
+  background: var(--inputControlBackground);
+}
+
+.segmented :global(.Radio) {
+  display: inline-flex !important;
+  align-items: center;
+  height: 100%;
+  padding: 0 12px !important;
+  border: 0 !important;
+  border-radius: var(--corner-sm) !important;
+  margin: 0 !important;
+  color: var(--textColorPrimary);
+  font-size: var(--font-size-control);
+  line-height: 1;
+}
+
+.segmented :global(.Radio.checked) {
+  background: var(--navSelectedBackground) !important;
+  box-shadow: inset 0 0 0 1px var(--borderColor) !important;
+  color: var(--textColorAccent);
 }

@@ -9,7 +9,7 @@ import { act, screen } from "@testing-library/react";
 import { computed, observable } from "mobx";
 import { getDiForUnitTesting } from "../../getDiForUnitTesting";
 import { renderFor } from "../test-utils/renderFor";
-import { ClusterMetrics } from "./cluster-metrics";
+import { ClusterMetrics, getAvailableClusterMetrics } from "./cluster-metrics";
 import clusterOverviewMetricsInjectable from "./cluster-metrics.injectable";
 import selectedMetricsTimeRangeInjectable from "./overview/selected-metrics-time-range.injectable";
 import selectedMetricsTypeInjectable from "./overview/selected-metrics-type.injectable";
@@ -18,7 +18,6 @@ import selectedNodeRoleForMetricsInjectable from "./overview/selected-node-role-
 import type { MetricData } from "../../../common/k8s-api/endpoints/metrics.api";
 
 const barChartMock = vi.fn();
-const switchersMock = vi.fn();
 
 vi.mock("../chart", () => ({
   BarChart: (props: unknown) => {
@@ -30,14 +29,6 @@ vi.mock("../chart", () => ({
 
 vi.mock("@freelensapp/spinner", () => ({
   Spinner: () => <div data-testid="spinner" />,
-}));
-
-vi.mock("./cluster-metric-switchers", () => ({
-  ClusterMetricSwitchers: (props: unknown) => {
-    switchersMock(props);
-
-    return <div data-testid="cluster-switchers" />;
-  },
 }));
 
 function metricWithValue(value: string): MetricData {
@@ -58,7 +49,6 @@ function metricWithValue(value: string): MetricData {
 describe("ClusterMetrics", () => {
   beforeEach(() => {
     barChartMock.mockReset();
-    switchersMock.mockReset();
   });
 
   it("hides stale cluster chart data on first mount when the singleton is pending", () => {
@@ -178,49 +168,13 @@ describe("ClusterMetrics", () => {
   });
 
   it("derives cpu and memory availability from the currently visible metrics", () => {
-    const di = getDiForUnitTesting();
-    const render = renderFor(di);
-
-    di.override(
-      selectedMetricsTimeRangeInjectable,
-      () =>
-        ({
-          value: computed(() => ({ duration: 300, customStart: undefined, customEnd: undefined })),
-          timestamps: computed(() => ({ start: 10, end: 310, range: 300 })),
-        }) as never,
-    );
-    di.override(
-      clusterOverviewMetricsInjectable,
-      () =>
-        ({
-          pending: computed(() => false),
-          value: computed(() => ({
-            cpuUsage: undefined,
-            cpuCapacity: undefined,
-            memoryUsage: metricWithValue("2"),
-            memoryCapacity: metricWithValue("20"),
-          })),
-        }) as never,
-    );
-    di.override(selectedMetricsTypeInjectable, () => ({
-      value: computed(() => "memory" as const),
-      set: vi.fn(),
-    }));
-    di.override(selectedNodeRoleForMetricsInjectable, () => ({
-      value: computed(() => "worker" as const),
-      set: vi.fn(),
-      nodes: computed(() => [{ getName: () => "worker-1" }] as never),
-      hasMasterNodes: computed(() => true),
-      hasWorkerNodes: computed(() => true),
-    }));
-
-    render(<ClusterMetrics />);
-
-    expect(switchersMock).toHaveBeenCalledWith(
-      expect.objectContaining({
-        hasCPUMetrics: false,
-        hasMemoryMetrics: true,
-      }),
-    );
+    expect(
+      getAvailableClusterMetrics({
+        cpuUsage: undefined,
+        cpuCapacity: undefined,
+        memoryUsage: metricWithValue("2"),
+        memoryCapacity: metricWithValue("20"),
+      } as never),
+    ).toEqual({ hasCPUMetrics: false, hasMemoryMetrics: true });
   });
 });

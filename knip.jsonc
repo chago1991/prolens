@@ -41,7 +41,9 @@
         // which builds the path with join() where knip cannot see it
         "vitest.electron-stub.ts",
         // probes compiled by `type:check:environments` only, with no importer
-        "scripts/type-check-environments/expected-failures/**/*.ts"
+        "scripts/type-check-environments/expected-failures/**/*.ts",
+        // run by hand against a packaged build, see docs/VISUAL-REGRESSION.md
+        "scripts/visual-regression.mjs"
       ],
       // Trunk runs SVGO, so no dependency turns on the plugin that finds
       // svgo.config.js.
@@ -52,7 +54,10 @@
       "ignoreBinaries": [".*ProLens.exe", "jq", "open", "powershell", "xdg-open", "yq"],
       "ignoreDependencies": [
         // used to run pnpm in monorepo workspaces from the root
-        "pnpm"
+        "pnpm",
+        // scripts/visual-regression.mjs uses the Playwright of the freelens
+        // workspace and is run by hand, see docs/VISUAL-REGRESSION.md
+        "playwright"
       ],
       "ignoreUnresolved": [
         // vitest.config.ts wires per-project setup files and the canvas mock;
