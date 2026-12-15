@@ -173,7 +173,7 @@ const selectorTimeout = { timeout: 30000 };
 
 const scenarios = [
   {
-    expectedSelector: "div[data-testid='cluster-overview-page'] div.label",
+    expectedSelector: "[data-testid='cluster-overview-summary'] li",
     parentSidebarItemTestId: null,
     sidebarItemTestId: "link-for-sidebar-item-cluster-overview",
   },

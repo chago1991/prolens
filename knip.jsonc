@@ -54,7 +54,10 @@
       "ignoreBinaries": [".*ProLens.exe", "jq", "open", "powershell", "xdg-open", "yq"],
       "ignoreDependencies": [
         // used to run pnpm in monorepo workspaces from the root
-        "pnpm"
+        "pnpm",
+        // scripts/visual-regression.mjs uses the Playwright of the freelens
+        // workspace and is run by hand, see docs/VISUAL-REGRESSION.md
+        "playwright"
       ],
       "ignoreUnresolved": [
         // vitest.config.ts wires per-project setup files and the canvas mock;

@@ -106,7 +106,7 @@ describe("cluster - the declared order of the sidebar menus of an extension", ()
           "sidebar-item-some-extension-name-first",
           "sidebar-item-some-extension-name-second",
           "sidebar-item-some-extension-name-undeclared",
-          "sidebar-item-nodes",
+          "sidebar-item-security",
         ]);
       });
     });
@@ -136,7 +136,7 @@ describe("cluster - the declared order of the sidebar menus of an extension", ()
         "sidebar-item-some-extension-name-first",
         "sidebar-item-some-extension-name-second",
         "sidebar-item-some-extension-name-undeclared",
-        "sidebar-item-nodes",
+        "sidebar-item-security",
       ]);
     });
 

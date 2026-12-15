@@ -191,19 +191,22 @@ describe("Ask AI", () => {
       expect(prompt).not.toContain("topsecret");
     });
 
-    it("asked from a warning, ticks the warnings, events, logs and manifest by default", () => {
+    it("asked from a warning, ticks the warnings, findings, events, logs, manifest, rollout history and metrics by default", () => {
       const sources = availableContextSources(di.injectMany(aiContextSourceInjectionToken), deploymentWarningTarget);
 
       expect(
         sources.filter((source) => source.isEnabledByDefaultFor(deploymentWarningTarget)).map((source) => source.id),
-      ).toEqual(["warnings", "manifest", "events", "logs"]);
+      ).toEqual(["warnings", "findings", "manifest", "events", "logs", "rollout-history", "metrics"]);
     });
 
     it("leaves events and logs opt-in when not asked from a warning", () => {
       const sources = availableContextSources(di.injectMany(aiContextSourceInjectionToken), podTarget);
 
       expect(sources.filter((source) => source.isEnabledByDefaultFor(podTarget)).map((source) => source.id)).toEqual([
+        "findings",
         "manifest",
+        "rollout-history",
+        "metrics",
       ]);
     });
 
