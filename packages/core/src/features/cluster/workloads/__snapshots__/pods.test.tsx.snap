@@ -1176,6 +1176,7 @@ exports[`workloads / pods > when navigating to workloads / pods view > given a n
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 1;"
                           >
                             <div
@@ -1189,10 +1190,12 @@ exports[`workloads / pods > when navigating to workloads / pods view > given a n
                           </div>
                           <div
                             class="TableCell warning-header"
+                            data-column-id="warning"
                             style="order: 2;"
                           />
                           <div
                             class="TableCell namespace"
+                            data-column-id="namespace"
                             style="order: 3;"
                           >
                             <div
@@ -1209,6 +1212,7 @@ exports[`workloads / pods > when navigating to workloads / pods view > given a n
                           </div>
                           <div
                             class="TableCell containers"
+                            data-column-id="containers"
                             style="order: 4;"
                           >
                             <div
@@ -1291,6 +1295,7 @@ exports[`workloads / pods > when navigating to workloads / pods view > given a n
                           </div>
                           <div
                             class="TableCell ports"
+                            data-column-id="ports"
                             style="order: 5;"
                           >
                             <span
@@ -1301,6 +1306,7 @@ exports[`workloads / pods > when navigating to workloads / pods view > given a n
                           </div>
                           <div
                             class="TableCell cpu"
+                            data-column-id="cpuUsage"
                             style="order: 6;"
                           >
                             <span>
@@ -1309,6 +1315,7 @@ exports[`workloads / pods > when navigating to workloads / pods view > given a n
                           </div>
                           <div
                             class="TableCell memory"
+                            data-column-id="memoryUsage"
                             style="order: 7;"
                           >
                             <span>
@@ -1317,16 +1324,23 @@ exports[`workloads / pods > when navigating to workloads / pods view > given a n
                           </div>
                           <div
                             class="TableCell restarts"
+                            data-column-id="restarts"
                             style="order: 8;"
                           >
-                            0
+                            <span
+                              class="text"
+                            >
+                              0
+                            </span>
                           </div>
                           <div
                             class="TableCell owners"
+                            data-column-id="owners"
                             style="order: 9;"
                           />
                           <div
                             class="TableCell age"
+                            data-column-id="age"
                             style="order: 13;"
                           >
                             <div
@@ -1340,12 +1354,18 @@ exports[`workloads / pods > when navigating to workloads / pods view > given a n
                           </div>
                           <div
                             class="TableCell waiting status"
+                            data-column-id="status"
                             style="order: 14;"
                           >
-                            Waiting
+                            <span
+                              class="text"
+                            >
+                              Waiting
+                            </span>
                           </div>
                           <div
                             class="TableCell logs"
+                            data-column-id="logs"
                             style="order: 15;"
                           >
                             <i

@@ -1688,6 +1688,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 2;"
                           >
                             <div
@@ -1701,6 +1702,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell description"
+                            data-column-id="description"
                             style="order: 3;"
                           >
                             <div
@@ -1714,6 +1716,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 4;"
                           >
                             <div
@@ -1727,6 +1730,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 5;"
                           >
                             <div
@@ -1735,6 +1739,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell some-repository repository"
+                            data-column-id="repo"
                             style="order: 6;"
                           >
                             <div
@@ -1772,6 +1777,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 2;"
                           >
                             <div
@@ -1785,6 +1791,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell description"
+                            data-column-id="description"
                             style="order: 3;"
                           >
                             <div
@@ -1798,6 +1805,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 4;"
                           >
                             <div
@@ -1811,6 +1819,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 5;"
                           >
                             <div
@@ -1819,6 +1828,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell some-repository repository"
+                            data-column-id="repo"
                             style="order: 6;"
                           >
                             <div
@@ -3048,6 +3058,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 2;"
                           >
                             <div
@@ -3061,6 +3072,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell description"
+                            data-column-id="description"
                             style="order: 3;"
                           >
                             <div
@@ -3074,6 +3086,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 4;"
                           >
                             <div
@@ -3087,6 +3100,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 5;"
                           >
                             <div
@@ -3095,6 +3109,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell some-repository repository"
+                            data-column-id="repo"
                             style="order: 6;"
                           >
                             <div
@@ -3132,6 +3147,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 2;"
                           >
                             <div
@@ -3145,6 +3161,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell description"
+                            data-column-id="description"
                             style="order: 3;"
                           >
                             <div
@@ -3158,6 +3175,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 4;"
                           >
                             <div
@@ -3171,6 +3189,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 5;"
                           >
                             <div
@@ -3179,6 +3198,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell some-repository repository"
+                            data-column-id="repo"
                             style="order: 6;"
                           >
                             <div
@@ -4287,6 +4307,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 2;"
                           >
                             <div
@@ -4300,6 +4321,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell description"
+                            data-column-id="description"
                             style="order: 3;"
                           >
                             <div
@@ -4313,6 +4335,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 4;"
                           >
                             <div
@@ -4326,6 +4349,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 5;"
                           >
                             <div
@@ -4334,6 +4358,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell some-repository repository"
+                            data-column-id="repo"
                             style="order: 6;"
                           >
                             <div
@@ -4371,6 +4396,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 2;"
                           >
                             <div
@@ -4384,6 +4410,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell description"
+                            data-column-id="description"
                             style="order: 3;"
                           >
                             <div
@@ -4397,6 +4424,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 4;"
                           >
                             <div
@@ -4410,6 +4438,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 5;"
                           >
                             <div
@@ -4418,6 +4447,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell some-repository repository"
+                            data-column-id="repo"
                             style="order: 6;"
                           >
                             <div
@@ -5785,6 +5815,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 2;"
                           >
                             <div
@@ -5798,6 +5829,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell description"
+                            data-column-id="description"
                             style="order: 3;"
                           >
                             <div
@@ -5811,6 +5843,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 4;"
                           >
                             <div
@@ -5824,6 +5857,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 5;"
                           >
                             <div
@@ -5832,6 +5866,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell some-repository repository"
+                            data-column-id="repo"
                             style="order: 6;"
                           >
                             <div
@@ -5869,6 +5904,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 2;"
                           >
                             <div
@@ -5882,6 +5918,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell description"
+                            data-column-id="description"
                             style="order: 3;"
                           >
                             <div
@@ -5895,6 +5932,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 4;"
                           >
                             <div
@@ -5908,6 +5946,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 5;"
                           >
                             <div
@@ -5916,6 +5955,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell some-repository repository"
+                            data-column-id="repo"
                             style="order: 6;"
                           >
                             <div
@@ -7252,6 +7292,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 2;"
                           >
                             <div
@@ -7265,6 +7306,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell description"
+                            data-column-id="description"
                             style="order: 3;"
                           >
                             <div
@@ -7278,6 +7320,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 4;"
                           >
                             <div
@@ -7291,6 +7334,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 5;"
                           >
                             <div
@@ -7299,6 +7343,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell some-repository repository"
+                            data-column-id="repo"
                             style="order: 6;"
                           >
                             <div
@@ -7336,6 +7381,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 2;"
                           >
                             <div
@@ -7349,6 +7395,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell description"
+                            data-column-id="description"
                             style="order: 3;"
                           >
                             <div
@@ -7362,6 +7409,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 4;"
                           >
                             <div
@@ -7375,6 +7423,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 5;"
                           >
                             <div
@@ -7383,6 +7432,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell some-repository repository"
+                            data-column-id="repo"
                             style="order: 6;"
                           >
                             <div
@@ -8714,6 +8764,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 2;"
                           >
                             <div
@@ -8727,6 +8778,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell description"
+                            data-column-id="description"
                             style="order: 3;"
                           >
                             <div
@@ -8740,6 +8792,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 4;"
                           >
                             <div
@@ -8753,6 +8806,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 5;"
                           >
                             <div
@@ -8761,6 +8815,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell some-repository repository"
+                            data-column-id="repo"
                             style="order: 6;"
                           >
                             <div
@@ -8798,6 +8853,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 2;"
                           >
                             <div
@@ -8811,6 +8867,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell description"
+                            data-column-id="description"
                             style="order: 3;"
                           >
                             <div
@@ -8824,6 +8881,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 4;"
                           >
                             <div
@@ -8837,6 +8895,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 5;"
                           >
                             <div
@@ -8845,6 +8904,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell some-repository repository"
+                            data-column-id="repo"
                             style="order: 6;"
                           >
                             <div
@@ -10176,6 +10236,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 2;"
                           >
                             <div
@@ -10189,6 +10250,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell description"
+                            data-column-id="description"
                             style="order: 3;"
                           >
                             <div
@@ -10202,6 +10264,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 4;"
                           >
                             <div
@@ -10215,6 +10278,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 5;"
                           >
                             <div
@@ -10223,6 +10287,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell some-repository repository"
+                            data-column-id="repo"
                             style="order: 6;"
                           >
                             <div
@@ -10260,6 +10325,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 2;"
                           >
                             <div
@@ -10273,6 +10339,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell description"
+                            data-column-id="description"
                             style="order: 3;"
                           >
                             <div
@@ -10286,6 +10353,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 4;"
                           >
                             <div
@@ -10299,6 +10367,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 5;"
                           >
                             <div
@@ -10307,6 +10376,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell some-repository repository"
+                            data-column-id="repo"
                             style="order: 6;"
                           >
                             <div
@@ -11660,6 +11730,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 2;"
                           >
                             <div
@@ -11673,6 +11744,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell description"
+                            data-column-id="description"
                             style="order: 3;"
                           >
                             <div
@@ -11686,6 +11758,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 4;"
                           >
                             <div
@@ -11699,6 +11772,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 5;"
                           >
                             <div
@@ -11707,6 +11781,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell some-repository repository"
+                            data-column-id="repo"
                             style="order: 6;"
                           >
                             <div
@@ -11744,6 +11819,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 2;"
                           >
                             <div
@@ -11757,6 +11833,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell description"
+                            data-column-id="description"
                             style="order: 3;"
                           >
                             <div
@@ -11770,6 +11847,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 4;"
                           >
                             <div
@@ -11783,6 +11861,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 5;"
                           >
                             <div
@@ -11791,6 +11870,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell some-repository repository"
+                            data-column-id="repo"
                             style="order: 6;"
                           >
                             <div
@@ -13158,6 +13238,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 2;"
                           >
                             <div
@@ -13171,6 +13252,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell description"
+                            data-column-id="description"
                             style="order: 3;"
                           >
                             <div
@@ -13184,6 +13266,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 4;"
                           >
                             <div
@@ -13197,6 +13280,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 5;"
                           >
                             <div
@@ -13205,6 +13289,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell some-repository repository"
+                            data-column-id="repo"
                             style="order: 6;"
                           >
                             <div
@@ -13242,6 +13327,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 2;"
                           >
                             <div
@@ -13255,6 +13341,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell description"
+                            data-column-id="description"
                             style="order: 3;"
                           >
                             <div
@@ -13268,6 +13355,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 4;"
                           >
                             <div
@@ -13281,6 +13369,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 5;"
                           >
                             <div
@@ -13289,6 +13378,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell some-repository repository"
+                            data-column-id="repo"
                             style="order: 6;"
                           >
                             <div
@@ -14620,6 +14710,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 2;"
                           >
                             <div
@@ -14633,6 +14724,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell description"
+                            data-column-id="description"
                             style="order: 3;"
                           >
                             <div
@@ -14646,6 +14738,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 4;"
                           >
                             <div
@@ -14659,6 +14752,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 5;"
                           >
                             <div
@@ -14667,6 +14761,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell some-repository repository"
+                            data-column-id="repo"
                             style="order: 6;"
                           >
                             <div
@@ -14704,6 +14799,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 2;"
                           >
                             <div
@@ -14717,6 +14813,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell description"
+                            data-column-id="description"
                             style="order: 3;"
                           >
                             <div
@@ -14730,6 +14827,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 4;"
                           >
                             <div
@@ -14743,6 +14841,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 5;"
                           >
                             <div
@@ -14751,6 +14850,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell some-repository repository"
+                            data-column-id="repo"
                             style="order: 6;"
                           >
                             <div
@@ -16137,6 +16237,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 2;"
                           >
                             <div
@@ -16150,6 +16251,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell description"
+                            data-column-id="description"
                             style="order: 3;"
                           >
                             <div
@@ -16163,6 +16265,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 4;"
                           >
                             <div
@@ -16176,6 +16279,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 5;"
                           >
                             <div
@@ -16184,6 +16288,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell some-repository repository"
+                            data-column-id="repo"
                             style="order: 6;"
                           >
                             <div
@@ -16221,6 +16326,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 2;"
                           >
                             <div
@@ -16234,6 +16340,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell description"
+                            data-column-id="description"
                             style="order: 3;"
                           >
                             <div
@@ -16247,6 +16354,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 4;"
                           >
                             <div
@@ -16260,6 +16368,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 5;"
                           >
                             <div
@@ -16268,6 +16377,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell some-repository repository"
+                            data-column-id="repo"
                             style="order: 6;"
                           >
                             <div
@@ -18716,6 +18826,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 2;"
                           >
                             <div
@@ -18729,6 +18840,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell description"
+                            data-column-id="description"
                             style="order: 3;"
                           >
                             <div
@@ -18742,6 +18854,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 4;"
                           >
                             <div
@@ -18755,6 +18868,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 5;"
                           >
                             <div
@@ -18763,6 +18877,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell some-repository repository"
+                            data-column-id="repo"
                             style="order: 6;"
                           >
                             <div
@@ -18800,6 +18915,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 2;"
                           >
                             <div
@@ -18813,6 +18929,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell description"
+                            data-column-id="description"
                             style="order: 3;"
                           >
                             <div
@@ -18826,6 +18943,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 4;"
                           >
                             <div
@@ -18839,6 +18957,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 5;"
                           >
                             <div
@@ -18847,6 +18966,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell some-repository repository"
+                            data-column-id="repo"
                             style="order: 6;"
                           >
                             <div
@@ -20048,6 +20168,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 2;"
                           >
                             <div
@@ -20061,6 +20182,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell description"
+                            data-column-id="description"
                             style="order: 3;"
                           >
                             <div
@@ -20074,6 +20196,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 4;"
                           >
                             <div
@@ -20087,6 +20210,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 5;"
                           >
                             <div
@@ -20095,6 +20219,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell some-repository repository"
+                            data-column-id="repo"
                             style="order: 6;"
                           >
                             <div
@@ -20132,6 +20257,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 2;"
                           >
                             <div
@@ -20145,6 +20271,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell description"
+                            data-column-id="description"
                             style="order: 3;"
                           >
                             <div
@@ -20158,6 +20285,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 4;"
                           >
                             <div
@@ -20171,6 +20299,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 5;"
                           >
                             <div
@@ -20179,6 +20308,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell some-repository repository"
+                            data-column-id="repo"
                             style="order: 6;"
                           >
                             <div
@@ -21722,6 +21852,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 2;"
                           >
                             <div
@@ -21735,6 +21866,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell description"
+                            data-column-id="description"
                             style="order: 3;"
                           >
                             <div
@@ -21748,6 +21880,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 4;"
                           >
                             <div
@@ -21761,6 +21894,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 5;"
                           >
                             <div
@@ -21769,6 +21903,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell some-repository repository"
+                            data-column-id="repo"
                             style="order: 6;"
                           >
                             <div
@@ -21806,6 +21941,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 2;"
                           >
                             <div
@@ -21819,6 +21955,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell description"
+                            data-column-id="description"
                             style="order: 3;"
                           >
                             <div
@@ -21832,6 +21969,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 4;"
                           >
                             <div
@@ -21845,6 +21983,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 5;"
                           >
                             <div
@@ -21853,6 +21992,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell some-repository repository"
+                            data-column-id="repo"
                             style="order: 6;"
                           >
                             <div
@@ -23013,6 +23153,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 2;"
                           >
                             <div
@@ -23026,6 +23167,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell description"
+                            data-column-id="description"
                             style="order: 3;"
                           >
                             <div
@@ -23039,6 +23181,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 4;"
                           >
                             <div
@@ -23052,6 +23195,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 5;"
                           >
                             <div
@@ -23060,6 +23204,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell some-repository repository"
+                            data-column-id="repo"
                             style="order: 6;"
                           >
                             <div
@@ -23097,6 +23242,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 2;"
                           >
                             <div
@@ -23110,6 +23256,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell description"
+                            data-column-id="description"
                             style="order: 3;"
                           >
                             <div
@@ -23123,6 +23270,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 4;"
                           >
                             <div
@@ -23136,6 +23284,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 5;"
                           >
                             <div
@@ -23144,6 +23293,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell some-repository repository"
+                            data-column-id="repo"
                             style="order: 6;"
                           >
                             <div
@@ -24529,6 +24679,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 2;"
                           >
                             <div
@@ -24542,6 +24693,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell description"
+                            data-column-id="description"
                             style="order: 3;"
                           >
                             <div
@@ -24555,6 +24707,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 4;"
                           >
                             <div
@@ -24568,6 +24721,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 5;"
                           >
                             <div
@@ -24576,6 +24730,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell some-repository repository"
+                            data-column-id="repo"
                             style="order: 6;"
                           >
                             <div
@@ -24613,6 +24768,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 2;"
                           >
                             <div
@@ -24626,6 +24782,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell description"
+                            data-column-id="description"
                             style="order: 3;"
                           >
                             <div
@@ -24639,6 +24796,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 4;"
                           >
                             <div
@@ -24652,6 +24810,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 5;"
                           >
                             <div
@@ -24660,6 +24819,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell some-repository repository"
+                            data-column-id="repo"
                             style="order: 6;"
                           >
                             <div
@@ -26043,6 +26203,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 2;"
                           >
                             <div
@@ -26056,6 +26217,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell description"
+                            data-column-id="description"
                             style="order: 3;"
                           >
                             <div
@@ -26069,6 +26231,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 4;"
                           >
                             <div
@@ -26082,6 +26245,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 5;"
                           >
                             <div
@@ -26090,6 +26254,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell some-repository repository"
+                            data-column-id="repo"
                             style="order: 6;"
                           >
                             <div
@@ -26127,6 +26292,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 2;"
                           >
                             <div
@@ -26140,6 +26306,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell description"
+                            data-column-id="description"
                             style="order: 3;"
                           >
                             <div
@@ -26153,6 +26320,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 4;"
                           >
                             <div
@@ -26166,6 +26334,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 5;"
                           >
                             <div
@@ -26174,6 +26343,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell some-repository repository"
+                            data-column-id="repo"
                             style="order: 6;"
                           >
                             <div
@@ -27505,6 +27675,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 2;"
                           >
                             <div
@@ -27518,6 +27689,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell description"
+                            data-column-id="description"
                             style="order: 3;"
                           >
                             <div
@@ -27531,6 +27703,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 4;"
                           >
                             <div
@@ -27544,6 +27717,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 5;"
                           >
                             <div
@@ -27552,6 +27726,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell some-repository repository"
+                            data-column-id="repo"
                             style="order: 6;"
                           >
                             <div
@@ -27589,6 +27764,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 2;"
                           >
                             <div
@@ -27602,6 +27778,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell description"
+                            data-column-id="description"
                             style="order: 3;"
                           >
                             <div
@@ -27615,6 +27792,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 4;"
                           >
                             <div
@@ -27628,6 +27806,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 5;"
                           >
                             <div
@@ -27636,6 +27815,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell some-repository repository"
+                            data-column-id="repo"
                             style="order: 6;"
                           >
                             <div
@@ -28967,6 +29147,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 2;"
                           >
                             <div
@@ -28980,6 +29161,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell description"
+                            data-column-id="description"
                             style="order: 3;"
                           >
                             <div
@@ -28993,6 +29175,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 4;"
                           >
                             <div
@@ -29006,6 +29189,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 5;"
                           >
                             <div
@@ -29014,6 +29198,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell some-repository repository"
+                            data-column-id="repo"
                             style="order: 6;"
                           >
                             <div
@@ -29051,6 +29236,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 2;"
                           >
                             <div
@@ -29064,6 +29250,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell description"
+                            data-column-id="description"
                             style="order: 3;"
                           >
                             <div
@@ -29077,6 +29264,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 4;"
                           >
                             <div
@@ -29090,6 +29278,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 5;"
                           >
                             <div
@@ -29098,6 +29287,7 @@ exports[`installing helm chart from new tab > given tab for installing chart was
                           </div>
                           <div
                             class="TableCell some-repository repository"
+                            data-column-id="repo"
                             style="order: 6;"
                           >
                             <div

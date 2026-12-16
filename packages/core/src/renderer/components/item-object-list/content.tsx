@@ -10,7 +10,7 @@ import { Spinner } from "@freelensapp/spinner";
 import { cssNames, isDefined, isReactNode, noop, prevDefault, stopPropagation } from "@freelensapp/utilities";
 import { withInjectables } from "@ogre-tools/injectable-react";
 import autoBindReact from "auto-bind/react";
-import { action, observable, observableRef } from "mobx";
+import { action, observable, observableRef, runInAction } from "mobx";
 import { Observer, observer } from "mobx-react";
 import React from "react";
 import isTableColumnHiddenInjectable from "../../../features/user-preferences/common/is-table-column-hidden.injectable";
@@ -26,6 +26,17 @@ import { Table, TableCell, TableHead, TableRow } from "../table";
 import { effectiveColumnOrder, isCustomColumnOrder, moveColumn } from "./column-order";
 import columnOrderStorageInjectable from "./column-order-storage/storage.injectable";
 import columnResizeStorageInjectable from "./column-resize-storage/storage.injectable";
+import {
+  clampColumnWidth,
+  columnWidthVariable,
+  computeTableMinWidth,
+  defaultColumnWidth,
+  escapeAttributeValue,
+  isResizableColumnId,
+  maxAutoFitWidth,
+  pruneColumnWidths,
+  sortIconSpace,
+} from "./column-widths";
 import pageFiltersStoreInjectable from "./page-filters/store.injectable";
 
 import type { ItemObject, TableCellProps } from "@freelensapp/list-layout";
@@ -47,11 +58,12 @@ import type { ItemListStore } from "./list-layout";
 import type { Filter, PageFiltersStore } from "./page-filters/store";
 
 interface ResizeState {
-  columnId: string;
-  startX: number;
-  tableWidth: number;
-  initialFlexGrowValues: Map<string, number>;
-  initialColumnRight: number;
+  readonly columnId: string;
+  readonly startX: number;
+  readonly startWidth: number;
+  readonly handle: HTMLElement | null;
+  width: number;
+  frame: number | null;
 }
 
 export interface ItemListLayoutContentProps<Item extends ItemObject, PreLoadStores extends boolean> {
@@ -120,10 +132,11 @@ export class NonInjectedItemListLayoutContent<
 > extends React.Component<ItemListLayoutContentProps<Item, PreLoadStores> & Dependencies> {
   private resizeState: ResizeState | null = null;
   private tableRef = React.createRef<HTMLDivElement>();
-  private resizeGuideRef = React.createRef<HTMLDivElement>();
+  /** The width variables last written to the table element, to remove stale ones. */
+  private appliedWidthVariables = new Set<string>();
 
-  @observable private accessor columnFlexGrow = new Map<string, number>();
-  @observable private accessor resizeGuideX: number | null = null;
+  /** Pixel widths of resized columns, by column id. Changes only when a resize starts or ends. */
+  @observable private accessor columnWidths = new Map<string, number>();
   @observable private accessor savedColumnOrder: string[] | undefined = undefined;
   @observable private accessor columnDrag: ColumnDrag | null = null;
 
@@ -225,181 +238,239 @@ export class NonInjectedItemListLayoutContent<
     };
   }
 
+  componentDidMount() {
+    this.applyColumnWidths();
+  }
+
   componentDidUpdate() {
     this.observableProps = this.props;
+    this.applyColumnWidths();
   }
 
   componentWillUnmount() {
-    this.cleanupResizeListeners();
+    this.stopResizing();
   }
 
   @action
   private loadSavedColumnWidths() {
     const { tableId, columnResizeStorage } = this.props;
+
     if (!tableId) return;
 
-    const savedState = columnResizeStorage.get();
-    const tableState = savedState[tableId];
-
-    if (tableState) {
-      Object.entries(tableState).forEach(([columnId, flexGrow]) => {
-        this.columnFlexGrow.set(columnId, flexGrow);
-      });
+    for (const [columnId, width] of Object.entries(columnResizeStorage.get()[tableId] ?? {})) {
+      if (Number.isFinite(width) && width > 0) {
+        this.columnWidths.set(columnId, clampColumnWidth(width));
+      }
     }
   }
 
+  /**
+   * The flex of a column's cells. Once a table has widths, every resizable
+   * column is fixed to its own width variable and nothing stretches or
+   * shrinks; until then the view's own flex shares the space out.
+   */
+  private columnFlex(columnId: string | undefined, fallback: React.CSSProperties["flex"]) {
+    return this.columnWidths.size > 0 && isResizableColumnId(columnId)
+      ? `0 0 var(${columnWidthVariable(columnId)}, ${defaultColumnWidth}px)`
+      : fallback;
+  }
+
+  /**
+   * Fixes every visible resizable column at the width it has on screen, so
+   * that resizing one column leaves all others exactly as they are.
+   * Returns the widths, including those of columns already fixed.
+   */
+  private freezeColumnWidths() {
+    const head = this.tableRef.current?.querySelector<HTMLElement>(".TableHead");
+    const frozen = new Map(this.columnWidths);
+
+    for (const cell of Array.from(head?.children ?? []) as HTMLElement[]) {
+      if (isResizableColumnId(cell.id) && !frozen.has(cell.id)) {
+        frozen.set(cell.id, clampColumnWidth(cell.getBoundingClientRect().width));
+      }
+    }
+
+    if (frozen.size !== this.columnWidths.size) {
+      // Write the variables before the render that switches the cells to them.
+      runInAction(() => {
+        this.columnWidths = frozen;
+      });
+      this.applyColumnWidths();
+    }
+
+    return frozen;
+  }
+
+  private headerCell(columnId: string) {
+    return this.tableRef.current?.querySelector<HTMLElement>(
+      `.TableHead .TableCell[id="${escapeAttributeValue(columnId)}"]`,
+    );
+  }
+
+  /**
+   * Writes every resized column's width, and the table's minimum width, to
+   * CSS variables on the table element. The cells read them, so a width
+   * changes without React rendering any row.
+   */
+  private applyColumnWidths(live?: { columnId: string; width: number }) {
+    const element = this.tableRef.current;
+
+    if (!element) return;
+
+    const widthOf = (columnId: string) => (live?.columnId === columnId ? live.width : this.columnWidths.get(columnId));
+    const written = new Set<string>();
+
+    for (const columnId of this.columnWidths.keys()) {
+      const variable = columnWidthVariable(columnId);
+
+      element.style.setProperty(variable, `${widthOf(columnId)}px`);
+      written.add(variable);
+    }
+
+    for (const variable of this.appliedWidthVariables) {
+      if (!written.has(variable)) element.style.removeProperty(variable);
+    }
+
+    this.appliedWidthVariables = written;
+
+    const head = element.querySelector<HTMLElement>(".TableHead");
+
+    if (!head || this.columnWidths.size === 0) {
+      element.style.removeProperty("--table-min-width");
+
+      return;
+    }
+
+    const headStyle = window.getComputedStyle(head);
+    const padding = (parseFloat(headStyle.paddingLeft) || 0) + (parseFloat(headStyle.paddingRight) || 0);
+    const cells = Array.from(head.children as HTMLCollectionOf<HTMLElement>).map((cell) => ({
+      id: cell.id || undefined,
+      width: cell.offsetWidth,
+    }));
+
+    element.style.setProperty("--table-min-width", `${computeTableMinWidth(cells, widthOf, padding)}px`);
+  }
+
+  /** Saves the widths of the table's columns, dropping those of columns it no longer has. */
+  private persistColumnWidths() {
+    const { tableId, columnResizeStorage, renderTableHeader = [] } = this.props;
+
+    if (!tableId) return;
+
+    const known = new Set(renderTableHeader.map((cell) => cell?.id).filter(isDefined));
+    const widths = pruneColumnWidths(this.columnWidths, known);
+    const state = { ...columnResizeStorage.get() };
+
+    if (widths) state[tableId] = widths;
+    else delete state[tableId];
+
+    columnResizeStorage.set(state);
+  }
+
   @action
-  private handleResizeReset(columnId: string) {
-    const { tableId, columnResizeStorage } = this.props;
+  private commitColumnWidth(columnId: string, width: number | undefined) {
+    if (width === undefined) this.columnWidths.delete(columnId);
+    else this.columnWidths.set(columnId, clampColumnWidth(width));
 
-    this.columnFlexGrow.delete(columnId);
+    this.applyColumnWidths();
+    this.persistColumnWidths();
+  }
 
-    if (tableId) {
-      const savedState = columnResizeStorage.get();
-      const tableState = savedState[tableId] || {};
-      delete tableState[columnId];
-      columnResizeStorage.merge({ [tableId]: tableState });
+  @action
+  resetColumnWidths() {
+    this.columnWidths.clear();
+    this.applyColumnWidths();
+    this.persistColumnWidths();
+  }
+
+  /** Fits a column to the widest of its header and rendered cells (a virtual list renders only those in view). */
+  private autoFitColumn(columnId: string) {
+    const element = this.tableRef.current;
+
+    if (!element) return;
+
+    const escaped = escapeAttributeValue(columnId);
+    const cells = Array.from(
+      element.querySelectorAll<HTMLElement>(
+        `.TableHead .TableCell[id="${escaped}"], .TableRow .TableCell[data-column-id="${escaped}"]`,
+      ),
+    );
+
+    if (cells.length === 0) return;
+
+    const saved = cells.map(({ style }) => [style.flex, style.width, style.maxWidth] as const);
+
+    // Set every cell first, then read: one layout for all of them.
+    for (const { style } of cells) {
+      style.flex = "0 0 auto";
+      style.width = "max-content";
+      style.maxWidth = "none";
+    }
+
+    const widest = Math.max(
+      ...cells.map((cell) => cell.getBoundingClientRect().width + (cell.closest(".TableHead") ? sortIconSpace : 0)),
+    );
+
+    cells.forEach(({ style }, index) => {
+      [style.flex, style.width, style.maxWidth] = saved[index];
+    });
+
+    if (widest > 0) {
+      this.freezeColumnWidths();
+      this.commitColumnWidth(columnId, clampColumnWidth(Math.ceil(widest), maxAutoFitWidth));
     }
   }
 
   private handleResizeStart(columnId: string, event: MouseEvent) {
-    const tableElement = this.tableRef.current;
-    if (!tableElement) return;
+    if (!this.headerCell(columnId) || this.resizeState) return;
 
-    const headers = this.getVisibleHeaders();
-    const initialFlexGrowValues = new Map<string, number>();
-    headers.forEach((header) => {
-      if (header.id) {
-        initialFlexGrowValues.set(header.id, this.getColumnFlexGrow(header));
-      }
-    });
+    // The only render of a resize, and only the first in a table: every column becomes fixed.
+    const startWidth = this.freezeColumnWidths().get(columnId) ?? defaultColumnWidth;
+    const handle = event.target instanceof HTMLElement ? event.target : null;
 
-    const headerCell = tableElement.querySelector(`.TableHead .TableCell[id="${columnId}"]`) as HTMLElement;
-
-    if (!headerCell) return;
-
-    const tableRect = tableElement.getBoundingClientRect();
-    const headerRect = headerCell.getBoundingClientRect();
-    const initialColumnRight = headerRect.right - tableRect.left;
-
-    this.resizeState = {
-      columnId,
-      startX: event.clientX,
-      tableWidth: tableElement.offsetWidth,
-      initialFlexGrowValues,
-      initialColumnRight,
-    };
-
-    this.resizeGuideX = initialColumnRight;
+    this.resizeState = { columnId, startX: event.clientX, startWidth, handle, width: startWidth, frame: null };
+    handle?.classList.add("active");
 
     document.addEventListener("mousemove", this.handleResizeMove);
     document.addEventListener("mouseup", this.handleResizeEnd);
-    document.body.style.cursor = "col-resize";
-    document.body.style.userSelect = "none";
+    window.addEventListener("blur", this.handleResizeEnd);
+    document.body.classList.add("column-resizing");
   }
 
-  @action
   private handleResizeMove(event: MouseEvent) {
-    if (!this.resizeState) return;
+    const state = this.resizeState;
 
-    const { columnId, startX, tableWidth, initialFlexGrowValues } = this.resizeState;
-    const deltaX = event.clientX - startX;
+    if (!state) return;
 
-    const headers = this.getVisibleHeaders();
-    const totalInitialFlexGrow = Array.from(initialFlexGrowValues.values()).reduce((sum, val) => sum + val, 0);
-    const pixelsPerFlexUnit = tableWidth / totalInitialFlexGrow;
-    const deltaFlexGrow = deltaX / pixelsPerFlexUnit;
+    event.preventDefault();
+    state.width = clampColumnWidth(state.startWidth + event.clientX - state.startX);
 
-    const initialCurrentFlexGrow = initialFlexGrowValues.get(columnId);
-    if (!initialCurrentFlexGrow) return;
-
-    const newCurrentFlexGrow = Math.max(0.3, initialCurrentFlexGrow + deltaFlexGrow);
-    this.columnFlexGrow.set(columnId, newCurrentFlexGrow);
-
-    requestAnimationFrame(() => {
-      const tableElement = this.tableRef.current;
-      if (tableElement) {
-        const headerCell = tableElement.querySelector(`.TableHead .TableCell[id="${columnId}"]`) as HTMLElement;
-        if (headerCell) {
-          const tableRect = tableElement.getBoundingClientRect();
-          const headerRect = headerCell.getBoundingClientRect();
-          const actualColumnRight = headerRect.right - tableRect.left;
-
-          this.resizeGuideX = actualColumnRight;
-        }
-      }
+    // At most one style write per frame, however often the mouse moves.
+    state.frame ??= requestAnimationFrame(() => {
+      state.frame = null;
+      this.applyColumnWidths({ columnId: state.columnId, width: state.width });
     });
-
-    const otherColumns = headers.filter((h) => h.id && h.id !== columnId);
-    const totalOtherInitialFlexGrow = otherColumns.reduce((sum, h) => sum + (initialFlexGrowValues.get(h.id!) || 0), 0);
-
-    if (totalOtherInitialFlexGrow > 0) {
-      otherColumns.forEach((col) => {
-        if (!col.id) return;
-        const initialFlexGrow = initialFlexGrowValues.get(col.id) || 0;
-        const proportion = initialFlexGrow / totalOtherInitialFlexGrow;
-        const adjustment = deltaFlexGrow * proportion;
-        const newFlexGrow = Math.max(0.3, initialFlexGrow - adjustment);
-        this.columnFlexGrow.set(col.id, newFlexGrow);
-      });
-    }
   }
 
-  @action
   private handleResizeEnd() {
-    const { tableId, columnResizeStorage } = this.props;
+    const state = this.resizeState;
 
-    if (tableId && this.resizeState) {
-      const savedState = columnResizeStorage.get();
-      const tableState = savedState[tableId] || {};
+    this.stopResizing();
 
-      this.columnFlexGrow.forEach((flexGrow, columnId) => {
-        tableState[columnId] = Math.round(flexGrow * 100) / 100;
-      });
-
-      columnResizeStorage.merge({ [tableId]: tableState });
-    }
-
-    this.cleanupResizeListeners();
-    this.resizeState = null;
-    this.resizeGuideX = null;
+    if (state) this.commitColumnWidth(state.columnId, state.width);
   }
 
-  private cleanupResizeListeners() {
+  private stopResizing() {
+    const state = this.resizeState;
+
+    if (state?.frame != null) cancelAnimationFrame(state.frame);
+
+    state?.handle?.classList.remove("active");
+    this.resizeState = null;
     document.removeEventListener("mousemove", this.handleResizeMove);
     document.removeEventListener("mouseup", this.handleResizeEnd);
-    document.body.style.cursor = "";
-    document.body.style.userSelect = "";
-  }
-
-  private getVisibleHeaders(): (TableCellProps & { id: string })[] {
-    const { renderTableHeader = [] } = this.props;
-    const nonResizableIds = new Set(["checkbox", "logs", "menu"]);
-
-    return renderTableHeader
-      .filter(isDefined)
-      .filter((h) => this.showColumn(h))
-      .filter((h): h is TableCellProps & { id: string } => !!h.id && !nonResizableIds.has(h.id));
-  }
-
-  private getColumnFlexGrow(header: TableCellProps): number {
-    if (header.id && this.columnFlexGrow.has(header.id)) {
-      return this.columnFlexGrow.get(header.id)!;
-    }
-    return this.getDefaultFlexGrow(header);
-  }
-
-  private getDefaultFlexGrow(header: TableCellProps): number {
-    if (!header.id || !this.tableRef.current) return 1;
-
-    const headerCell = this.tableRef.current.querySelector(`.TableHead .TableCell[id="${header.id}"]`) as HTMLElement;
-
-    if (!headerCell) return 1;
-
-    const computedStyle = window.getComputedStyle(headerCell);
-    const flexGrow = computedStyle.flexGrow;
-
-    return flexGrow ? parseFloat(flexGrow) : 1;
+    window.removeEventListener("blur", this.handleResizeEnd);
+    document.body.classList.remove("column-resizing");
   }
 
   // Plain getter (not @computed): reads this.props, which mobx-react 9 forbids
@@ -467,14 +538,12 @@ export class NonInjectedItemListLayoutContent<
             return (
               <TableCell
                 key={index}
+                data-column-id={headCell?.id}
                 {...cellProps}
                 style={{
                   ...cellProps.style,
                   order: positions.get(columnKeyOf(headCell, index)) ?? cellProps.style?.order,
-                  flex:
-                    headCell?.id && this.columnFlexGrow.has(headCell.id)
-                      ? `${this.columnFlexGrow.get(headCell.id)} 0`
-                      : cellProps.style?.flex,
+                  flex: this.columnFlex(headCell?.id, cellProps.style?.flex),
                 }}
               />
             );
@@ -617,23 +686,21 @@ export class NonInjectedItemListLayoutContent<
           if (!cellProps || !this.showColumn(cellProps)) return null;
 
           const dragProps = cellProps.id ? this.columnDragProps(cellProps.id) : undefined;
+          const resizable = isResizableColumnId(cellProps.id);
 
           return (
             <TableCell
               key={cellProps.id ?? index}
-              onResizeStart={cellProps.id ? (event) => this.handleResizeStart(cellProps.id!, event) : undefined}
-              onResizeReset={cellProps.id ? () => this.handleResizeReset(cellProps.id!) : undefined}
+              onResizeStart={resizable ? (event) => this.handleResizeStart(cellProps.id!, event) : undefined}
+              onResizeReset={resizable ? () => this.autoFitColumn(cellProps.id!) : undefined}
               {...dragProps}
               {...cellProps}
               className={cssNames(cellProps.className, dragProps?.className)}
-              resizable={cellProps.id !== "logs" && !!cellProps.id}
+              resizable={resizable}
               style={{
                 ...cellProps.style,
                 order: positions.get(columnKeyOf(cellProps, index)) ?? cellProps.style?.order,
-                flex:
-                  cellProps.id && this.columnFlexGrow.has(cellProps.id)
-                    ? `${this.columnFlexGrow.get(cellProps.id)} 0`
-                    : cellProps.style?.flex,
+                flex: this.columnFlex(cellProps.id, cellProps.style?.flex),
               }}
             />
           );
@@ -660,19 +727,14 @@ export class NonInjectedItemListLayoutContent<
       activeTheme,
     } = this.props;
     const selectedItemId = detailsItem && detailsItem.getId();
-    const classNames = cssNames(className, "grow", "shrink-0", "basis-0", activeTheme.get().type);
+    const classNames = cssNames(className, "grow", "shrink-0", "basis-0", activeTheme.get().type, {
+      resizedColumns: this.columnWidths.size > 0,
+    });
     const items = getItems();
     const selectedItems = store.pickOnlySelected(items);
 
     return (
       <div className="items grow shrink-0 basis-0 flex flex-col" ref={this.tableRef}>
-        {this.resizeGuideX !== null && (
-          <div
-            ref={this.resizeGuideRef}
-            className="resize-guide"
-            style={{ right: `calc(100% - ${this.resizeGuideX}px)` }}
-          />
-        )}
         <Table
           tableId={tableId}
           virtual={virtual}
@@ -749,6 +811,11 @@ export class NonInjectedItemListLayoutContent<
             </MenuItem>
           ))}
         {this.renderResetColumnOrder()}
+        {this.columnWidths.size > 0 && (
+          <MenuItem key="reset-column-widths" onClick={() => this.resetColumnWidths()}>
+            Reset column widths
+          </MenuItem>
+        )}
       </MenuActions>
     );
   }

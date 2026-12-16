@@ -2261,6 +2261,7 @@ exports[`New Upgrade Helm Chart Dock Tab > given a namespace is selected > when 
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 1;"
                           >
                             <div
@@ -2274,6 +2275,7 @@ exports[`New Upgrade Helm Chart Dock Tab > given a namespace is selected > when 
                           </div>
                           <div
                             class="TableCell namespace"
+                            data-column-id="namespace"
                             style="order: 2;"
                           >
                             <div
@@ -2290,6 +2292,7 @@ exports[`New Upgrade Helm Chart Dock Tab > given a namespace is selected > when 
                           </div>
                           <div
                             class="TableCell chart"
+                            data-column-id="chart"
                             style="order: 3;"
                           >
                             <div
@@ -2303,6 +2306,7 @@ exports[`New Upgrade Helm Chart Dock Tab > given a namespace is selected > when 
                           </div>
                           <div
                             class="TableCell revision"
+                            data-column-id="revision"
                             style="order: 4;"
                           >
                             <div
@@ -2313,6 +2317,7 @@ exports[`New Upgrade Helm Chart Dock Tab > given a namespace is selected > when 
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 5;"
                           >
                             <div
@@ -2326,6 +2331,7 @@ exports[`New Upgrade Helm Chart Dock Tab > given a namespace is selected > when 
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 6;"
                           >
                             <div
@@ -2339,12 +2345,18 @@ exports[`New Upgrade Helm Chart Dock Tab > given a namespace is selected > when 
                           </div>
                           <div
                             class="TableCell some-status status"
+                            data-column-id="status"
                             style="order: 7;"
                           >
-                            Some-status
+                            <span
+                              class="text"
+                            >
+                              Some-status
+                            </span>
                           </div>
                           <div
                             class="TableCell updated"
+                            data-column-id="update"
                             style="order: 8;"
                           >
                             <div
@@ -3560,6 +3572,7 @@ exports[`New Upgrade Helm Chart Dock Tab > given a namespace is selected > when 
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 1;"
                           >
                             <div
@@ -3573,6 +3586,7 @@ exports[`New Upgrade Helm Chart Dock Tab > given a namespace is selected > when 
                           </div>
                           <div
                             class="TableCell namespace"
+                            data-column-id="namespace"
                             style="order: 2;"
                           >
                             <div
@@ -3589,6 +3603,7 @@ exports[`New Upgrade Helm Chart Dock Tab > given a namespace is selected > when 
                           </div>
                           <div
                             class="TableCell chart"
+                            data-column-id="chart"
                             style="order: 3;"
                           >
                             <div
@@ -3602,6 +3617,7 @@ exports[`New Upgrade Helm Chart Dock Tab > given a namespace is selected > when 
                           </div>
                           <div
                             class="TableCell revision"
+                            data-column-id="revision"
                             style="order: 4;"
                           >
                             <div
@@ -3612,6 +3628,7 @@ exports[`New Upgrade Helm Chart Dock Tab > given a namespace is selected > when 
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 5;"
                           >
                             <div
@@ -3625,6 +3642,7 @@ exports[`New Upgrade Helm Chart Dock Tab > given a namespace is selected > when 
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 6;"
                           >
                             <div
@@ -3638,12 +3656,18 @@ exports[`New Upgrade Helm Chart Dock Tab > given a namespace is selected > when 
                           </div>
                           <div
                             class="TableCell some-status status"
+                            data-column-id="status"
                             style="order: 7;"
                           >
-                            Some-status
+                            <span
+                              class="text"
+                            >
+                              Some-status
+                            </span>
                           </div>
                           <div
                             class="TableCell updated"
+                            data-column-id="update"
                             style="order: 8;"
                           >
                             <div
@@ -4913,6 +4937,7 @@ exports[`New Upgrade Helm Chart Dock Tab > given a namespace is selected > when 
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 1;"
                           >
                             <div
@@ -4926,6 +4951,7 @@ exports[`New Upgrade Helm Chart Dock Tab > given a namespace is selected > when 
                           </div>
                           <div
                             class="TableCell namespace"
+                            data-column-id="namespace"
                             style="order: 2;"
                           >
                             <div
@@ -4942,6 +4968,7 @@ exports[`New Upgrade Helm Chart Dock Tab > given a namespace is selected > when 
                           </div>
                           <div
                             class="TableCell chart"
+                            data-column-id="chart"
                             style="order: 3;"
                           >
                             <div
@@ -4955,6 +4982,7 @@ exports[`New Upgrade Helm Chart Dock Tab > given a namespace is selected > when 
                           </div>
                           <div
                             class="TableCell revision"
+                            data-column-id="revision"
                             style="order: 4;"
                           >
                             <div
@@ -4965,6 +4993,7 @@ exports[`New Upgrade Helm Chart Dock Tab > given a namespace is selected > when 
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 5;"
                           >
                             <div
@@ -4978,6 +5007,7 @@ exports[`New Upgrade Helm Chart Dock Tab > given a namespace is selected > when 
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 6;"
                           >
                             <div
@@ -4991,12 +5021,18 @@ exports[`New Upgrade Helm Chart Dock Tab > given a namespace is selected > when 
                           </div>
                           <div
                             class="TableCell some-status status"
+                            data-column-id="status"
                             style="order: 7;"
                           >
-                            Some-status
+                            <span
+                              class="text"
+                            >
+                              Some-status
+                            </span>
                           </div>
                           <div
                             class="TableCell updated"
+                            data-column-id="update"
                             style="order: 8;"
                           >
                             <div
@@ -6302,6 +6338,7 @@ exports[`New Upgrade Helm Chart Dock Tab > given a namespace is selected > when 
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 1;"
                           >
                             <div
@@ -6315,6 +6352,7 @@ exports[`New Upgrade Helm Chart Dock Tab > given a namespace is selected > when 
                           </div>
                           <div
                             class="TableCell namespace"
+                            data-column-id="namespace"
                             style="order: 2;"
                           >
                             <div
@@ -6331,6 +6369,7 @@ exports[`New Upgrade Helm Chart Dock Tab > given a namespace is selected > when 
                           </div>
                           <div
                             class="TableCell chart"
+                            data-column-id="chart"
                             style="order: 3;"
                           >
                             <div
@@ -6344,6 +6383,7 @@ exports[`New Upgrade Helm Chart Dock Tab > given a namespace is selected > when 
                           </div>
                           <div
                             class="TableCell revision"
+                            data-column-id="revision"
                             style="order: 4;"
                           >
                             <div
@@ -6354,6 +6394,7 @@ exports[`New Upgrade Helm Chart Dock Tab > given a namespace is selected > when 
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 5;"
                           >
                             <div
@@ -6367,6 +6408,7 @@ exports[`New Upgrade Helm Chart Dock Tab > given a namespace is selected > when 
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 6;"
                           >
                             <div
@@ -6380,12 +6422,18 @@ exports[`New Upgrade Helm Chart Dock Tab > given a namespace is selected > when 
                           </div>
                           <div
                             class="TableCell some-status status"
+                            data-column-id="status"
                             style="order: 7;"
                           >
-                            Some-status
+                            <span
+                              class="text"
+                            >
+                              Some-status
+                            </span>
                           </div>
                           <div
                             class="TableCell updated"
+                            data-column-id="update"
                             style="order: 8;"
                           >
                             <div
@@ -7848,6 +7896,7 @@ exports[`New Upgrade Helm Chart Dock Tab > given a namespace is selected > when 
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 1;"
                           >
                             <div
@@ -7861,6 +7910,7 @@ exports[`New Upgrade Helm Chart Dock Tab > given a namespace is selected > when 
                           </div>
                           <div
                             class="TableCell namespace"
+                            data-column-id="namespace"
                             style="order: 2;"
                           >
                             <div
@@ -7877,6 +7927,7 @@ exports[`New Upgrade Helm Chart Dock Tab > given a namespace is selected > when 
                           </div>
                           <div
                             class="TableCell chart"
+                            data-column-id="chart"
                             style="order: 3;"
                           >
                             <div
@@ -7890,6 +7941,7 @@ exports[`New Upgrade Helm Chart Dock Tab > given a namespace is selected > when 
                           </div>
                           <div
                             class="TableCell revision"
+                            data-column-id="revision"
                             style="order: 4;"
                           >
                             <div
@@ -7900,6 +7952,7 @@ exports[`New Upgrade Helm Chart Dock Tab > given a namespace is selected > when 
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 5;"
                           >
                             <div
@@ -7913,6 +7966,7 @@ exports[`New Upgrade Helm Chart Dock Tab > given a namespace is selected > when 
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 6;"
                           >
                             <div
@@ -7926,12 +7980,18 @@ exports[`New Upgrade Helm Chart Dock Tab > given a namespace is selected > when 
                           </div>
                           <div
                             class="TableCell some-status status"
+                            data-column-id="status"
                             style="order: 7;"
                           >
-                            Some-status
+                            <span
+                              class="text"
+                            >
+                              Some-status
+                            </span>
                           </div>
                           <div
                             class="TableCell updated"
+                            data-column-id="update"
                             style="order: 8;"
                           >
                             <div
@@ -9396,6 +9456,7 @@ exports[`New Upgrade Helm Chart Dock Tab > given a namespace is selected > when 
                           </div>
                           <div
                             class="TableCell name"
+                            data-column-id="name"
                             style="order: 1;"
                           >
                             <div
@@ -9409,6 +9470,7 @@ exports[`New Upgrade Helm Chart Dock Tab > given a namespace is selected > when 
                           </div>
                           <div
                             class="TableCell namespace"
+                            data-column-id="namespace"
                             style="order: 2;"
                           >
                             <div
@@ -9425,6 +9487,7 @@ exports[`New Upgrade Helm Chart Dock Tab > given a namespace is selected > when 
                           </div>
                           <div
                             class="TableCell chart"
+                            data-column-id="chart"
                             style="order: 3;"
                           >
                             <div
@@ -9438,6 +9501,7 @@ exports[`New Upgrade Helm Chart Dock Tab > given a namespace is selected > when 
                           </div>
                           <div
                             class="TableCell revision"
+                            data-column-id="revision"
                             style="order: 4;"
                           >
                             <div
@@ -9448,6 +9512,7 @@ exports[`New Upgrade Helm Chart Dock Tab > given a namespace is selected > when 
                           </div>
                           <div
                             class="TableCell version"
+                            data-column-id="version"
                             style="order: 5;"
                           >
                             <div
@@ -9461,6 +9526,7 @@ exports[`New Upgrade Helm Chart Dock Tab > given a namespace is selected > when 
                           </div>
                           <div
                             class="TableCell app-version"
+                            data-column-id="app-version"
                             style="order: 6;"
                           >
                             <div
@@ -9474,12 +9540,18 @@ exports[`New Upgrade Helm Chart Dock Tab > given a namespace is selected > when 
                           </div>
                           <div
                             class="TableCell some-status status"
+                            data-column-id="status"
                             style="order: 7;"
                           >
-                            Some-status
+                            <span
+                              class="text"
+                            >
+                              Some-status
+                            </span>
                           </div>
                           <div
                             class="TableCell updated"
+                            data-column-id="update"
                             style="order: 8;"
                           >
                             <div

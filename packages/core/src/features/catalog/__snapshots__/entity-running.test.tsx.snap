@@ -621,6 +621,7 @@ exports[`entity running technical tests > when navigated to catalog > renders 1`
                           >
                             <div
                               class="TableCell entityName"
+                              data-column-id="name"
                               style="order: 1;"
                             >
                               <div
@@ -662,18 +663,29 @@ exports[`entity running technical tests > when navigated to catalog > renders 1`
                             </div>
                             <div
                               class="TableCell"
+                              data-column-id="kind"
                               style="order: 2;"
                             >
-                              Mock
+                              <span
+                                class="text"
+                              >
+                                Mock
+                              </span>
                             </div>
                             <div
                               class="TableCell sourceCell"
+                              data-column-id="source"
                               style="order: 3;"
                             >
-                              unknown
+                              <span
+                                class="text"
+                              >
+                                unknown
+                              </span>
                             </div>
                             <div
                               class="TableCell labelsCell scrollable"
+                              data-column-id="labels"
                               style="order: 4;"
                             >
                               <div
@@ -685,6 +697,7 @@ exports[`entity running technical tests > when navigated to catalog > renders 1`
                             </div>
                             <div
                               class="TableCell statusCell"
+                              data-column-id="status"
                               style="order: 5;"
                             >
                               <span
@@ -1524,6 +1537,7 @@ exports[`entity running technical tests > when navigated to catalog > when detai
                           >
                             <div
                               class="TableCell entityName"
+                              data-column-id="name"
                               style="order: 1;"
                             >
                               <div
@@ -1565,18 +1579,29 @@ exports[`entity running technical tests > when navigated to catalog > when detai
                             </div>
                             <div
                               class="TableCell"
+                              data-column-id="kind"
                               style="order: 2;"
                             >
-                              Mock
+                              <span
+                                class="text"
+                              >
+                                Mock
+                              </span>
                             </div>
                             <div
                               class="TableCell sourceCell"
+                              data-column-id="source"
                               style="order: 3;"
                             >
-                              unknown
+                              <span
+                                class="text"
+                              >
+                                unknown
+                              </span>
                             </div>
                             <div
                               class="TableCell labelsCell scrollable"
+                              data-column-id="labels"
                               style="order: 4;"
                             >
                               <div
@@ -1588,6 +1613,7 @@ exports[`entity running technical tests > when navigated to catalog > when detai
                             </div>
                             <div
                               class="TableCell statusCell"
+                              data-column-id="status"
                               style="order: 5;"
                             >
                               <span

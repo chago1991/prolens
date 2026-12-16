@@ -27,7 +27,11 @@
   padding: 0 var(--padding);
   padding-bottom: 0;
   padding-right: 24px; // + reserved space for .pinIcon
-  flex-grow: 2.5 !important;
+
+  // Wider share of the space, until the columns get fixed widths of their own.
+  :global(.Table:not(.resizedColumns)) & {
+    flex-grow: 2.5 !important;
+  }
 
   > span {
     overflow: hidden;

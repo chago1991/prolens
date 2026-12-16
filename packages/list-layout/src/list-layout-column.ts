@@ -45,7 +45,7 @@ export interface TableCellProps extends React.DOMAttributes<HTMLDivElement> {
   onResizeStart?: (event: MouseEvent) => void;
 
   /**
-   * Callback when resize handle is double-clicked to reset to default width
+   * Callback when resize handle is double-clicked to fit the column to its content
    */
   onResizeReset?: () => void;
 
