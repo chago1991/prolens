@@ -1064,6 +1064,7 @@ exports[`opening catalog entity details panel > when navigated to the catalog > 
                           >
                             <div
                               class="TableCell entityName"
+                              data-column-id="name"
                               style="order: 1;"
                             >
                               <div
@@ -1105,22 +1106,34 @@ exports[`opening catalog entity details panel > when navigated to the catalog > 
                             </div>
                             <div
                               class="TableCell"
+                              data-column-id="kind"
                               style="order: 2;"
                             >
-                              KubernetesCluster
+                              <span
+                                class="text"
+                              >
+                                KubernetesCluster
+                              </span>
                             </div>
                             <div
                               class="TableCell sourceCell"
+                              data-column-id="source"
                               style="order: 3;"
                             >
-                              unknown
+                              <span
+                                class="text"
+                              >
+                                unknown
+                              </span>
                             </div>
                             <div
                               class="TableCell labelsCell scrollable"
+                              data-column-id="labels"
                               style="order: 4;"
                             />
                             <div
                               class="TableCell statusCell"
+                              data-column-id="status"
                               style="order: 5;"
                             >
                               <span
@@ -1160,6 +1173,7 @@ exports[`opening catalog entity details panel > when navigated to the catalog > 
                           >
                             <div
                               class="TableCell entityName"
+                              data-column-id="name"
                               style="order: 1;"
                             >
                               <div
@@ -1201,22 +1215,34 @@ exports[`opening catalog entity details panel > when navigated to the catalog > 
                             </div>
                             <div
                               class="TableCell"
+                              data-column-id="kind"
                               style="order: 2;"
                             >
-                              WebLink
+                              <span
+                                class="text"
+                              >
+                                WebLink
+                              </span>
                             </div>
                             <div
                               class="TableCell sourceCell"
+                              data-column-id="source"
                               style="order: 3;"
                             >
-                              unknown
+                              <span
+                                class="text"
+                              >
+                                unknown
+                              </span>
                             </div>
                             <div
                               class="TableCell labelsCell scrollable"
+                              data-column-id="labels"
                               style="order: 4;"
                             />
                             <div
                               class="TableCell statusCell"
+                              data-column-id="status"
                               style="order: 5;"
                             >
                               <span
@@ -1256,6 +1282,7 @@ exports[`opening catalog entity details panel > when navigated to the catalog > 
                           >
                             <div
                               class="TableCell entityName"
+                              data-column-id="name"
                               style="order: 1;"
                             >
                               <div
@@ -1297,22 +1324,34 @@ exports[`opening catalog entity details panel > when navigated to the catalog > 
                             </div>
                             <div
                               class="TableCell"
+                              data-column-id="kind"
                               style="order: 2;"
                             >
-                              KubernetesCluster
+                              <span
+                                class="text"
+                              >
+                                KubernetesCluster
+                              </span>
                             </div>
                             <div
                               class="TableCell sourceCell"
+                              data-column-id="source"
                               style="order: 3;"
                             >
-                              local
+                              <span
+                                class="text"
+                              >
+                                local
+                              </span>
                             </div>
                             <div
                               class="TableCell labelsCell scrollable"
+                              data-column-id="labels"
                               style="order: 4;"
                             />
                             <div
                               class="TableCell statusCell"
+                              data-column-id="status"
                               style="order: 5;"
                             >
                               <span
@@ -2123,6 +2162,7 @@ exports[`opening catalog entity details panel > when navigated to the catalog > 
                           >
                             <div
                               class="TableCell entityName"
+                              data-column-id="name"
                               style="order: 1;"
                             >
                               <div
@@ -2164,22 +2204,34 @@ exports[`opening catalog entity details panel > when navigated to the catalog > 
                             </div>
                             <div
                               class="TableCell"
+                              data-column-id="kind"
                               style="order: 2;"
                             >
-                              KubernetesCluster
+                              <span
+                                class="text"
+                              >
+                                KubernetesCluster
+                              </span>
                             </div>
                             <div
                               class="TableCell sourceCell"
+                              data-column-id="source"
                               style="order: 3;"
                             >
-                              unknown
+                              <span
+                                class="text"
+                              >
+                                unknown
+                              </span>
                             </div>
                             <div
                               class="TableCell labelsCell scrollable"
+                              data-column-id="labels"
                               style="order: 4;"
                             />
                             <div
                               class="TableCell statusCell"
+                              data-column-id="status"
                               style="order: 5;"
                             >
                               <span
@@ -2219,6 +2271,7 @@ exports[`opening catalog entity details panel > when navigated to the catalog > 
                           >
                             <div
                               class="TableCell entityName"
+                              data-column-id="name"
                               style="order: 1;"
                             >
                               <div
@@ -2260,22 +2313,34 @@ exports[`opening catalog entity details panel > when navigated to the catalog > 
                             </div>
                             <div
                               class="TableCell"
+                              data-column-id="kind"
                               style="order: 2;"
                             >
-                              WebLink
+                              <span
+                                class="text"
+                              >
+                                WebLink
+                              </span>
                             </div>
                             <div
                               class="TableCell sourceCell"
+                              data-column-id="source"
                               style="order: 3;"
                             >
-                              unknown
+                              <span
+                                class="text"
+                              >
+                                unknown
+                              </span>
                             </div>
                             <div
                               class="TableCell labelsCell scrollable"
+                              data-column-id="labels"
                               style="order: 4;"
                             />
                             <div
                               class="TableCell statusCell"
+                              data-column-id="status"
                               style="order: 5;"
                             >
                               <span
@@ -2315,6 +2380,7 @@ exports[`opening catalog entity details panel > when navigated to the catalog > 
                           >
                             <div
                               class="TableCell entityName"
+                              data-column-id="name"
                               style="order: 1;"
                             >
                               <div
@@ -2356,22 +2422,34 @@ exports[`opening catalog entity details panel > when navigated to the catalog > 
                             </div>
                             <div
                               class="TableCell"
+                              data-column-id="kind"
                               style="order: 2;"
                             >
-                              KubernetesCluster
+                              <span
+                                class="text"
+                              >
+                                KubernetesCluster
+                              </span>
                             </div>
                             <div
                               class="TableCell sourceCell"
+                              data-column-id="source"
                               style="order: 3;"
                             >
-                              local
+                              <span
+                                class="text"
+                              >
+                                local
+                              </span>
                             </div>
                             <div
                               class="TableCell labelsCell scrollable"
+                              data-column-id="labels"
                               style="order: 4;"
                             />
                             <div
                               class="TableCell statusCell"
+                              data-column-id="status"
                               style="order: 5;"
                             >
                               <span
@@ -3214,6 +3292,7 @@ exports[`opening catalog entity details panel > when navigated to the catalog > 
                           >
                             <div
                               class="TableCell entityName"
+                              data-column-id="name"
                               style="order: 1;"
                             >
                               <div
@@ -3255,22 +3334,34 @@ exports[`opening catalog entity details panel > when navigated to the catalog > 
                             </div>
                             <div
                               class="TableCell"
+                              data-column-id="kind"
                               style="order: 2;"
                             >
-                              KubernetesCluster
+                              <span
+                                class="text"
+                              >
+                                KubernetesCluster
+                              </span>
                             </div>
                             <div
                               class="TableCell sourceCell"
+                              data-column-id="source"
                               style="order: 3;"
                             >
-                              unknown
+                              <span
+                                class="text"
+                              >
+                                unknown
+                              </span>
                             </div>
                             <div
                               class="TableCell labelsCell scrollable"
+                              data-column-id="labels"
                               style="order: 4;"
                             />
                             <div
                               class="TableCell statusCell"
+                              data-column-id="status"
                               style="order: 5;"
                             >
                               <span
@@ -3310,6 +3401,7 @@ exports[`opening catalog entity details panel > when navigated to the catalog > 
                           >
                             <div
                               class="TableCell entityName"
+                              data-column-id="name"
                               style="order: 1;"
                             >
                               <div
@@ -3351,22 +3443,34 @@ exports[`opening catalog entity details panel > when navigated to the catalog > 
                             </div>
                             <div
                               class="TableCell"
+                              data-column-id="kind"
                               style="order: 2;"
                             >
-                              WebLink
+                              <span
+                                class="text"
+                              >
+                                WebLink
+                              </span>
                             </div>
                             <div
                               class="TableCell sourceCell"
+                              data-column-id="source"
                               style="order: 3;"
                             >
-                              unknown
+                              <span
+                                class="text"
+                              >
+                                unknown
+                              </span>
                             </div>
                             <div
                               class="TableCell labelsCell scrollable"
+                              data-column-id="labels"
                               style="order: 4;"
                             />
                             <div
                               class="TableCell statusCell"
+                              data-column-id="status"
                               style="order: 5;"
                             >
                               <span
@@ -3406,6 +3510,7 @@ exports[`opening catalog entity details panel > when navigated to the catalog > 
                           >
                             <div
                               class="TableCell entityName"
+                              data-column-id="name"
                               style="order: 1;"
                             >
                               <div
@@ -3447,22 +3552,34 @@ exports[`opening catalog entity details panel > when navigated to the catalog > 
                             </div>
                             <div
                               class="TableCell"
+                              data-column-id="kind"
                               style="order: 2;"
                             >
-                              KubernetesCluster
+                              <span
+                                class="text"
+                              >
+                                KubernetesCluster
+                              </span>
                             </div>
                             <div
                               class="TableCell sourceCell"
+                              data-column-id="source"
                               style="order: 3;"
                             >
-                              local
+                              <span
+                                class="text"
+                              >
+                                local
+                              </span>
                             </div>
                             <div
                               class="TableCell labelsCell scrollable"
+                              data-column-id="labels"
                               style="order: 4;"
                             />
                             <div
                               class="TableCell statusCell"
+                              data-column-id="status"
                               style="order: 5;"
                             >
                               <span
@@ -4557,6 +4674,7 @@ exports[`opening catalog entity details panel > when navigated to the catalog > 
                           >
                             <div
                               class="TableCell entityName"
+                              data-column-id="name"
                               style="order: 1;"
                             >
                               <div
@@ -4598,22 +4716,34 @@ exports[`opening catalog entity details panel > when navigated to the catalog > 
                             </div>
                             <div
                               class="TableCell"
+                              data-column-id="kind"
                               style="order: 2;"
                             >
-                              KubernetesCluster
+                              <span
+                                class="text"
+                              >
+                                KubernetesCluster
+                              </span>
                             </div>
                             <div
                               class="TableCell sourceCell"
+                              data-column-id="source"
                               style="order: 3;"
                             >
-                              unknown
+                              <span
+                                class="text"
+                              >
+                                unknown
+                              </span>
                             </div>
                             <div
                               class="TableCell labelsCell scrollable"
+                              data-column-id="labels"
                               style="order: 4;"
                             />
                             <div
                               class="TableCell statusCell"
+                              data-column-id="status"
                               style="order: 5;"
                             >
                               <span
@@ -4653,6 +4783,7 @@ exports[`opening catalog entity details panel > when navigated to the catalog > 
                           >
                             <div
                               class="TableCell entityName"
+                              data-column-id="name"
                               style="order: 1;"
                             >
                               <div
@@ -4694,22 +4825,34 @@ exports[`opening catalog entity details panel > when navigated to the catalog > 
                             </div>
                             <div
                               class="TableCell"
+                              data-column-id="kind"
                               style="order: 2;"
                             >
-                              WebLink
+                              <span
+                                class="text"
+                              >
+                                WebLink
+                              </span>
                             </div>
                             <div
                               class="TableCell sourceCell"
+                              data-column-id="source"
                               style="order: 3;"
                             >
-                              unknown
+                              <span
+                                class="text"
+                              >
+                                unknown
+                              </span>
                             </div>
                             <div
                               class="TableCell labelsCell scrollable"
+                              data-column-id="labels"
                               style="order: 4;"
                             />
                             <div
                               class="TableCell statusCell"
+                              data-column-id="status"
                               style="order: 5;"
                             >
                               <span
@@ -4749,6 +4892,7 @@ exports[`opening catalog entity details panel > when navigated to the catalog > 
                           >
                             <div
                               class="TableCell entityName"
+                              data-column-id="name"
                               style="order: 1;"
                             >
                               <div
@@ -4790,22 +4934,34 @@ exports[`opening catalog entity details panel > when navigated to the catalog > 
                             </div>
                             <div
                               class="TableCell"
+                              data-column-id="kind"
                               style="order: 2;"
                             >
-                              KubernetesCluster
+                              <span
+                                class="text"
+                              >
+                                KubernetesCluster
+                              </span>
                             </div>
                             <div
                               class="TableCell sourceCell"
+                              data-column-id="source"
                               style="order: 3;"
                             >
-                              local
+                              <span
+                                class="text"
+                              >
+                                local
+                              </span>
                             </div>
                             <div
                               class="TableCell labelsCell scrollable"
+                              data-column-id="labels"
                               style="order: 4;"
                             />
                             <div
                               class="TableCell statusCell"
+                              data-column-id="status"
                               style="order: 5;"
                             >
                               <span
@@ -5868,6 +6024,7 @@ exports[`opening catalog entity details panel > when navigated to the catalog > 
                           >
                             <div
                               class="TableCell entityName"
+                              data-column-id="name"
                               style="order: 1;"
                             >
                               <div
@@ -5909,22 +6066,34 @@ exports[`opening catalog entity details panel > when navigated to the catalog > 
                             </div>
                             <div
                               class="TableCell"
+                              data-column-id="kind"
                               style="order: 2;"
                             >
-                              KubernetesCluster
+                              <span
+                                class="text"
+                              >
+                                KubernetesCluster
+                              </span>
                             </div>
                             <div
                               class="TableCell sourceCell"
+                              data-column-id="source"
                               style="order: 3;"
                             >
-                              unknown
+                              <span
+                                class="text"
+                              >
+                                unknown
+                              </span>
                             </div>
                             <div
                               class="TableCell labelsCell scrollable"
+                              data-column-id="labels"
                               style="order: 4;"
                             />
                             <div
                               class="TableCell statusCell"
+                              data-column-id="status"
                               style="order: 5;"
                             >
                               <span
@@ -5964,6 +6133,7 @@ exports[`opening catalog entity details panel > when navigated to the catalog > 
                           >
                             <div
                               class="TableCell entityName"
+                              data-column-id="name"
                               style="order: 1;"
                             >
                               <div
@@ -6005,22 +6175,34 @@ exports[`opening catalog entity details panel > when navigated to the catalog > 
                             </div>
                             <div
                               class="TableCell"
+                              data-column-id="kind"
                               style="order: 2;"
                             >
-                              WebLink
+                              <span
+                                class="text"
+                              >
+                                WebLink
+                              </span>
                             </div>
                             <div
                               class="TableCell sourceCell"
+                              data-column-id="source"
                               style="order: 3;"
                             >
-                              unknown
+                              <span
+                                class="text"
+                              >
+                                unknown
+                              </span>
                             </div>
                             <div
                               class="TableCell labelsCell scrollable"
+                              data-column-id="labels"
                               style="order: 4;"
                             />
                             <div
                               class="TableCell statusCell"
+                              data-column-id="status"
                               style="order: 5;"
                             >
                               <span
@@ -6060,6 +6242,7 @@ exports[`opening catalog entity details panel > when navigated to the catalog > 
                           >
                             <div
                               class="TableCell entityName"
+                              data-column-id="name"
                               style="order: 1;"
                             >
                               <div
@@ -6101,22 +6284,34 @@ exports[`opening catalog entity details panel > when navigated to the catalog > 
                             </div>
                             <div
                               class="TableCell"
+                              data-column-id="kind"
                               style="order: 2;"
                             >
-                              KubernetesCluster
+                              <span
+                                class="text"
+                              >
+                                KubernetesCluster
+                              </span>
                             </div>
                             <div
                               class="TableCell sourceCell"
+                              data-column-id="source"
                               style="order: 3;"
                             >
-                              local
+                              <span
+                                class="text"
+                              >
+                                local
+                              </span>
                             </div>
                             <div
                               class="TableCell labelsCell scrollable"
+                              data-column-id="labels"
                               style="order: 4;"
                             />
                             <div
                               class="TableCell statusCell"
+                              data-column-id="status"
                               style="order: 5;"
                             >
                               <span
@@ -6947,6 +7142,7 @@ exports[`opening catalog entity details panel > when navigated to the catalog > 
                           >
                             <div
                               class="TableCell entityName"
+                              data-column-id="name"
                               style="order: 1;"
                             >
                               <div
@@ -6988,22 +7184,34 @@ exports[`opening catalog entity details panel > when navigated to the catalog > 
                             </div>
                             <div
                               class="TableCell"
+                              data-column-id="kind"
                               style="order: 2;"
                             >
-                              KubernetesCluster
+                              <span
+                                class="text"
+                              >
+                                KubernetesCluster
+                              </span>
                             </div>
                             <div
                               class="TableCell sourceCell"
+                              data-column-id="source"
                               style="order: 3;"
                             >
-                              unknown
+                              <span
+                                class="text"
+                              >
+                                unknown
+                              </span>
                             </div>
                             <div
                               class="TableCell labelsCell scrollable"
+                              data-column-id="labels"
                               style="order: 4;"
                             />
                             <div
                               class="TableCell statusCell"
+                              data-column-id="status"
                               style="order: 5;"
                             >
                               <span
@@ -7043,6 +7251,7 @@ exports[`opening catalog entity details panel > when navigated to the catalog > 
                           >
                             <div
                               class="TableCell entityName"
+                              data-column-id="name"
                               style="order: 1;"
                             >
                               <div
@@ -7084,22 +7293,34 @@ exports[`opening catalog entity details panel > when navigated to the catalog > 
                             </div>
                             <div
                               class="TableCell"
+                              data-column-id="kind"
                               style="order: 2;"
                             >
-                              WebLink
+                              <span
+                                class="text"
+                              >
+                                WebLink
+                              </span>
                             </div>
                             <div
                               class="TableCell sourceCell"
+                              data-column-id="source"
                               style="order: 3;"
                             >
-                              unknown
+                              <span
+                                class="text"
+                              >
+                                unknown
+                              </span>
                             </div>
                             <div
                               class="TableCell labelsCell scrollable"
+                              data-column-id="labels"
                               style="order: 4;"
                             />
                             <div
                               class="TableCell statusCell"
+                              data-column-id="status"
                               style="order: 5;"
                             >
                               <span
@@ -7139,6 +7360,7 @@ exports[`opening catalog entity details panel > when navigated to the catalog > 
                           >
                             <div
                               class="TableCell entityName"
+                              data-column-id="name"
                               style="order: 1;"
                             >
                               <div
@@ -7180,22 +7402,34 @@ exports[`opening catalog entity details panel > when navigated to the catalog > 
                             </div>
                             <div
                               class="TableCell"
+                              data-column-id="kind"
                               style="order: 2;"
                             >
-                              KubernetesCluster
+                              <span
+                                class="text"
+                              >
+                                KubernetesCluster
+                              </span>
                             </div>
                             <div
                               class="TableCell sourceCell"
+                              data-column-id="source"
                               style="order: 3;"
                             >
-                              local
+                              <span
+                                class="text"
+                              >
+                                local
+                              </span>
                             </div>
                             <div
                               class="TableCell labelsCell scrollable"
+                              data-column-id="labels"
                               style="order: 4;"
                             />
                             <div
                               class="TableCell statusCell"
+                              data-column-id="status"
                               style="order: 5;"
                             >
                               <span
@@ -8197,6 +8431,7 @@ exports[`opening catalog entity details panel > when navigated to the catalog > 
                           >
                             <div
                               class="TableCell entityName"
+                              data-column-id="name"
                               style="order: 1;"
                             >
                               <div
@@ -8238,22 +8473,34 @@ exports[`opening catalog entity details panel > when navigated to the catalog > 
                             </div>
                             <div
                               class="TableCell"
+                              data-column-id="kind"
                               style="order: 2;"
                             >
-                              KubernetesCluster
+                              <span
+                                class="text"
+                              >
+                                KubernetesCluster
+                              </span>
                             </div>
                             <div
                               class="TableCell sourceCell"
+                              data-column-id="source"
                               style="order: 3;"
                             >
-                              unknown
+                              <span
+                                class="text"
+                              >
+                                unknown
+                              </span>
                             </div>
                             <div
                               class="TableCell labelsCell scrollable"
+                              data-column-id="labels"
                               style="order: 4;"
                             />
                             <div
                               class="TableCell statusCell"
+                              data-column-id="status"
                               style="order: 5;"
                             >
                               <span
@@ -8293,6 +8540,7 @@ exports[`opening catalog entity details panel > when navigated to the catalog > 
                           >
                             <div
                               class="TableCell entityName"
+                              data-column-id="name"
                               style="order: 1;"
                             >
                               <div
@@ -8334,22 +8582,34 @@ exports[`opening catalog entity details panel > when navigated to the catalog > 
                             </div>
                             <div
                               class="TableCell"
+                              data-column-id="kind"
                               style="order: 2;"
                             >
-                              WebLink
+                              <span
+                                class="text"
+                              >
+                                WebLink
+                              </span>
                             </div>
                             <div
                               class="TableCell sourceCell"
+                              data-column-id="source"
                               style="order: 3;"
                             >
-                              unknown
+                              <span
+                                class="text"
+                              >
+                                unknown
+                              </span>
                             </div>
                             <div
                               class="TableCell labelsCell scrollable"
+                              data-column-id="labels"
                               style="order: 4;"
                             />
                             <div
                               class="TableCell statusCell"
+                              data-column-id="status"
                               style="order: 5;"
                             >
                               <span
@@ -8389,6 +8649,7 @@ exports[`opening catalog entity details panel > when navigated to the catalog > 
                           >
                             <div
                               class="TableCell entityName"
+                              data-column-id="name"
                               style="order: 1;"
                             >
                               <div
@@ -8430,22 +8691,34 @@ exports[`opening catalog entity details panel > when navigated to the catalog > 
                             </div>
                             <div
                               class="TableCell"
+                              data-column-id="kind"
                               style="order: 2;"
                             >
-                              KubernetesCluster
+                              <span
+                                class="text"
+                              >
+                                KubernetesCluster
+                              </span>
                             </div>
                             <div
                               class="TableCell sourceCell"
+                              data-column-id="source"
                               style="order: 3;"
                             >
-                              local
+                              <span
+                                class="text"
+                              >
+                                local
+                              </span>
                             </div>
                             <div
                               class="TableCell labelsCell scrollable"
+                              data-column-id="labels"
                               style="order: 4;"
                             />
                             <div
                               class="TableCell statusCell"
+                              data-column-id="status"
                               style="order: 5;"
                             >
                               <span

@@ -794,6 +794,7 @@ exports[`Viewing Custom Resources with extra columns > renders 1`] = `
                         </div>
                         <div
                           class="TableCell name"
+                          data-column-id="name"
                           style="order: 1;"
                         >
                           <div
@@ -811,6 +812,7 @@ exports[`Viewing Custom Resources with extra columns > renders 1`] = `
                         />
                         <div
                           class="TableCell some-column"
+                          data-column-id="Some Column"
                           data-testid="custom-resource-column-cell-some-column-for-some-resource"
                           style="order: 3;"
                         >
@@ -825,6 +827,7 @@ exports[`Viewing Custom Resources with extra columns > renders 1`] = `
                         </div>
                         <div
                           class="TableCell age"
+                          data-column-id="age"
                           style="order: 4;"
                         >
                           <div

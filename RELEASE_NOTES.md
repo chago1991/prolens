@@ -1,48 +1,35 @@
-# ProLens v1.7.1
+# ProLens v1.7.2
 
-ProLens 1.7.1 brings a Lens-style visual refresh and new views for rollouts,
-costs, security reports and cloud clusters.
+ProLens 1.7.2 makes the columns of every resource table resizable.
 
 ## Highlights
 
-### Visual refresh
+### Resizable columns
 
-- New design tokens, the Inter UI font and JetBrains Mono for the terminal and
-  editor (default font size 13).
-- Reworked navigator, hotbar, cluster tabs, status bar, tables, inputs,
-  dialogs, drawers and Welcome page; a `prolens-dark` YAML editor theme and a
-  matching light theme.
-- Cluster overview with a toolbar, summary chips, usage chart, capacity rings
-  and a warnings card.
+- Drag the separator between two column headers to resize a column. Only
+  that column changes; the table grows or shrinks and scrolls horizontally
+  when it is wider than the view.
+- Double-click a separator to fit the column to its content.
+- Widths are saved per table. **Reset column widths** in the table menu
+  restores the defaults.
+- Long cell values end with an ellipsis and show in full in a tooltip.
 
-### New views
+### Fixes
 
-- **Argo Rollouts**: list rollouts and promote, abort, retry or restart them.
-- **Cost allocation**: costs per namespace and workload from OpenCost or
-  Kubecost.
-- **Security reports**: Trivy Operator vulnerability reports.
-- **Cloud clusters**: discover and import EKS, GKE and AKS clusters through
-  `aws`, `gcloud` and `az`, pinned to a "Cloud" hotbar.
-
-### Ask AI
-
-- Investigation context: related findings, metrics, rollout history and
-  security reports are attached, read-only and bounded, with troubleshooting
-  heuristics.
-- Log level detection in the log viewer.
+- The release notes no longer list an empty missing platform.
 
 ## Downloads
 
 | Platform             | Files                                                            |
 | -------------------- | ---------------------------------------------------------------- |
-| macOS, Apple silicon | `ProLens-1.7.1-macos-arm64.dmg`, `ProLens-1.7.1-macos-arm64.zip` |
-| macOS, Intel         | `ProLens-1.7.1-macos-x64.dmg`, `ProLens-1.7.1-macos-x64.zip`     |
-| Windows, x64         | `ProLens-1.7.1-windows-x64.exe` (installer)                      |
-| Windows, ARM64       | `ProLens-1.7.1-windows-arm64.exe` (installer)                    |
-| Linux, x86_64        | `ProLens-1.7.1-linux-x64.AppImage`, `.deb`, `.rpm`               |
-| Linux, ARM64         | `ProLens-1.7.1-linux-arm64.AppImage`, `.deb`, `.rpm`             |
+| macOS, Apple silicon | `ProLens-1.7.2-macos-arm64.dmg`, `ProLens-1.7.2-macos-arm64.zip` |
+| macOS, Intel         | `ProLens-1.7.2-macos-x64.dmg`, `ProLens-1.7.2-macos-x64.zip`     |
+| Windows, x64         | `ProLens-1.7.2-windows-x64.exe` (installer)                      |
+| Windows, ARM64       | `ProLens-1.7.2-windows-arm64.exe` (installer)                    |
+| Linux, x86_64        | `ProLens-1.7.2-linux-x64.AppImage`, `.deb`, `.rpm`               |
+| Linux, ARM64         | `ProLens-1.7.2-linux-arm64.AppImage`, `.deb`, `.rpm`             |
 
-`ProLens-1.7.1-SHA256SUMS.txt` lists the SHA-256 of every file.
+`ProLens-1.7.2-SHA256SUMS.txt` lists the SHA-256 of every file.
 
 ## Installing
 
@@ -57,7 +44,7 @@ warns before the first start:
 - **Windows:** in the SmartScreen dialog, choose **More info**, then
   **Run anyway**.
 - **Linux:** packages are not signed; compare their checksums with
-  `ProLens-1.7.1-SHA256SUMS.txt`.
+  `ProLens-1.7.2-SHA256SUMS.txt`.
 
 ## Requirements
 

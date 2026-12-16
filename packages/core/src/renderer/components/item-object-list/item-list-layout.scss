@@ -47,14 +47,19 @@
       min-height: 0;
     }
 
-    .resize-guide {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 3px;
-      background-color: var(--blue);
-      z-index: 1000;
-      pointer-events: none;
+    // Fixed column widths may add up to more than the view: scroll sideways,
+    // with the header, the rows and the virtual list all at the table's width.
+    // When they add up to less, the row menu stays at the right edge.
+    .Table.resizedColumns {
+      overflow-x: auto;
+
+      > * {
+        min-width: var(--table-min-width, 0);
+      }
+
+      .TableCell.menu {
+        margin-left: auto;
+      }
     }
   }
 }
@@ -80,5 +85,15 @@
 
   &.columnDropAfter {
     box-shadow: inset -2px 0 0 var(--primary);
+  }
+}
+
+// While a column is resized: the separator's cursor everywhere, and no text selection.
+body.column-resizing {
+  cursor: col-resize !important;
+  user-select: none !important;
+
+  * {
+    cursor: col-resize !important;
   }
 }

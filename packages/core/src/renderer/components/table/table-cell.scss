@@ -51,29 +51,40 @@
     align-items: center;
   }
 
+  > .content,
+  > .text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  // Column separator: a faint full-height line, highlighted while hovered or dragged.
   .resize-handle {
     position: absolute;
     top: 0;
     right: 0;
     height: 100%;
-    width: 6px;
+    width: 8px;
     cursor: col-resize;
     z-index: 10;
 
     &::after {
-      content: " ";
-      display: block;
-      width: 3px;
-      height: 100%;
+      content: "";
       position: absolute;
+      top: 0;
       right: 0;
-      background: transparent;
-      transition: background 0.2s 0s;
+      width: 1px;
+      height: 100%;
+      background: var(--halfGray);
+      transition:
+        background 120ms,
+        width 120ms;
     }
 
-    &:hover::after {
+    &:hover::after,
+    &.active::after {
+      width: 2px;
       background: var(--primary);
-      transition: background 0.2s 0.5s;
     }
   }
 

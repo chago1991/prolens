@@ -150,12 +150,20 @@ exports[`<HpaDetails/> > shows unknown metrics with lack of metric type 1`] = `
             <div
               class="TableCell name"
             >
-              Name
+              <span
+                class="text"
+              >
+                Name
+              </span>
             </div>
             <div
               class="TableCell metrics"
             >
-              Current / Target
+              <span
+                class="text"
+              >
+                Current / Target
+              </span>
             </div>
           </div>
           <div
@@ -164,12 +172,20 @@ exports[`<HpaDetails/> > shows unknown metrics with lack of metric type 1`] = `
             <div
               class="TableCell name"
             >
-              unknown
+              <span
+                class="text"
+              >
+                unknown
+              </span>
             </div>
             <div
               class="TableCell metrics"
             >
-              unknown / unknown
+              <span
+                class="text"
+              >
+                unknown / unknown
+              </span>
             </div>
           </div>
         </div>
@@ -260,12 +276,20 @@ exports[`<HpaDetails/> > shows unknown metrics with with unusual type 1`] = `
             <div
               class="TableCell name"
             >
-              Name
+              <span
+                class="text"
+              >
+                Name
+              </span>
             </div>
             <div
               class="TableCell metrics"
             >
-              Current / Target
+              <span
+                class="text"
+              >
+                Current / Target
+              </span>
             </div>
           </div>
           <div
@@ -274,12 +298,20 @@ exports[`<HpaDetails/> > shows unknown metrics with with unusual type 1`] = `
             <div
               class="TableCell name"
             >
-              unknown
+              <span
+                class="text"
+              >
+                unknown
+              </span>
             </div>
             <div
               class="TableCell metrics"
             >
-              unknown / unknown
+              <span
+                class="text"
+              >
+                unknown / unknown
+              </span>
             </div>
           </div>
         </div>

@@ -8,6 +8,24 @@ The version of the extension API is separate from the application version: it
 follows Freelens, so that extensions written for Freelens keep working (see
 `docs/prolens/releasing.md`).
 
+## [1.7.2] - 2026-12-16
+
+### Added
+
+- Resizable table columns: drag the separator between two headers to resize
+  a column, double-click it to fit the column to its content. Each column
+  keeps its own width, the table scrolls horizontally when it is wider than
+  the view, and the widths are saved per table. "Reset column widths" in the
+  table menu restores the defaults.
+
+### Changed
+
+- Long cell values are cut with an ellipsis and shown in full in a tooltip.
+
+### Fixed
+
+- The release notes no longer list an empty missing platform.
+
 ## [1.7.1] - 2026-12-15
 
 ### Added

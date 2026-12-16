@@ -52,6 +52,26 @@ export class TableCell extends React.Component<TableCellProps> {
     window.addEventListener("mouseup", clear);
   }
 
+  /** Shows the full text of a cell as its tooltip while it is cut off. */
+  onMouseEnter(evt: React.MouseEvent<HTMLDivElement>) {
+    this.props.onMouseEnter?.(evt);
+
+    const cell = evt.currentTarget;
+
+    if (this.props.checkbox || (cell.title && !cell.dataset.overflowTitle)) return;
+
+    const overflowing = [cell, ...Array.from(cell.children)].some((elem) => elem.scrollWidth > elem.clientWidth + 1);
+    const text = overflowing ? cell.textContent?.trim() : undefined;
+
+    if (text) {
+      cell.title = text;
+      cell.dataset.overflowTitle = "true";
+    } else if (cell.dataset.overflowTitle) {
+      cell.removeAttribute("title");
+      delete cell.dataset.overflowTitle;
+    }
+  }
+
   renderSortIcon() {
     const { sortBy, _sorting } = this.props;
 
@@ -103,20 +123,32 @@ export class TableCell extends React.Component<TableCellProps> {
       sorting: _sort && typeof sortBy === "string",
     });
     const content = title || children;
+    // A bare text cell gets an element of its own, so a narrow column can end it with an ellipsis.
+    const isText = typeof content === "string" || typeof content === "number";
 
     return (
-      <div {...cellProps} className={classNames} style={style} onClick={this.onClick}>
+      <div {...cellProps} className={classNames} style={style} onClick={this.onClick} onMouseEnter={this.onMouseEnter}>
         {this.renderCheckbox()}
-        {_nowrap ? <div className="content">{content}</div> : content}
+        {_nowrap ? (
+          <div className="content">{content}</div>
+        ) : isText ? (
+          <span className="text">{content}</span>
+        ) : (
+          content
+        )}
         {this.renderSortIcon()}
         {resizable ? (
           <div
             className="resize-handle"
             onMouseDown={(event) => {
+              if (event.button !== 0) return;
+              // No text selection and no column drag start from the separator.
+              event.preventDefault();
               event.stopPropagation();
               this.suppressClickUntilMouseUp();
               onResizeStart?.(event.nativeEvent);
             }}
+            onClick={(event) => event.stopPropagation()}
             onDoubleClick={(event) => {
               event.stopPropagation();
               onResizeReset?.();

@@ -6,6 +6,17 @@
 import { describe, expect, it, vi } from "vitest";
 import "@testing-library/jest-dom/vitest";
 
+import { fireEvent, render } from "@testing-library/react";
+import { TableCell } from "../../table";
+import {
+  clampColumnWidth,
+  columnWidthVariable,
+  computeTableMinWidth,
+  defaultColumnWidth,
+  maxAutoFitWidth,
+  minColumnWidth,
+  pruneColumnWidths,
+} from "../column-widths";
 import { NonInjectedItemListLayoutContent } from "../content";
 
 import type { ItemObject } from "@freelensapp/list-layout";
@@ -84,147 +95,256 @@ const baseProps: ItemListLayoutContentProps<ItemObject, boolean> & {
   isConfigurable: false,
 };
 
-describe("column resize persistence", () => {
-  it("loads saved widths on construct", () => {
+const create = (overrides: Partial<typeof baseProps> = {}) =>
+  new NonInjectedItemListLayoutContent({ ...baseProps, ...overrides }) as any;
+
+const withTable = (component: any, headerIds: string[]) => {
+  const table = document.createElement("div");
+
+  table.innerHTML = `<div class="TableHead">${headerIds
+    .map((id) => `<div class="TableCell" id="${id}"></div>`)
+    .join("")}</div>`;
+  component.tableRef = { current: table };
+
+  return table;
+};
+
+describe("column width helpers", () => {
+  it("clamps widths to the minimum and an optional maximum", () => {
+    expect(clampColumnWidth(5)).toBe(minColumnWidth);
+    expect(clampColumnWidth(123.4)).toBe(123);
+    expect(clampColumnWidth(5000, maxAutoFitWidth)).toBe(maxAutoFitWidth);
+  });
+
+  it("makes a valid CSS variable name from any column id", () => {
+    expect(columnWidthVariable("controlled by/x")).toBe("--column-width-controlled_by_x");
+  });
+
+  it("prunes widths of unknown columns and invalid values", () => {
+    expect(
+      pruneColumnWidths(
+        [
+          ["name", 200],
+          ["gone", 100],
+          ["age", Number.NaN],
+        ],
+        new Set(["name", "age"]),
+      ),
+    ).toEqual({ name: 200 });
+    expect(pruneColumnWidths([["gone", 100]], new Set(["name"]))).toBeUndefined();
+  });
+
+  it("computes the table's minimum width from fixed, flexible and non-resizable cells", () => {
+    const cells = [{ id: "checkbox", width: 32 }, { id: "name", width: 500 }, { id: "age", width: 300 }, { width: 55 }];
+
+    expect(computeTableMinWidth(cells, (id) => (id === "name" ? 250 : undefined), 16)).toBe(
+      16 + 32 + 250 + defaultColumnWidth + 55,
+    );
+  });
+});
+
+describe("column resizing", () => {
+  it("loads saved pixel widths, ignoring invalid ones", () => {
     const storage = makeStorage();
 
-    storage.merge({
-      "table-1": {
-        colA: 1.23,
-        colB: 2.34,
-      },
-    });
+    storage.set({ "table-1": { colA: 180, colB: -1, colC: Number.NaN } });
 
-    const component = new NonInjectedItemListLayoutContent({
-      ...baseProps,
-      columnResizeStorage: storage,
-    });
+    const component = create({ columnResizeStorage: storage });
 
-    expect((component as any).columnFlexGrow.get("colA")).toBe(1.23);
-    expect((component as any).columnFlexGrow.get("colB")).toBe(2.34);
+    expect(component.columnWidths.get("colA")).toBe(180);
+    expect(component.columnWidths.has("colB")).toBe(false);
+    expect(component.columnWidths.has("colC")).toBe(false);
   });
 
-  it("saves rounded widths on mouseup", () => {
+  it("keeps tables independent", () => {
     const storage = makeStorage();
-    const component = new NonInjectedItemListLayoutContent({
-      ...baseProps,
-      columnResizeStorage: storage,
-    });
 
-    (component as any).resizeState = {
-      columnId: "colA",
-      startX: 0,
-      tableWidth: 100,
-      initialFlexGrowValues: new Map(),
-      initialColumnRight: 0,
-    };
+    storage.set({ "table-1": { colA: 180 }, "table-2": { colA: 90 } });
 
-    (component as any).columnFlexGrow.set("colA", 3.5362);
-    (component as any).columnFlexGrow.set("colB", 0.81224);
-
-    (component as any).handleResizeEnd();
-
-    const saved = storage.get();
-
-    expect(saved["table-1"].colA).toBe(3.54);
-    expect(saved["table-1"].colB).toBe(0.81);
+    expect(create({ columnResizeStorage: storage }).columnWidths.get("colA")).toBe(180);
+    expect(create({ columnResizeStorage: storage, tableId: "table-2" }).columnWidths.get("colA")).toBe(90);
   });
 
-  it("clears saved width on reset", () => {
+  it("updates the width variable once per frame while dragging and persists only on mouseup", () => {
     const storage = makeStorage();
-    storage.merge({
-      "table-1": {
-        colA: 1.5,
-      },
-    });
+    const raf = vi.spyOn(window, "requestAnimationFrame").mockImplementation(() => 1);
 
-    const component = new NonInjectedItemListLayoutContent({
-      ...baseProps,
+    storage.set({ "table-1": { colA: 200 } });
+
+    const component = create({
       columnResizeStorage: storage,
+      renderTableHeader: [{ id: "colA" }, { id: "colB" }],
     });
+    const table = withTable(component, ["colA", "colB"]);
+    const set = vi.spyOn(storage, "set");
 
-    (component as any).columnFlexGrow.set("colA", 1.5);
+    component.handleResizeStart("colA", new MouseEvent("mousedown", { clientX: 100 }));
+    component.handleResizeMove(new MouseEvent("mousemove", { clientX: 130 }));
+    component.handleResizeMove(new MouseEvent("mousemove", { clientX: 150 }));
 
-    (component as any).handleResizeReset("colA");
+    expect(raf).toHaveBeenCalledTimes(1);
+    expect(set).not.toHaveBeenCalled();
+    expect(document.body.classList.contains("column-resizing")).toBe(true);
 
-    const saved = storage.get();
+    (raf.mock.calls[0][0] as FrameRequestCallback)(0);
+    expect(table.style.getPropertyValue(columnWidthVariable("colA"))).toBe("250px");
 
-    expect(saved["table-1"].colA).toBeUndefined();
-    expect((component as any).columnFlexGrow.has("colA")).toBe(false);
+    component.handleResizeEnd();
+
+    expect(storage.get()["table-1"]).toEqual({ colA: 250, colB: minColumnWidth }); // colB frozen as measured
+    expect(component.columnWidths.get("colA")).toBe(250);
+    expect(document.body.classList.contains("column-resizing")).toBe(false);
+    raf.mockRestore();
   });
 
-  it("enforces min flex-grow of 0.3", () => {
-    const component = new NonInjectedItemListLayoutContent(baseProps);
+  it("fixes every other column at its on-screen width and never changes it while one is resized", () => {
+    const storage = makeStorage();
+    const raf = vi.spyOn(window, "requestAnimationFrame").mockImplementation((callback) => {
+      callback(0);
 
-    (component as any).getVisibleHeaders = () => [{ id: "colA" }, { id: "colB" }];
+      return 1;
+    });
+    const component = create({
+      columnResizeStorage: storage,
+      renderTableHeader: [{ id: "checkbox" }, { id: "colA" }, { id: "colB" }, { id: "colC" }],
+    });
+    const table = withTable(component, ["checkbox", "colA", "colB", "colC"]);
+    const onScreen: Record<string, number> = { checkbox: 32, colA: 120.4, colB: 300, colC: 85 };
 
-    (component as any).resizeState = {
-      columnId: "colA",
-      startX: 100,
-      tableWidth: 1000,
-      initialFlexGrowValues: new Map([
-        ["colA", 1],
-        ["colB", 1],
-      ]),
-      initialColumnRight: 0,
-    };
+    for (const cell of Array.from(table.querySelectorAll<HTMLElement>(".TableCell"))) {
+      cell.getBoundingClientRect = () => ({ width: onScreen[cell.id] }) as DOMRect;
+    }
 
-    (component as any).handleResizeMove({ clientX: -400 } as MouseEvent);
+    const widthOf = (id: string) => table.style.getPropertyValue(columnWidthVariable(id));
 
-    expect((component as any).columnFlexGrow.get("colA")).toBe(0.3);
+    expect(component.columnFlex("colB", "2 0")).toBe("2 0"); // flexible until the first resize
+
+    component.handleResizeStart("colB", new MouseEvent("mousedown", { clientX: 500 }));
+
+    expect(component.columnFlex("colB", "2 0")).toBe(
+      `0 0 var(${columnWidthVariable("colB")}, ${defaultColumnWidth}px)`,
+    );
+    expect(component.columnFlex("checkbox", "0 0 32px")).toBe("0 0 32px");
+
+    for (const clientX of [600, 350, 900]) {
+      component.handleResizeMove(new MouseEvent("mousemove", { clientX }));
+      expect([widthOf("colA"), widthOf("colC")]).toEqual(["120px", "85px"]);
+    }
+
+    component.handleResizeEnd();
+
+    expect(storage.get()["table-1"]).toEqual({ colA: 120, colB: 700, colC: 85 });
+    raf.mockRestore();
   });
 
-  it("redistributes proportionally across other columns", () => {
-    const component = new NonInjectedItemListLayoutContent(baseProps);
+  it("enforces the minimum width while dragging", () => {
+    const storage = makeStorage();
 
-    (component as any).getVisibleHeaders = () => [{ id: "colA" }, { id: "colB" }, { id: "colC" }];
+    storage.set({ "table-1": { colA: 100 } });
 
-    (component as any).resizeState = {
-      columnId: "colA",
-      startX: 100,
-      tableWidth: 1000,
-      initialFlexGrowValues: new Map([
-        ["colA", 1],
-        ["colB", 2],
-        ["colC", 3],
-      ]),
-      initialColumnRight: 0,
-    };
+    const component = create({ columnResizeStorage: storage, renderTableHeader: [{ id: "colA" }] });
 
-    (component as any).handleResizeMove({ clientX: 100 + 166.6667 } as MouseEvent);
+    withTable(component, ["colA"]);
+    component.handleResizeStart("colA", new MouseEvent("mousedown", { clientX: 500 }));
+    component.handleResizeMove(new MouseEvent("mousemove", { clientX: 0 }));
+    component.handleResizeEnd();
 
-    const colA = (component as any).columnFlexGrow.get("colA");
-    const colB = (component as any).columnFlexGrow.get("colB");
-    const colC = (component as any).columnFlexGrow.get("colC");
-
-    expect(colA).toBeCloseTo(2, 2);
-    expect(colB).toBeCloseTo(1.6, 2);
-    expect(colC).toBeCloseTo(2.4, 2);
-    expect(colB / colC).toBeCloseTo(2 / 3, 2);
+    expect(storage.get()["table-1"].colA).toBe(minColumnWidth);
   });
 
-  it("does not redistribute into non-resizable columns", () => {
-    const component = new NonInjectedItemListLayoutContent(baseProps);
+  it("drops widths of removed columns when saving", () => {
+    const storage = makeStorage();
 
-    // Simulate component filtering out non-resizable columns from visible headers
-    (component as any).getVisibleHeaders = () => [{ id: "colA" }, { id: "colB" }];
+    storage.set({ "table-1": { gone: 300, colA: 100 } });
 
-    (component as any).resizeState = {
-      columnId: "colA",
-      startX: 100,
-      tableWidth: 900,
-      initialFlexGrowValues: new Map([
-        ["colA", 1],
-        ["logs", 5],
-        ["colB", 1],
-      ]),
-      initialColumnRight: 0,
-    };
+    const component = create({ columnResizeStorage: storage, renderTableHeader: [{ id: "colA" }] });
 
-    (component as any).handleResizeMove({ clientX: 100 + 90 } as MouseEvent);
+    component.commitColumnWidth("colA", 150);
 
-    expect((component as any).columnFlexGrow.get("logs")).toBeUndefined();
-    expect((component as any).columnFlexGrow.get("colA")).toBeCloseTo(1.7, 2);
-    expect((component as any).columnFlexGrow.get("colB")).toBeCloseTo(0.3, 2);
+    expect(storage.get()["table-1"]).toEqual({ colA: 150 });
+  });
+
+  it("resets all widths of the table only", () => {
+    const storage = makeStorage();
+
+    storage.set({ "table-1": { colA: 100 }, other: { colA: 90 } });
+
+    const component = create({ columnResizeStorage: storage, renderTableHeader: [{ id: "colA" }] });
+    const table = withTable(component, ["colA"]);
+
+    component.applyColumnWidths();
+    expect(table.style.getPropertyValue(columnWidthVariable("colA"))).toBe("100px");
+
+    component.resetColumnWidths();
+
+    expect(component.columnWidths.size).toBe(0);
+    expect(storage.get()).toEqual({ other: { colA: 90 } });
+    expect(table.style.getPropertyValue(columnWidthVariable("colA"))).toBe("");
+    expect(table.style.getPropertyValue("--table-min-width")).toBe("");
+  });
+
+  it("auto-fits a column to its widest header or row cell", () => {
+    const storage = makeStorage();
+    const component = create({ columnResizeStorage: storage, renderTableHeader: [{ id: "colA" }] });
+    const table = withTable(component, ["colA"]);
+
+    table.insertAdjacentHTML(
+      "beforeend",
+      `<div class="TableRow"><div class="TableCell" data-column-id="colA" style="flex: 2 0 0%"></div></div>`,
+    );
+
+    const [head, row] = Array.from(table.querySelectorAll<HTMLElement>(".TableCell"));
+
+    head.getBoundingClientRect = () => ({ width: 50 }) as DOMRect;
+    row.getBoundingClientRect = () => ({ width: row.style.width === "max-content" ? 312.2 : 10 }) as DOMRect;
+
+    component.autoFitColumn("colA");
+
+    expect(component.columnWidths.get("colA")).toBe(313);
+    expect(row.style.flex).toBe("2 0 0%");
+    expect(row.style.width).toBe("");
+    expect(storage.get()["table-1"]).toEqual({ colA: 313 });
+  });
+});
+
+describe("resize handle", () => {
+  it("starts a resize without sorting, and auto-fits on double-click", () => {
+    const sort = vi.fn();
+    const onResizeStart = vi.fn();
+    const onResizeReset = vi.fn();
+    const { container } = render(
+      <TableCell
+        id="colA"
+        sortBy="colA"
+        _sort={sort}
+        resizable
+        onResizeStart={onResizeStart}
+        onResizeReset={onResizeReset}
+      >
+        Name
+      </TableCell>,
+    );
+    const handle = container.querySelector(".resize-handle")!;
+
+    expect(fireEvent.mouseDown(handle, { button: 0 })).toBe(false); // default prevented: no text selection
+    fireEvent.mouseUp(window);
+    fireEvent.click(handle);
+    fireEvent.doubleClick(handle);
+
+    expect(onResizeStart).toHaveBeenCalledTimes(1);
+    expect(onResizeReset).toHaveBeenCalledTimes(1);
+    expect(sort).not.toHaveBeenCalled();
+  });
+
+  it("shows the full text of a cut-off cell as its tooltip", () => {
+    const { container } = render(<TableCell>a very long value</TableCell>);
+    const cell = container.querySelector<HTMLElement>(".TableCell")!;
+    const text = cell.querySelector<HTMLElement>(".text")!;
+
+    Object.defineProperty(text, "scrollWidth", { value: 300 });
+    Object.defineProperty(text, "clientWidth", { value: 100 });
+    fireEvent.mouseEnter(cell);
+
+    expect(cell.title).toBe("a very long value");
   });
 });
