@@ -67,6 +67,7 @@ jobs:
       mac-signing: ${{ steps.signing.outputs.mac-signing }}
       mac-notarization: ${{ steps.signing.outputs.mac-notarization }}
       win-signing: ${{ steps.signing.outputs.win-signing }}
+      gpg-signing: ${{ steps.signing.outputs.gpg-signing }}
 
     steps:
       - name: Checkout
@@ -156,29 +157,53 @@ jobs:
           mac_signing=false
           mac_notarization=false
           win_signing=none
+          gpg_signing=false
           if [[ $RELEASE == true ]]; then
             if [[ -n $CSC_LINK && -n $CSC_KEY_PASSWORD ]]; then
               mac_signing=true
-              if [[ -n $APPLEID && -n $APPLEIDPASS && -n $APPLETEAMID ]]; then
+              # An App Store Connect API key, or an Apple ID with an app-specific password.
+              if [[ -n $APPLE_API_KEY_P8 && -n $APPLE_API_KEY_ID && -n $APPLE_API_ISSUER ]] ||
+                [[ -n $APPLEID && -n $APPLEIDPASS && -n $APPLETEAMID ]]; then
                 mac_notarization=true
               fi
             fi
+            [[ -n $GPG_PRIVATE_KEY ]] && gpg_signing=true
             if [[ -n $AZURE_TENANT_ID && -n $AZURE_CLIENT_ID && -n $AZURE_CLIENT_SECRET ]]; then
               win_signing=azure
             elif [[ -n $WIN_CSC_LINK && -n $WIN_CSC_KEY_PASSWORD ]]; then
               win_signing=pfx
             fi
             [[ $mac_signing == true ]] || echo "::warning::No Developer ID certificate (CSC_LINK, CSC_KEY_PASSWORD): macOS builds are ad-hoc signed only"
-            [[ $mac_notarization == true ]] || echo "::warning::No notarization credentials (APPLEID, APPLEIDPASS, APPLETEAMID) or no certificate: macOS builds are not notarized"
+            [[ $mac_notarization == true ]] || echo "::warning::No notarization credentials (APPLE_API_KEY_P8, APPLE_API_KEY_ID, APPLE_API_ISSUER or APPLEID, APPLEIDPASS, APPLETEAMID) or no certificate: macOS builds are not notarized"
             [[ $win_signing != none ]] || echo "::warning::No Windows signing credentials: Windows builds are unsigned"
+            [[ $gpg_signing == true ]] || echo "::warning::No GPG key (GPG_PRIVATE_KEY): the checksums are not signed"
+            # With the repository variable PROLENS_REQUIRE_SIGNING=true a
+            # release is refused unless every platform is signed.
+            if [[ $REQUIRE_SIGNING == true ]]; then
+              missing=()
+              [[ $mac_signing == true ]] || missing+=("macOS Developer ID")
+              [[ $mac_notarization == true ]] || missing+=("macOS notarization")
+              [[ $win_signing != none ]] || missing+=("Windows Authenticode")
+              [[ $gpg_signing == true ]] || missing+=("GPG")
+              if [[ ${#missing[@]} -gt 0 ]]; then
+                echo "::error::PROLENS_REQUIRE_SIGNING is set, but credentials are missing for: ${missing[*]}"
+                exit 1
+              fi
+            fi
           fi
           {
             echo "mac-signing=$mac_signing"
             echo "mac-notarization=$mac_notarization"
             echo "win-signing=$win_signing"
+            echo "gpg-signing=$gpg_signing"
           } >> "$GITHUB_OUTPUT"
         env:
           RELEASE: ${{ steps.mode.outputs.release }}
+          REQUIRE_SIGNING: ${{ vars.PROLENS_REQUIRE_SIGNING }}
+          APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
           CSC_LINK: ${{ secrets.CSC_LINK }}
           CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
           APPLEID: ${{ secrets.APPLEID }}
@@ -521,11 +546,19 @@ jobs:
         run: |
           args=(dmg zip "--$ARCH")
           if [[ $MAC_SIGNING == true ]]; then
-            if [[ $MAC_NOTARIZATION != true ]]; then
-              unset APPLEID APPLEIDPASS APPLETEAMID
+            # The DMG is signed too, so that it can be notarized below.
+            args+=(--config.dmg.sign=true)
+            if [[ $MAC_NOTARIZATION == true ]]; then
+              if [[ -n $APPLE_API_KEY_P8 ]]; then
+                export APPLE_API_KEY="$RUNNER_TEMP/AuthKey.p8"
+                (umask 077 && base64 --decode <<< "$APPLE_API_KEY_P8" > "$APPLE_API_KEY")
+                trap 'rm -f "$APPLE_API_KEY"' EXIT
+              fi
+            else
+              unset APPLEID APPLEIDPASS APPLETEAMID APPLE_API_KEY_ID APPLE_API_ISSUER
             fi
           else
-            unset CSC_LINK CSC_KEY_PASSWORD APPLEID APPLEIDPASS APPLETEAMID
+            unset CSC_LINK CSC_KEY_PASSWORD APPLEID APPLEIDPASS APPLETEAMID APPLE_API_KEY_ID APPLE_API_ISSUER
             export CSC_IDENTITY_AUTO_DISCOVERY=false CSC_FOR_PULL_REQUEST=true
             args+=(--config.mac.identity=-)
           fi
@@ -540,6 +573,30 @@ jobs:
           APPLEID: ${{ needs.prepare.outputs.mac-notarization == 'true' && secrets.APPLEID || '' }}
           APPLEIDPASS: ${{ needs.prepare.outputs.mac-notarization == 'true' && secrets.APPLEIDPASS || '' }}
           APPLETEAMID: ${{ needs.prepare.outputs.mac-notarization == 'true' && secrets.APPLETEAMID || '' }}
+          APPLE_API_KEY_P8: ${{ needs.prepare.outputs.mac-notarization == 'true' && secrets.APPLE_API_KEY_P8 || '' }}
+          APPLE_API_KEY_ID: ${{ needs.prepare.outputs.mac-notarization == 'true' && secrets.APPLE_API_KEY_ID || '' }}
+          APPLE_API_ISSUER: ${{ needs.prepare.outputs.mac-notarization == 'true' && secrets.APPLE_API_ISSUER || '' }}
+
+      # The app inside was notarized and stapled while it was built; the DMG is
+      # notarized and stapled as well, so Gatekeeper accepts the disk image.
+      - name: Notarize DMG (macOS)
+        if: runner.os == 'macOS' && needs.prepare.outputs.mac-notarization == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -n $APPLE_API_KEY_P8 ]]; then
+            export APPLE_API_KEY="$RUNNER_TEMP/AuthKey.p8"
+            (umask 077 && base64 --decode <<< "$APPLE_API_KEY_P8" > "$APPLE_API_KEY")
+          fi
+          freelens/build/notarize-dmg.sh freelens/dist/*.dmg
+          rm -f "$RUNNER_TEMP/AuthKey.p8"
+        env:
+          APPLEID: ${{ secrets.APPLEID }}
+          APPLEIDPASS: ${{ secrets.APPLEIDPASS }}
+          APPLETEAMID: ${{ secrets.APPLETEAMID }}
+          APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
 
       - name: Build Electron app (Linux)
         if: runner.os == 'Linux'
@@ -613,6 +670,9 @@ jobs:
           endpoint: ${{ vars.AZURE_ENDPOINT }}
           trusted-signing-account-name: ${{ vars.AZURE_CODE_SIGNING_NAME }}
           certificate-profile-name: ${{ vars.AZURE_CERT_PROFILE_NAME }}
+          file-digest: SHA256
+          timestamp-rfc3161: http://timestamp.acs.microsoft.com
+          timestamp-digest: SHA256
           files: ${{ steps.sign-list.outputs.files }}
 
       - name: Build Electron app installer (Windows)
@@ -644,6 +704,9 @@ jobs:
           endpoint: ${{ vars.AZURE_ENDPOINT }}
           trusted-signing-account-name: ${{ vars.AZURE_CODE_SIGNING_NAME }}
           certificate-profile-name: ${{ vars.AZURE_CERT_PROFILE_NAME }}
+          file-digest: SHA256
+          timestamp-rfc3161: http://timestamp.acs.microsoft.com
+          timestamp-digest: SHA256
           files-folder: ${{ github.workspace }}\freelens\dist
           files-folder-filter: exe
 
@@ -748,10 +811,10 @@ jobs:
           $failed = $false
           foreach ($f in $files) {
             $s = Get-AuthenticodeSignature -LiteralPath $f
-            Write-Host "$f : $($s.Status) $($s.SignerCertificate.Subject)"
-            if ($env:WIN_SIGNING -ne 'none' -and $s.Status -ne 'Valid') { $failed = $true }
+            Write-Host "$f : $($s.Status) $($s.SignerCertificate.Subject) timestamp: $($s.TimeStamperCertificate.Subject)"
+            if ($env:WIN_SIGNING -ne 'none' -and ($s.Status -ne 'Valid' -or -not $s.TimeStamperCertificate)) { $failed = $true }
           }
-          if ($failed) { Write-Host "::error::A Windows binary has no valid signature"; exit 1 }
+          if ($failed) { Write-Host "::error::A Windows binary has no valid, timestamped signature"; exit 1 }
 
       # One name scheme for every platform: ProLens-<version>-<os>-<arch>.<ext>
       # (arch is x64 or arm64). Each leg must produce exactly its formats.
@@ -800,6 +863,144 @@ jobs:
           compression-level: 0
           retention-days: ${{ needs.prepare.outputs.release == 'true' && 30 || 7 }}
 
+  # Installs each installer on a clean runner of its platform, as a user
+  # would, and checks signatures, metadata, desktop integration, the first
+  # launch, removal, reinstall and the upgrade from the latest published
+  # release. A release is only drafted when every platform passes.
+  validate:
+    name: validate ${{ matrix.os }} ${{ matrix.arch }}
+    needs:
+      - prepare
+      - build
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runs-on: ubuntu-24.04
+            os: linux
+            arch: x64
+          - runs-on: ubuntu-24.04-arm
+            os: linux
+            arch: arm64
+          - runs-on: macos-26 # datasource=github-runners
+            os: macos
+            arch: arm64
+          - runs-on: macos-26-intel # datasource=github-runners
+            os: macos
+            arch: x64
+          - runs-on: windows-2025 # datasource=github-runners
+            os: windows
+            arch: x64
+          - runs-on: windows-11-arm # datasource=github-runners
+            os: windows
+            arch: arm64
+
+    runs-on: ${{ matrix.runs-on }}
+    timeout-minutes: 45
+
+    env:
+      OS: ${{ matrix.os }}
+      ARCH: ${{ matrix.arch }}
+      VERSION: ${{ needs.prepare.outputs.version }}
+      TAG: ${{ needs.prepare.outputs.tag }}
+      MAC_SIGNING: ${{ needs.prepare.outputs.mac-signing }}
+      MAC_NOTARIZATION: ${{ needs.prepare.outputs.mac-notarization }}
+      WIN_SIGNING: ${{ needs.prepare.outputs.win-signing }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.prepare.outputs.sha }}
+          sparse-checkout: scripts/release-validation
+
+      - name: Download installers
+        uses: actions/download-artifact@v8
+        with:
+          name: prolens-${{ matrix.os }}-${{ matrix.arch }}
+          path: dist
+
+      # The installers of the latest published release, for the upgrade test.
+      # Skipped when there is none, or when it is the release being built.
+      - name: Download previous release
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p previous
+          latest=$(gh release view --json tagName --jq .tagName 2> /dev/null || true)
+          if [[ -z $latest || $latest == "$TAG" ]]; then
+            echo "No earlier published release: the upgrade is not tested" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          case $OS in
+            linux) exts=(deb rpm) ;;
+            windows) exts=(exe) ;;
+            *) exts=() ;;
+          esac
+          for ext in "${exts[@]}"; do
+            gh release download "$latest" --dir previous --pattern "*-$OS-$ARCH.$ext" 2> /dev/null ||
+              echo "$latest has no $OS $ARCH .$ext: its upgrade is not tested" >> "$GITHUB_STEP_SUMMARY"
+          done
+          ls -l previous
+
+      - name: Validate (macOS)
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          set -euo pipefail
+          export EXPECT_SIGNING=adhoc EXPECT_NOTARIZATION=$MAC_NOTARIZATION
+          [[ $MAC_SIGNING == true ]] && EXPECT_SIGNING=developer-id
+          scripts/release-validation/validate-macos.sh "dist/ProLens-$VERSION-macos-$ARCH.dmg"
+          unzipped=$(mktemp -d)
+          ditto -x -k "dist/ProLens-$VERSION-macos-$ARCH.zip" "$unzipped"
+          scripts/release-validation/validate-macos.sh "$unzipped/ProLens.app"
+
+      - name: Install test tools (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb xauth desktop-file-utils
+
+      - name: Validate AppImage and deb (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          scripts/release-validation/validate-linux.sh "dist/ProLens-$VERSION-linux-$ARCH.AppImage"
+          previous=(previous/*.deb)
+          [[ -f ${previous[0]:-} ]] || previous=()
+          scripts/release-validation/validate-linux.sh "dist/ProLens-$VERSION-linux-$ARCH.deb" "${previous[@]}"
+
+      # Fedora in a container. It is privileged only so that the setuid
+      # Chromium sandbox can start inside it; the package is not changed.
+      - name: Validate rpm (Linux, Fedora)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          previous=$(find previous -name '*.rpm' | head -n 1)
+          docker run --rm --privileged -v "$PWD:/work" -w /work -e GITHUB_ACTIONS fedora:latest bash -c '
+            set -euo pipefail
+            dnf install -y -q xorg-x11-server-Xvfb xorg-x11-xauth procps-ng file findutils util-linux desktop-file-utils curl > /dev/null
+            useradd -m tester
+            LAUNCH_USER=tester scripts/release-validation/validate-linux.sh "dist/ProLens-$0-linux-$1.rpm" ${2:+"$2"}
+          ' "$VERSION" "$ARCH" "$previous"
+
+      - name: Validate (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $previous = Get-ChildItem previous -Filter *.exe -ErrorAction SilentlyContinue | Select-Object -First 1
+          $params = @{
+            Installer = "dist/ProLens-$env:VERSION-windows-$env:ARCH.exe"
+            ExpectSigned = ($env:WIN_SIGNING -ne 'none')
+          }
+          if ($previous) { $params.PreviousInstaller = $previous.FullName }
+          ./scripts/release-validation/validate-windows.ps1 @params
+
   release:
     name: create draft release
     needs:
@@ -807,6 +1008,7 @@ jobs:
       - lint
       - unit-tests
       - build
+      - validate
 
     # Runs after a failed build too, to report what is missing; it only
     # creates a draft when the checks passed and every platform built, or a
@@ -844,15 +1046,25 @@ jobs:
       - name: Require passing checks
         shell: bash
         run: |
-          echo "type check and lint: $LINT, unit tests: $UNIT, builds: $BUILD"
+          echo "type check and lint: $LINT, unit tests: $UNIT, builds: $BUILD, install validation: $VALIDATE"
           if [[ $LINT != success || $UNIT != success ]]; then
             echo "::error::The checks did not pass, so no release is created"
             exit 1
+          fi
+          # Installers that fail validation are never released. Only a manual
+          # run with allow-partial goes on, and its notes then say so.
+          if [[ $VALIDATE != success ]]; then
+            if [[ $ALLOW_PARTIAL != true ]]; then
+              echo "::error::Installer validation did not pass, so no release is created"
+              exit 1
+            fi
+            echo "::warning::Installer validation did not pass; drafting anyway (allow-partial)"
           fi
         env:
           LINT: ${{ needs.lint.result }}
           UNIT: ${{ needs.unit-tests.result }}
           BUILD: ${{ needs.build.result }}
+          VALIDATE: ${{ needs.validate.result }}
 
       - name: Download installers
         uses: actions/download-artifact@v8
@@ -915,6 +1127,24 @@ jobs:
           cat ProLens-*.sha256 | sort -k2 > "ProLens-$VERSION-SHA256SUMS.txt"
           cat "ProLens-$VERSION-SHA256SUMS.txt"
 
+      # A detached, ASCII-armored GPG signature of the checksums, which covers
+      # every file of the release.
+      - name: Sign checksums (GPG)
+        if: needs.prepare.outputs.gpg-signing == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          GNUPGHOME=$(mktemp -d)
+          export GNUPGHOME
+          trap 'rm -rf "$GNUPGHOME"' EXIT
+          base64 --decode <<< "$GPG_PRIVATE_KEY" | gpg --batch --import
+          sums="dist/ProLens-$VERSION-SHA256SUMS.txt"
+          gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 --armor --detach-sign --output "$sums.asc" "$sums" <<< "$GPG_PASSPHRASE"
+          gpg --batch --verify "$sums.asc" "$sums"
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+
       - name: Attest build provenance
         uses: actions/attest-build-provenance@v4
         with:
@@ -948,7 +1178,15 @@ jobs:
             echo
             echo "- macOS: $sign_mac"
             echo "- Windows: $sign_win"
-            echo "- Linux: packages are not signed; verify them with the checksums."
+            if [[ $GPG_SIGNING == true ]]; then
+              echo "- Linux: covered by \`ProLens-$VERSION-SHA256SUMS.txt\` and its GPG signature (\`.asc\`)."
+            else
+              echo "- Linux: packages are not signed; verify them with the checksums."
+            fi
+            if [[ $VALIDATE != success ]]; then
+              echo
+              echo "**Installer validation did not pass for every platform.**"
+            fi
             if [[ -s $RUNNER_TEMP/missing.txt ]]; then
               echo
               echo "## Missing files"
@@ -973,6 +1211,8 @@ jobs:
           MAC_SIGNING: ${{ needs.prepare.outputs.mac-signing }}
           MAC_NOTARIZATION: ${{ needs.prepare.outputs.mac-notarization }}
           WIN_SIGNING: ${{ needs.prepare.outputs.win-signing }}
+          GPG_SIGNING: ${{ needs.prepare.outputs.gpg-signing }}
+          VALIDATE: ${{ needs.validate.result }}
 
       # Creates the draft, or refreshes the files of an existing draft on a
       # re-run. A published release is never touched.

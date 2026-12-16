@@ -112,51 +112,18 @@ the platform it runs on, so build each platform on that platform.
 
 ## Signing and notarization
 
-Signing is optional. Without credentials the workflow still builds every
-platform, and the release notes state what is unsigned. Credentials are GitHub
-Actions secrets of the repository (Settings → Secrets and variables →
-Actions), never files in the repository.
+Signing is optional for the workflow, which still builds every platform
+without credentials and states in the release notes what is unsigned. Set the
+repository variable `PROLENS_REQUIRE_SIGNING=true` to refuse unsigned
+releases. Credentials are GitHub Actions secrets and variables, never files in
+the repository.
 
-| Secret / variable                                                                | Purpose                                                            |
-| -------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| `CSC_LINK`                                                                       | Developer ID Application certificate as a base64 `.p12`            |
-| `CSC_KEY_PASSWORD`                                                               | Password of that certificate                                       |
-| `APPLEID`, `APPLEIDPASS`, `APPLETEAMID`                                          | Apple ID, app-specific password and team id for notarization       |
-| `AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET`                      | Azure Trusted Signing (Windows)                                    |
-| variables `AZURE_ENDPOINT`, `AZURE_CODE_SIGNING_NAME`, `AZURE_CERT_PROFILE_NAME` | Azure Trusted Signing account and profile                          |
-| `WIN_CSC_LINK`, `WIN_CSC_KEY_PASSWORD`                                           | Authenticode `.pfx` certificate, used when Azure is not configured |
-
-What each platform gets:
-
-- **macOS** with `CSC_LINK`: signed with the Developer ID and the hardened
-  runtime (`build/entitlements.mac.plist`). With the Apple credentials as
-  well, `build/notarize.cjs` notarizes the app and staples the ticket before
-  the DMG and ZIP are made, and the workflow checks it with `stapler` and
-  `spctl`. Without a certificate the app is signed ad-hoc: macOS then reports
-  an unidentified developer, and the user has to allow it once in System
-  Settings → Privacy & Security.
-- **Windows** with Azure Trusted Signing: every binary of the app is signed
-  before the installer is made, except node-pty's ConPTY, which keeps its
-  Microsoft signature, and then the installer. With a `.pfx` instead,
-  electron-builder signs the app and the installer. Without either, the
-  installer is unsigned and SmartScreen warns about it.
-- **Linux** packages are not signed. Users verify them with the checksums or
-  with `gh attestation verify <file> --repo chago1991/prolens`.
-
-### Checklist before publishing a release
-
-- [ ] `freelens/package.json`, the tag, `CHANGELOG.md`, `RELEASE_NOTES.md` and
-  `freelens/build/metainfo.xml` name the same version.
-- [ ] **ProLens Release** passed on `main` for the tagged commit, and the run
-  of the tag passed.
-- [ ] The draft has the files of all six platforms, and
-  `ProLens-<version>-SHA256SUMS.txt`.
-- [ ] The "Signing" section of the notes matches what you expect. If signing
-  was intended, the secrets above are set and the build logs show the
-  signature checks passing.
-- [ ] The installers start on the platforms you can test, show ProLens and its
-  icon, and report the right version in About.
-- [ ] The release is published with `--latest` (unless it is a prerelease).
+- How each platform is signed, notarized and verified, and which
+  certificates, accounts and secrets to provide: [`docs/CODE-SIGNING.md`](../CODE-SIGNING.md).
+- How every installer is installed, launched, upgraded and removed before a
+  draft is created: [`docs/INSTALLATION-VALIDATION.md`](../INSTALLATION-VALIDATION.md).
+- What to check before tagging and before publishing:
+  [`docs/RELEASE-CHECKLIST.md`](../RELEASE-CHECKLIST.md).
 
 ## Updates
 

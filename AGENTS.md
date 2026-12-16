@@ -31,6 +31,7 @@ Never read, display, reference, or include the contents of the following files i
 - `*.pfx`
 - `*.pem`
 - `*.key`
+- `*.p8`
 
 The same list is git-ignored in `.gitignore` and enforced for Claude Code by
 the `permissions.deny` rules in `.claude/settings.json`, which block reading

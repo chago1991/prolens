@@ -87,7 +87,11 @@ appImage:
     - --no-sandbox
   license: static/build/license.txt
 
+## The package name defaults to the "name" of package.json, "freelens",
+## which would make ProLens replace an installed Freelens and the other way
+## round. ProLens packages are "prolens".
 deb:
+  packageName: prolens
   depends:
     - libgtk-3-0
     - libnotify4
@@ -107,6 +111,11 @@ deb:
   afterInstall: ./build/after-install-deb.sh
   afterRemove: ./build/after-remove-deb.sh
   fpm:
+    ## Releases before the rename were packaged as "freelens" with their files
+    ## in /opt/ProLens. Replaces (without Conflicts) lets this package take
+    ## those files over; it removes nothing, and a real Freelens shares no
+    ## file with ProLens.
+    - --replaces=freelens
     - ./build/apparmor-profile.aa=/etc/apparmor.d/prolens
     - ./build/metainfo.xml=/usr/share/metainfo/app.prolens.ProLens.metainfo.xml
   packageCategory: devel
@@ -122,6 +131,7 @@ snap:
   confinement: classic
 
 rpm:
+  packageName: prolens
   depends:
     - gtk3
     - libnotify
@@ -146,6 +156,9 @@ rpm:
 mac:
   appId: app.prolens.ProLens
   hardenedRuntime: true
+  ## Notarization runs in build/notarize.cjs (afterSign). The built-in one
+  ## reads the same APPLE_API_* variables and would notarize a second time.
+  notarize: false
   gatekeeperAssess: false
   category: public.app-category.developer-tools
   darkModeSupport: true
@@ -184,6 +197,14 @@ win:
     - from: binaries/client/windows/${arch}/helm.exe
       to: ./${arch}/helm.exe
   publish: null
+
+  ## Used when signing with a certificate (WIN_CSC_LINK). SHA-256 only, with
+  ## an RFC 3161 timestamp so signatures stay valid after the certificate
+  ## expires. Azure Trusted Signing is configured in the release workflow.
+  signtoolOptions:
+    signingHashAlgorithms:
+      - sha256
+    rfc3161TimeStampServer: http://timestamp.digicert.com
 
 msi:
   perMachine: false

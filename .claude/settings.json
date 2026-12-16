@@ -11,6 +11,7 @@
       "Read(**/*.pfx)",
       "Read(**/*.pem)",
       "Read(**/*.key)",
+      "Read(**/*.p8)",
       "Edit(**/.env)",
       "Edit(**/.env.*)",
       "Edit(**/.envrc)",
@@ -20,7 +21,8 @@
       "Edit(**/*.p12)",
       "Edit(**/*.pfx)",
       "Edit(**/*.pem)",
-      "Edit(**/*.key)"
+      "Edit(**/*.key)",
+      "Edit(**/*.p8)"
     ]
   }
 }
